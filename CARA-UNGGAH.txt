@@ -1,19 +1,29 @@
-CARA UNGGAH — PAKMAIL v15 (Bagian SMP Baru: Bahasa Indonesia & PAI Kelas 8)
+CARA UNGGAH — PAKMAIL v16 (Kelas 9 Baru: Bahasa Indonesia SMP Negeri 4 Ungaran)
 =============================================================================
 Repo: sang-guru-matematika/pakmail (branch main)
 
-Berkas dalam folder ini (8 berkas — semuanya sudah lengkap):
+Berkas dalam folder ini (10 berkas — semuanya sudah lengkap):
 1. index.html ........................ ganti berkas di ROOT repo (beranda v14, tanpa perubahan)
 2. paket-soal/index.html ............. ganti berkas di folder "paket-soal"
-   (badge per-jenjang: SD tetap "46 paket tersedia", SMP baru "2 paket tersedia";
-   baris info-tersedia diperbarui; kartu SMP diaktifkan)
-3. paket-soal/smp/index.html ........ BARU — halaman pemilih kelas SMP
-4. paket-soal/smp/kelas-8/index.html  BARU — katalog Kelas 8 (2 paket aktif + 8 Menyusul)
-5. paket-soal/smp/kelas-8/bahasa-indonesia/index.html ... BARU — paket B. Indonesia Kelas VIII
-6. paket-soal/smp/kelas-8/pai/index.html ................ BARU — paket PAI Kelas VIII
-7. asesmen-sumatif/index.html ....... ganti berkas di folder "asesmen-sumatif"
+   (badge kartu SMP "2 paket tersedia" -> "3 paket tersedia"; kartu SD
+   tetap "46 paket tersedia"; baris info-tersedia menyebut paket Kelas 9)
+3. paket-soal/smp/index.html ........ ganti berkas di folder "paket-soal/smp"
+   (kartu Kelas 9 diaktifkan: "1 paket tersedia"; kartu Kelas 8 dan 9
+   kini menyebut sekolahnya masing-masing — Kelas 8 SMP Islam Plus
+   Assalamah, Kelas 9 SMP Negeri 4 Ungaran)
+4. paket-soal/smp/kelas-8/index.html  sama seperti v15 (tidak berubah)
+5. paket-soal/smp/kelas-8/bahasa-indonesia/index.html ... sama seperti v15
+6. paket-soal/smp/kelas-8/pai/index.html ................ sama seperti v15
+7. paket-soal/smp/kelas-9/index.html  BARU — katalog Kelas 9 (1 paket aktif
+   Bahasa Indonesia + 9 Menyusul)
+8. paket-soal/smp/kelas-9/bahasa-indonesia/index.html ... BARU — paket
+   Bahasa Indonesia Kelas 9 (dibangun terpisah)
+9. asesmen-sumatif/index.html ....... ganti berkas di folder "asesmen-sumatif"
    (sama persis dengan v14, tanpa perubahan)
-8. CARA-UNGGAH.txt .................. panduan ini (tidak perlu diunggah)
+10. CARA-UNGGAH.txt ................. panduan ini (tidak perlu diunggah)
+
+CATATAN: berkas nomor 8 (isi paket Bahasa Indonesia Kelas 9) SUDAH ada di
+folder ini — v16 lengkap dan siap diunggah.
 
 Langkah:
 1. Buka github.com/sang-guru-matematika/pakmail
@@ -22,22 +32,21 @@ Langkah:
    berarti berkas belum terunggah)
 3. Masuk folder "paket-soal", Upload files > pilih index.html (pemilih
    jenjang) > Commit changes.
-4. Buat folder "paket-soal/smp": Add file > Create new file >
-   ketik "paket-soal/smp/index.html", tempel isi berkas
-   paket-soal/smp/index.html dari folder ini, lalu Commit new file.
+4. Masuk folder "paket-soal/smp", Upload files > pilih index.html
+   (pemilih kelas) > Commit changes.
+5. Buat folder "paket-soal/smp/kelas-9": Add file > Create new file >
+   ketik "paket-soal/smp/kelas-9/index.html", tempel isi berkas
+   paket-soal/smp/kelas-9/index.html dari folder ini, lalu Commit new file.
    (Alternatif: buat foldernya dulu, lalu Upload files di dalam folder itu.)
-5. Buat folder "paket-soal/smp/kelas-8" dengan cara yang sama, unggah
-   index.html katalog Kelas 8 ke dalamnya.
-6. Unggah isi paket ke foldernya masing-masing:
-   - "paket-soal/smp/kelas-8/bahasa-indonesia/index.html"
-   - "paket-soal/smp/kelas-8/pai/index.html"
+6. Unggah isi paket ke foldernya:
+   - "paket-soal/smp/kelas-9/bahasa-indonesia/index.html"
 7. Masuk folder "asesmen-sumatif", Upload files > pilih index.html >
    Commit changes.
 8. Tunggu 1-3 menit, lalu buka https://pakmail.web.id/paket-soal/ —
-   kartu SD harus "46 paket tersedia" dan kartu SMP "2 paket tersedia".
-   Klik SMP > Kelas 8: kartu Bahasa Indonesia dan PAI harus bisa dibuka.
+   kartu SD harus "46 paket tersedia" dan kartu SMP "3 paket tersedia".
+   Klik SMP > Kelas 9: kartu Bahasa Indonesia harus bisa dibuka.
 
-PENTING — sebelum dipakai pembeli, kedua mapel baru (smp-kelas-8-bahasa-
-indonesia dan smp-kelas-8-pai) harus didaftarkan di Apps Script Daftar
-Pembeli (MAPEL_LIST) seperti deploy-deploy sebelumnya, lalu deploy versi
-baru. Tanpa itu, gerbang nama di paket baru akan menolak semua nama.
+PENTING — sebelum dipakai pembeli, mapel baru (smp-kelas-9-bahasa-
+indonesia) harus didaftarkan di Apps Script Daftar Pembeli (MAPEL_LIST)
+seperti deploy-deploy sebelumnya, lalu deploy versi baru. Tanpa itu,
+gerbang nama di paket baru akan menolak semua nama.
