@@ -142,6 +142,31 @@
       }
       .pilih-card.nonaktif { opacity: .55; pointer-events: none; }
 
+      /* Pemilih sekolah (dropdown) — sebelum pilih kelas */
+      [hidden] { display: none !important; }
+      .sekolah-picker { margin-bottom: 18px; }
+      .sekolah-picker label {
+        display: block;
+        font-weight: 700;
+        color: var(--blue-dark);
+        margin-bottom: 8px;
+        font-size: 1.08rem;
+      }
+      .sekolah-picker select {
+        width: 100%;
+        min-height: 52px;
+        padding: 12px 14px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--card);
+        border: 2px solid var(--blue);
+        border-radius: 12px;
+      }
+      .sekolah-picker .hint { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .bank-info { margin: 0 0 16px; font-weight: 700; color: var(--blue-dark); }
+      .menyusul { text-align: center; color: var(--ink-soft); margin: 16px 0 0; font-style: italic; }
+
       footer {
         margin-top: 48px;
         text-align: center;
@@ -164,32 +189,90 @@
       <header class="hero">
         <span class="domain">pakmail.web.id</span>
         <h1>Paket Soal — SMP</h1>
-        <p>Pilih kelas, lalu mata pelajaran. Paket disusun berdasarkan kisi-kisi sekolah masing-masing kelas.</p>
+        <p>Pilih sekolah dulu, lalu kelas dan mata pelajaran. Paket disusun berdasarkan kisi-kisi sekolah masing-masing.</p>
       </header>
 
       <section aria-labelledby="judul-pilih">
         <div class="section-head">
           <h2 id="judul-pilih">Pilih Kelas</h2>
-          <p>SMP (Sekolah Menengah Pertama) — Kelas 8: SMP Islam Plus Assalamah; Kelas 9: SMP Negeri 4 Ungaran.</p>
+          <p>SMP (Sekolah Menengah Pertama) — pilih sekolah, lalu kelas dan mata pelajaran.</p>
         </div>
-        <div class="grid grid-3">
-          <a class="pilih-card nonaktif">
+        <div class="sekolah-picker">
+          <label for="pilih-sekolah">Pilih Sekolah</label>
+          <select id="pilih-sekolah">
+            <option value="">— Pilih Sekolah —</option>
+            <option value="SMP Islam Plus Assalamah">SMP Islam Plus Assalamah</option>
+            <option value="SMP Negeri 4 Ungaran">SMP Negeri 4 Ungaran</option>
+          </select>
+          <p class="hint">Paket yang tampil menyesuaikan sekolah yang dipilih — hanya paket yang sudah aktif untuk sekolah itu yang bisa dibuka.</p>
+        </div>
+        <p class="bank-info" id="bank-info" hidden>Menampilkan bank soal: <span id="nama-sekolah"></span></p>
+        <p id="kelas-hint" class="menyusul">Pilih sekolah dulu untuk melihat kelas.</p>
+        <div class="grid grid-3" id="grid-kelas" hidden>
+          <a class="pilih-card nonaktif" data-badge="Menyusul" data-desc="Paket untuk kelas ini menyusul.">
             <h3>Kelas 7</h3>
             <p>Paket untuk kelas ini menyusul.</p>
             <span class="badge menyusul">Menyusul</span>
           </a>
-          <a class="pilih-card" href="kelas-8/">
+          <a class="pilih-card" href="kelas-8/" data-href="kelas-8/" data-sekolah="SMP Islam Plus Assalamah" data-badge="2 paket tersedia" data-desc="2 paket tersedia — SMP Islam Plus Assalamah.">
             <h3>Kelas 8</h3>
             <p>2 paket tersedia — SMP Islam Plus Assalamah.</p>
             <span class="badge">2 paket tersedia</span>
           </a>
-          <a class="pilih-card" href="kelas-9/">
+          <a class="pilih-card" href="kelas-9/" data-href="kelas-9/" data-sekolah="SMP Negeri 4 Ungaran" data-badge="1 paket tersedia" data-desc="1 paket tersedia — SMP Negeri 4 Ungaran.">
             <h3>Kelas 9</h3>
             <p>1 paket tersedia — SMP Negeri 4 Ungaran.</p>
             <span class="badge">1 paket tersedia</span>
           </a>
         </div>
       </section>
+
+    <script>
+      (function () {
+        var sel = document.getElementById('pilih-sekolah');
+        var grid = document.getElementById('grid-kelas');
+        var hint = document.getElementById('kelas-hint');
+        var info = document.getElementById('bank-info');
+        var nama = document.getElementById('nama-sekolah');
+        sel.addEventListener('change', function () {
+          var v = sel.value;
+          if (v) {
+            grid.hidden = false;
+            hint.hidden = true;
+            info.hidden = false;
+            nama.textContent = v;
+          } else {
+            grid.hidden = true;
+            hint.hidden = false;
+            info.hidden = true;
+          }
+          grid.querySelectorAll('.pilih-card').forEach(function (c) {
+            var s = c.getAttribute('data-sekolah') || '';
+            // Kartu tanpa data-sekolah = kelas belum dibuat -> nonaktif
+            // begitu sekolah dipilih.
+            var milik = s ? s.split(',').indexOf(v) !== -1 : false;
+            var badge = c.querySelector('.badge');
+            var p = c.querySelector('p');
+            if (v && !milik) {
+              c.classList.add('nonaktif');
+              c.removeAttribute('href');
+              if (badge) { badge.textContent = 'Menyusul'; badge.classList.add('menyusul'); }
+              if (p) { p.textContent = 'Belum tersedia untuk sekolah ini.'; }
+            } else {
+              c.classList.remove('nonaktif');
+              var h = c.getAttribute('data-href');
+              if (h) { c.setAttribute('href', h); }
+              if (badge) {
+                badge.textContent = c.getAttribute('data-badge');
+                if (s) { badge.classList.remove('menyusul'); }
+                else { badge.classList.add('menyusul'); }
+              }
+              if (p) { p.textContent = c.getAttribute('data-desc'); }
+            }
+          });
+        });
+      })();
+    </script>
 
       <footer>
         <p class="kredit">Dikembangkan oleh Abid Khoirul Ismail, S.Pd</p>
