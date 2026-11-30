@@ -1,36 +1,58 @@
-CARA UNGGAH — ZIP v18 (Paket Matematika Kelas IX SMP)
-=====================================================
-Isi ZIP ini: 4 berkas
-1. paket-soal/index.html (10.2xx B) — badge SMP 3 -> 4 paket tersedia
-2. paket-soal/smp/index.html (10.246 B) — kartu Kelas 9: 1 -> 2 paket tersedia
-3. paket-soal/smp/kelas-9/index.html (17.xxx B) — katalog Kelas 9 + kartu Matematika
-4. paket-soal/smp/kelas-9/matematika/index.html (132.511 B) — paket Matematika Kelas 9 (BARU)
+CARA UNGGAH — ZIP v19 (4 Paket Baru: 3 PSAS Kelas 8 + 1 ASAS Kelas 9)
+================================================================
+Isi ZIP ini: 8 berkas
+1. paket-soal/index.html (10205 B) — badge SMP 4 -> 8 paket tersedia
+2. paket-soal/smp/index.html (10246 B) — Kelas 8: 2 -> 5 paket; Kelas 9: 2 -> 3 paket
+3. paket-soal/smp/kelas-8/index.html (20763 B) — katalog Kelas 8 + 3 kartu aktif (Informatika, IPS, Pendidikan Pancasila); Menyusul 8 -> 5
+4. paket-soal/smp/kelas-9/index.html (18391 B) — katalog Kelas 9 + kartu Pendidikan Pancasila; Menyusul 8 -> 7
+5. paket-soal/smp/kelas-8/informatika/index.html (117025 B) — paket PSAS Informatika Kelas 8 (BARU)
+6. paket-soal/smp/kelas-8/ips/index.html (322778 B) — paket PSAS IPS Kelas 8 (BARU)
+7. paket-soal/smp/kelas-8/pendidikan-pancasila/index.html (115386 B) — paket PSAS Pendidikan Pancasila Kelas 8 (BARU)
+8. paket-soal/smp/kelas-9/pendidikan-pancasila/index.html (309920 B) — paket ASAS Pendidikan Pancasila Kelas 9 (BARU)
 
-Langkah unggah (repo sang-guru-matematika/pakmail), URUTAN:
+Langkah unggah (repo sang-guru-matematika/pakmail), URUT:
 1. Buka repo di GitHub, masuk ke folder paket-soal/
    Unggah index.html (menimpa yang lama) -> klik "Commit changes"
 2. Masuk ke folder paket-soal/smp/
    Unggah index.html (menimpa yang lama) -> klik "Commit changes"
-3. Masuk ke folder paket-soal/smp/kelas-9/
+3. Masuk ke folder paket-soal/smp/kelas-8/
    Unggah index.html (menimpa yang lama) -> klik "Commit changes"
-4. Di folder paket-soal/smp/kelas-9/ yang sama, buat folder baru "matematika"
-   (Add file -> Create new file -> ketik "matematika/index.html" -> Commit),
-   lalu unggah index.html paket ke dalam folder matematika/
+4. Di folder paket-soal/smp/kelas-8/ yang sama, buat folder baru "informatika"
+   (Add file -> Create new file -> ketik "informatika/index.html" -> Commit),
+   lalu unggah index.html paket ke dalam folder informatika/
    -> klik "Commit changes"
+5. Sama seperti langkah 4, buat folder "ips" dan unggah index.html paket IPS
+   -> klik "Commit changes"
+6. Sama seperti langkah 4, buat folder "pendidikan-pancasila" dan unggah
+   index.html paket Pendidikan Pancasila Kelas 8 -> klik "Commit changes"
+7. Masuk ke folder paket-soal/smp/kelas-9/
+   Unggah index.html (menimpa yang lama) -> klik "Commit changes"
+8. Di folder paket-soal/smp/kelas-9/ yang sama, buat folder baru
+   "pendidikan-pancasila" dan unggah index.html paket Pendidikan
+   Pancasila Kelas 9 -> klik "Commit changes"
    (PENTING: tanpa klik "Commit changes", berkas TIDAK terunggah.)
-5. Tunggu 1-3 menit, lalu cek:
-   - https://pakmail.web.id/paket-soal/ -> kartu SMP "4 paket tersedia"
-   - https://pakmail.web.id/paket-soal/smp/ -> pilih "SMP Negeri 4 Ungaran"
-     -> Kelas 9 "2 paket tersedia"
-   - https://pakmail.web.id/paket-soal/smp/kelas-9/ -> ada kartu Matematika
-   - https://pakmail.web.id/paket-soal/smp/kelas-9/matematika/ -> paket terbuka
+   (PENTING: unggah ke repo pakmail, BUKAN ke repo asesmen-sumatif.)
+9. Tunggu 1-3 menit, lalu cek:
+   - https://pakmail.web.id/paket-soal/ -> kartu SMP "8 paket tersedia"
+   - https://pakmail.web.id/paket-soal/smp/ -> pilih "SMP Islam Plus Assalamah"
+     -> Kelas 8 "5 paket tersedia"; pilih "SMP Negeri 4 Ungaran"
+     -> Kelas 9 "3 paket tersedia"
+   - https://pakmail.web.id/paket-soal/smp/kelas-8/ -> ada kartu Informatika, IPS, Pendidikan Pancasila
+   - https://pakmail.web.id/paket-soal/smp/kelas-9/ -> ada kartu Pendidikan Pancasila
+   - keempat paket terbuka (gerbang nama muncul)
 
-LANGKAH BERIKUTNYA — MAPEL_LIST deploy #9 (SETELAH unggah v18):
-Buka proyek Apps Script Daftar Pembeli -> Code.gs -> cari baris:
-  { id: "smp-kelas-9-bahasa-indonesia", label: "Bahasa Indonesia Kelas IX (SMP)" },
-Sisipkan SATU baris baru tepat di bawahnya:
-  { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)" },
-JANGAN ubah baris lain apa pun — terutama baris PIN, biarkan apa adanya.
-Lalu Ctrl+S -> Deploy -> Manage deployments -> pensil -> Version: New version
--> Deploy (URL /exec tetap sama). Tanpa deploy ini, gerbang nama paket
-Matematika akan menolak semua nama.
+LANGKAH BERIKUTNYA — MAPEL_LIST deploy #10-13 (SETELAH unggah v19):
+Buka proyek Apps Script Daftar Pembeli -> Code.gs. Sisipkan SATU baris
+baru di bawah baris yang ditunjuk, JANGAN ubah baris lain apa pun —
+terutama baris PIN, biarkan apa adanya. Lalu Ctrl+S -> Deploy ->
+Manage deployments -> pensil -> Version: New version -> Deploy
+(URL /exec tetap sama). Tanpa deploy ini, gerbang nama paket baru
+akan menolak semua nama.
+- Di bawah baris: { id: "smp-kelas-8-pai", label: "PAI Kelas VIII (SMP)" },
+  sisipkan 3 baris ini (berurutan):
+  { id: "smp-kelas-8-informatika", label: "Informatika Kelas VIII (SMP)" },
+  { id: "smp-kelas-8-ips", label: "IPS Kelas VIII (SMP)" },
+  { id: "smp-kelas-8-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VIII (SMP)" },
+- Di bawah baris: { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)" },
+  sisipkan 1 baris ini:
+  { id: "smp-kelas-9-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IX (SMP)" },

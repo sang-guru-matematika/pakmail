@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Paket PSAS Pendidikan Pancasila Kelas VIII</title>
+    <style>
+      :root{
+        --bg:#dcf0fd; --bg2:#eef8ff; --card:#ffffff; --ink:#17384f; --muted:#51708499;
+        --muted2:#47687e; --primary:#0f7bd4; --primary-d:#0a5ea3; --accent:#ffb020;
+        --good:#1d9e62; --good-bg:#e2f7ec; --bad:#df463a; --bad-bg:#fdecea;
+        --warn:#e9a400; --warn-bg:#fff6da; --line:#b9dcf3; --chip:#eaf5fe;
+        --bab1:#f08c00; --bab2:#1d9e62; --bab3:#d6337f; --bab4:#0f7bd4; --bab5:#7c3aed; --bab6:#0891b2; --bab7:#b45309; --bab8:#be185d;
+        --shadow:0 4px 14px rgba(23,90,140,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c2233; --bg2:#0f2a3f; --card:#17384f; --ink:#ecf7ff; --muted2:#a9c6d8;
+          --primary:#3aa0ec; --primary-d:#7cc0f5; --accent:#ffb020;
+          --good:#43d68a; --good-bg:#123d2a; --bad:#ff7a6e; --bad-bg:#4a2320;
+          --warn:#ffcf4d; --warn-bg:#4a3a10; --line:#2c5878; --chip:#1d425f;
+          --shadow:0 4px 14px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 320px,var(--bg2));color:var(--ink);
+        font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+      .wrap{max-width:880px;margin:0 auto;padding:0 16px 40px}
+      button{font-family:inherit;cursor:pointer}
+      button,[role="button"],select,input,textarea{font-family:inherit}
+
+      /* ---------- Navigasi ---------- */
+      nav.topnav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:3px solid var(--accent);
+        box-shadow:0 2px 10px rgba(23,90,140,.15)}
+      .topnav .in{max-width:880px;margin:0 auto;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap}
+      .navbtn{flex:1 1 auto;min-height:48px;border:2px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:14px;font-size:16px;font-weight:700;padding:8px 10px}
+      .navbtn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+      .view{display:none}
+      .view.active{display:block}
+
+      /* ---------- Beranda ---------- */
+      .hero{text-align:center;padding:30px 10px 8px}
+      .hero .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;
+        padding:6px 16px;border-radius:999px;font-size:15px;letter-spacing:.3px}
+      .hero h1{font-size:clamp(28px,6vw,42px);margin:14px 0 6px;line-height:1.2;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hero h1{color:#a8d8ff}}
+      .hero p.sub{font-size:clamp(16px,3.6vw,20px);color:var(--muted2);margin:4px 0 10px;font-weight:600}
+      .disclaimer{max-width:620px;margin:14px auto 0;background:var(--warn-bg);border:2px dashed var(--warn);
+        border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px}
+      .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0 8px}
+      .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+      .stat .big{font-size:34px;font-weight:900;color:var(--primary-d);line-height:1.1}
+      @media (prefers-color-scheme: dark){.stat .big{color:#a8d8ff}}
+      .stat .lbl{font-weight:700;color:var(--muted2);margin-top:4px}
+      .babgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+      .babcard{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);border-top:8px solid var(--line)}
+      .babcard h3{margin:0 0 6px;font-size:19px}
+      .babcard p{margin:0;color:var(--muted2);font-size:15.5px}
+      .babcard.b1{border-top-color:var(--bab1)} .babcard.b2{border-top-color:var(--bab2)}
+      .babcard.b3{border-top-color:var(--bab3)} .babcard.b4{border-top-color:var(--bab4)}
+      .babcard.b5{border-top-color:var(--bab5)} .babcard.b6{border-top-color:var(--bab6)}
+      .babcard.b7{border-top-color:var(--bab7)} .babcard.b8{border-top-color:var(--bab8)}
+      .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px}
+      .btn{min-height:52px;border:none;border-radius:16px;font-size:18px;font-weight:800;padding:12px 26px;
+        background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+      .btn:hover{background:var(--primary-d)}
+      .btn.orange{background:#f08c00}.btn.orange:hover{background:#c77400}
+      .btn.ghost{background:var(--card);color:var(--primary-d);border:2px solid var(--primary)}
+      .btn.small{min-height:48px;font-size:16px;padding:10px 18px;border-radius:13px}
+      a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+      .btn:disabled{opacity:.45;cursor:not-allowed}
+      .howto{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:22px;box-shadow:var(--shadow)}
+      .howto h2{margin:0 0 8px;font-size:21px}
+      .howto li{margin:5px 0}
+
+      /* ---------- Ringkasan ---------- */
+      .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 6px}
+      .sec-head h2{margin:0;font-size:clamp(23px,5vw,30px);color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.sec-head h2{color:#a8d8ff}}
+      .babsec{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:18px 0;padding:20px 22px;border-left:10px solid var(--line)}
+      .babsec.b1{border-left-color:var(--bab1)} .babsec.b2{border-left-color:var(--bab2)}
+      .babsec.b3{border-left-color:var(--bab3)} .babsec.b4{border-left-color:var(--bab4)}
+      .babsec.b5{border-left-color:var(--bab5)} .babsec.b6{border-left-color:var(--bab6)}
+      .babsec.b7{border-left-color:var(--bab7)} .babsec.b8{border-left-color:var(--bab8)}
+      .babsec h3{margin:0 0 4px;font-size:23px}
+      .babsec .tema{color:var(--muted2);font-weight:600;margin:0 0 10px}
+      .konsep{margin:0;padding:0;list-style:none}
+      .konsep li{padding:9px 0;border-bottom:1px dashed var(--line)}
+      .konsep li:last-child{border-bottom:none}
+      .konsep b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.konsep b{color:#a8d8ff}}
+      .contoh{display:block;margin-top:3px;background:var(--chip);border-radius:10px;padding:7px 12px;font-size:16px}
+      .contoh::before{content:"Contoh: ";font-weight:800}
+
+      /* ---------- Soal ---------- */
+      .qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+      .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+      .qno{background:var(--primary);color:#fff;font-weight:900;border-radius:10px;padding:3px 12px;font-size:16px}
+      .qtype{font-weight:800;font-size:13.5px;padding:4px 11px;border-radius:999px;background:var(--chip);color:var(--muted2);border:1.5px solid var(--line)}
+      .qtype.pg{background:#e3f0ff;color:#0a5ea3}
+      @media (prefers-color-scheme: dark){.qtype.pg{background:#173a55;color:#a8d8ff}}
+      .qskor{margin-left:auto;font-weight:700;color:var(--muted2);font-size:14.5px}
+      .stimulus{background:var(--chip);border-left:6px solid var(--accent);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:17px}
+      .qtext{font-size:18px;font-weight:600;margin:8px 0}
+      .opts{display:grid;gap:9px;margin-top:10px}
+      .opt{min-height:52px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);
+        border-radius:13px;padding:11px 15px;font-size:17px;font-weight:600;width:100%}
+      .opt .huruf{display:inline-block;background:var(--chip);border:1.5px solid var(--line);border-radius:8px;
+        font-weight:900;padding:1px 9px;margin-right:9px}
+      .opt.sel{border-color:var(--primary);background:var(--chip)}
+      .opt.benar{border-color:var(--good);background:var(--good-bg)}
+      .opt.salah{border-color:var(--bad);background:var(--bad-bg)}
+      .opt:disabled{cursor:default;opacity:1}
+      .explain{display:none;margin-top:12px;border-radius:12px;padding:12px 15px;font-size:16px}
+      .explain.show{display:block}
+      .explain.ok{background:var(--good-bg);border:1.5px solid var(--good)}
+      .explain.no{background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .explain.info{background:var(--chip);border:1.5px solid var(--line)}
+      .explain .verdict{font-weight:900}
+      .fillin{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      .fillin input{flex:1 1 220px;min-height:52px;font-size:18px;padding:10px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink)}
+      textarea.essay{width:100%;min-height:110px;font-size:17px;padding:12px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink);resize:vertical;line-height:1.5}
+      .modelans{display:none;margin-top:12px;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 15px;font-size:16px}
+      .modelans.show{display:block}
+      .modelans h4{margin:0 0 6px}
+      .svgbox{text-align:center;margin:10px 0}
+      .svgbox svg{max-width:100%;height:auto}
+      .qcard{scroll-margin-top:150px}
+
+      /* ---------- Kisi-kisi ---------- */
+      .kisi-title{text-align:center;font-weight:900;font-size:clamp(18px,4.4vw,23px);line-height:1.35;margin:6px 0 14px}
+      .kisi-meta{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);margin:0 0 16px}
+      .kisi-meta table{border-collapse:collapse}
+      .kisi-meta td{padding:3.5px 14px 3.5px 0;font-size:16px;vertical-align:top}
+      .kisi-meta td:first-child{font-weight:800;white-space:nowrap}
+      table.kisi{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+      table.kisi th,table.kisi td{border:1.5px solid var(--line);padding:8px 11px;text-align:left;font-size:15.5px;vertical-align:top}
+      table.kisi thead th{background:var(--primary);color:#fff;font-size:15px}
+      table.kisi td.c{text-align:center;white-space:nowrap;font-weight:700}
+      table.kisi tr.kisi-bab td{background:var(--chip);font-weight:900;font-size:16.5px;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){table.kisi tr.kisi-bab td{color:#a8d8ff}}
+      table.kisi tr.kisi-total td{background:var(--warn-bg);font-weight:800}
+      @media (max-width:640px){
+        table.kisi thead{display:none}
+        table.kisi,table.kisi tbody,table.kisi tr,table.kisi td{display:block;width:100%}
+        table.kisi tr{border-bottom:2.5px solid var(--line)}
+        table.kisi td{border:none;padding:4px 13px}
+        table.kisi td.c{text-align:left}
+        table.kisi td[data-l]::before{content:attr(data-l)": ";font-weight:800;color:var(--muted2)}
+        table.kisi tr.kisi-bab td,table.kisi tr.kisi-total td{padding:9px 13px}
+        .kisi-meta td:first-child{white-space:normal}
+      }
+
+      /* ---------- Simulasi ---------- */
+      .simbar{position:sticky;top:70px;z-index:40;background:var(--card);border:2px solid var(--line);border-radius:16px;
+        box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+      .timer{font-size:22px;font-weight:900;background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:4px 14px;font-variant-numeric:tabular-nums}
+      .timer.kritis{color:#fff;background:var(--bad);border-color:var(--bad)}
+      .prog{flex:1 1 140px}
+      .progbar{height:12px;background:var(--chip);border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+      .progbar i{display:block;height:100%;background:var(--primary);width:0%}
+      .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin:14px 0}
+      .pal{min-height:46px;border-radius:11px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:16px;padding:4px}
+      .pal.terjawab{background:var(--good);border-color:var(--good);color:#fff}
+      .pal.ragu{background:var(--warn);border-color:var(--warn);color:#4a2f00}
+      .pal.terjawab.ragu{background:linear-gradient(135deg,var(--good) 55%,var(--warn) 55%)}
+      .pal.kini{outline:3.5px solid var(--primary);outline-offset:1px}
+      .simnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+      .simnav .btn{flex:1 1 auto}
+      .btn.ragu-on{background:var(--warn);color:#4a2f00}
+      .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--muted2);font-weight:600;margin:6px 0}
+      .legenda .kotak{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--line)}
+
+      /* ---------- Hasil ---------- */
+      .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:16px 0}
+      .scorecard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px;text-align:center;box-shadow:var(--shadow)}
+      .scorecard .angka{font-size:30px;font-weight:900;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.scorecard .angka{color:#a8d8ff}}
+      .scorecard .ket{font-weight:700;color:var(--muted2);font-size:15px}
+      .nilai-besar{background:var(--primary);color:#fff;border-radius:20px;text-align:center;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+      .nilai-besar .n{font-size:56px;font-weight:900;line-height:1}
+      .nilai-besar .p{font-size:21px;font-weight:800;margin-top:6px}
+      .selfscore{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+      .selfscore .ss{min-height:48px;min-width:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);
+        color:var(--ink);font-size:18px;font-weight:900}
+      .selfscore .ss.pick{background:var(--primary);border-color:var(--primary);color:#fff}
+      .jawaban-siswa{background:var(--chip);border-radius:10px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;font-size:16px}
+      table.rekap{width:100%;border-collapse:collapse;margin:10px 0;background:var(--card);border-radius:14px;overflow:hidden}
+      table.rekap th,table.rekap td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;font-size:16px}
+      table.rekap th{background:var(--chip)}
+
+      /* ---------- Modal ---------- */
+      .modal{display:none;position:fixed;inset:0;background:rgba(10,35,55,.55);z-index:100;align-items:center;justify-content:center;padding:18px}
+      .modal.show{display:flex}
+      .modal .box{background:var(--card);color:var(--ink);border-radius:20px;max-width:440px;width:100%;padding:24px;box-shadow:var(--shadow)}
+      .modal h3{margin:0 0 8px;font-size:22px}
+      .modal .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+      .modal .row .btn{flex:1}
+
+      @media (max-width:760px){ .simbar{top:128px} }
+      footer{text-align:center;color:var(--muted2);font-weight:700;padding:26px 16px 34px;font-size:15.5px}
+      .hidden{display:none!important}
+
+      /* ---------- Layar Kunci Nama ---------- */
+      .gate{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;align-items:center;justify-content:center;padding:20px 16px;overflow-y:auto}
+      .gate.hidden{display:none!important}
+      .gate-card{background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);max-width:480px;width:100%;padding:28px 24px;text-align:center}
+      .gate-card .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;padding:6px 16px;border-radius:999px;font-size:14px;letter-spacing:.3px}
+      .gate-card h1{font-size:clamp(24px,5.5vw,32px);margin:14px 0 8px;line-height:1.25;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.gate-card h1{color:#a8d8ff}}
+      .gate-card .gate-sub{font-size:17px;font-weight:600;margin:6px 0 4px}
+      .gate-card .gate-note{font-size:15px;color:var(--muted2);font-weight:600;margin:0 0 20px}
+      .gate-field{text-align:left;margin:0 0 6px}
+      .gate-field label{display:block;font-weight:800;font-size:16px;margin-bottom:7px}
+      .gate-field input{width:100%;min-height:54px;font-size:18px;padding:12px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+      .gate-field input:focus{outline:3px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+      #gate-nama,#admin-new-nama,#admin-new-ket{text-transform:uppercase}
+      #gate-nama::placeholder,#admin-new-nama::placeholder,#admin-new-ket::placeholder{text-transform:none}
+      .owner-bar .milik b,.hasil-nama b,.admin-row .info b{text-transform:uppercase}
+      .gate-error{display:none;text-align:left;color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad);border-radius:12px;padding:10px 13px;font-weight:700;font-size:15.5px;margin:10px 0 0}
+      .gate-error.show{display:block}
+      .gate-card .btn{width:100%;margin-top:16px}
+      body.locked{overflow:hidden}
+
+      /* ---------- Bar Pemilik Paket ---------- */
+      .owner-bar{max-width:880px;margin:0 auto;padding:10px 16px 0}
+      .owner-bar .in{background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .owner-bar .milik{font-weight:700;font-size:16px;flex:1 1 180px;min-width:0;overflow-wrap:break-word}
+      .owner-bar .milik b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.owner-bar .milik b{color:#a8d8ff}}
+      .btn-ganti{min-height:44px;border:2px solid var(--primary);background:var(--card);color:var(--primary-d);border-radius:11px;font-size:15px;font-weight:800;padding:8px 16px}
+      .hasil-nama{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700;font-size:17px;margin:14px 0 0;box-shadow:var(--shadow)}
+      .hasil-nama b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hasil-nama b{color:#a8d8ff}}
+      .gate-system-msg{display:none;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 14px;font-weight:700;font-size:15.5px;margin:0 0 14px;text-align:left}
+      .gate-system-msg.show{display:block}
+      .btn-admin-footer{min-height:52px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:999px;font-size:16.5px;font-weight:800;padding:12px 30px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-footer{color:#0c2233}}
+      .btn-admin-footer:hover{opacity:.88}
+      .btn-admin-gate{width:100%;min-height:54px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:16px;font-size:18px;font-weight:800;padding:12px 20px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-gate{color:#0c2233}}
+      .btn-admin-gate:hover{opacity:.88}
+      .gate-admin-note{font-size:14px;color:var(--muted2);font-weight:600;margin:8px 0 0}
+      #modal-admin{z-index:400}
+      .admin-modal .box{max-width:560px;max-height:88vh;overflow-y:auto}
+      .admin-field{margin:12px 0;text-align:left}
+      .admin-field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+      .admin-field input,.admin-field select{width:100%;min-height:50px;font-size:16px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+      .admin-msg{display:none;border-radius:11px;padding:10px 13px;font-weight:700;font-size:15px;margin:12px 0 0;text-align:left}
+      .admin-msg.show{display:block}
+      .admin-msg.err{color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .admin-msg.ok{color:var(--good);background:var(--good-bg);border:1.5px solid var(--good)}
+      .admin-msg.info{background:var(--chip);border:1.5px solid var(--line)}
+      .admin-list{margin:14px 0 0;display:grid;gap:9px}
+      .admin-row{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;text-align:left}
+      .admin-row .info{flex:1;min-width:0;overflow-wrap:break-word}
+      .admin-row .info b{display:block;font-size:16px}
+      .admin-row .info span{display:block;font-size:13.5px;color:var(--muted2);font-weight:600}
+      .btn-hapus{min-height:40px;border:1.5px solid var(--bad);background:var(--card);color:var(--bad);border-radius:10px;font-size:14px;font-weight:800;padding:6px 12px;white-space:nowrap}
+      .admin-empty{font-weight:600;color:var(--muted2);background:var(--chip);border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center}
+      .ringkasan-print-nama{display:none}
+
+      /* ---------- Area Cetak Soal & Kunci (hanya tampil saat print) ---------- */
+      .print-area{display:none}
+      .print-area .p-head{text-align:center;border-bottom:3px double #000;padding-bottom:12px;margin-bottom:14px}
+      .print-area .p-head h1{font-size:20px;margin:0 0 4px;line-height:1.25}
+      .print-area .p-head p{margin:2px 0;font-size:13.5px}
+      .print-area .p-ident{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 18px;font-size:14px;font-weight:700}
+      .print-area .p-ident span{flex:1 1 180px;border-bottom:1.5px dotted #000;padding-bottom:6px;white-space:nowrap}
+      .print-area .p-petunjuk{border:1.5px solid #000;border-radius:8px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+      .print-area .p-bab{font-size:16px;font-weight:900;margin:20px 0 8px;border-bottom:2px solid #000;padding-bottom:4px}
+      .print-area .pq{break-inside:avoid;margin:0 0 16px}
+      .print-area .pq-no{font-weight:900}
+      .print-area .pq-stim{border:1.5px solid #888;border-left:6px solid #888;padding:8px 12px;margin:6px 0;font-size:13.5px;background:#f7f7f7}
+      .print-area .pq-opts{margin:6px 0 0 18px;padding:0;list-style:none}
+      .print-area .pq-opts li{margin:4px 0;font-size:14px}
+      .print-area .pq-blank{border-bottom:1.5px solid #000;height:28px;margin:8px 0 2px}
+      .print-area .pq-lines{margin-top:8px}
+      .print-area .pq-lines i{display:block;height:26px;border-bottom:1.5px solid #999}
+      .print-area .pk-item{break-inside:avoid;border:1.5px solid #888;border-radius:8px;padding:10px 14px;margin:0 0 12px}
+      .print-area .pk-item h4{margin:0 0 6px;font-size:14.5px}
+      .print-area .pk-ans{background:#f2f2f2;border:1px solid #bbb;padding:8px 10px;border-radius:6px;font-weight:700;margin:6px 0}
+      .print-area .pk-exp{font-size:13.5px;margin:4px 0}
+      .print-area .pk-model{white-space:pre-wrap;font-size:13.5px;background:#fafafa;border:1px solid #ddd;padding:8px 10px;border-radius:6px;margin:6px 0}
+
+      @media print{
+        nav.topnav,footer,.no-print,.modal,.gate,.owner-bar{display:none!important}
+        .ringkasan-print-nama{display:block!important;font-size:14px;font-weight:700;border:1.5px solid #000;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+        body{background:#fff!important;color:#000!important;font-size:13.5px}
+        .wrap{max-width:none;padding:0}
+        .babsec{box-shadow:none;border:1.5px solid #888;border-left:8px solid #888;break-inside:avoid;margin:10px 0;padding:12px 16px}
+        .contoh{background:#f2f2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        .print-area .pq-stim,.print-area .pk-ans{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        /* Mode Ringkasan (default) */
+        body:not([data-print]) #view-home,body:not([data-print]) #view-latihan,body:not([data-print]) #view-kisi,body:not([data-print]) #view-simulasi,body:not([data-print]) #view-hasil,
+        body[data-print="ringkasan"] #view-home,body[data-print="ringkasan"] #view-latihan,body[data-print="ringkasan"] #view-kisi,body[data-print="ringkasan"] #view-simulasi,body[data-print="ringkasan"] #view-hasil{display:none!important}
+        body:not([data-print]) #view-ringkasan,body[data-print="ringkasan"] #view-ringkasan{display:block!important}
+        body:not([data-print]) .print-area,body[data-print="ringkasan"] .print-area{display:none!important}
+        /* Mode Soal */
+        body[data-print="soal"] .wrap{display:none!important}
+        body[data-print="soal"] #print-soal{display:block!important}
+        body[data-print="soal"] #print-kunci{display:none!important}
+        /* Mode Kunci */
+        body[data-print="kunci"] .wrap{display:none!important}
+        body[data-print="kunci"] #print-kunci{display:block!important}
+        body[data-print="kunci"] #print-soal{display:none!important}
+        @page{margin:16mm 14mm}
+      }
+    </style>
+  </head>
+  <body class="locked">
+    <!-- ================= LAYAR KUNCI NAMA ================= -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <span class="badge">PAKET BELAJAR PSAS</span>
+        <h1 id="gate-title">Paket PSAS Pendidikan Pancasila Kelas VIII</h1>
+        <p class="gate-sub">Masukkan nama lengkap Anda untuk membuka paket ini.</p>
+        <p class="gate-note">Hanya nama pembeli yang terdaftar yang dapat membuka paket. Nama ini tercantum di paket dan hasil latihan Anda.</p>
+        <p class="gate-system-msg" id="gate-system-msg" role="alert"></p>
+        <form id="gate-form" novalidate>
+          <div class="gate-field">
+            <label for="gate-nama">Nama Lengkap</label>
+            <input type="text" id="gate-nama" placeholder="Tulis nama lengkap di sini…" autocomplete="name" autocapitalize="characters" maxlength="80">
+          </div>
+          <p class="gate-error" id="gate-error" role="alert"></p>
+          <button type="submit" class="btn" id="btn-buka-paket">🔓 Buka Paket</button>
+        </form>
+        <button type="button" class="btn-admin-gate" id="btn-admin-open-gate">🔐 Admin</button>
+      </div>
+    </div>
+
+    <nav class="topnav no-print">
+      <div class="in">
+        <button class="navbtn active" data-nav="home">🏠 Beranda</button>
+        <button class="navbtn" data-nav="ringkasan">📖 Ringkasan</button>
+        <button class="navbtn" data-nav="kisi">🗂️ Kisi-kisi</button>
+        <button class="navbtn" data-nav="latihan">✏️ Latihan Soal</button>
+        <button class="navbtn" data-nav="simulasi">📝 Simulasi PSAS</button>
+      </div>
+    </nav>
+
+    <div class="owner-bar hidden no-print" id="owner-bar">
+      <div class="in">
+        <span class="milik">👤 Paket milik: <b id="owner-name">—</b></span>
+        <button type="button" class="btn-ganti" id="btn-ganti-nama">Ganti Nama</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ================= BERANDA ================= -->
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <span class="badge">PAKET BELAJAR PSAS</span>
+          <h1>Paket PSAS Pendidikan Pancasila Kelas VIII</h1>
+          <p class="sub">Kelas VIII (Delapan) SMP • Semester 1 (Ganjil) • Kurikulum Merdeka • 50 Soal</p>
+          <p class="sub" style="font-weight:500">Bank Soal: SMP Islam Plus Assalamah</p>
+          <p class="sub" style="font-weight:500">Tahun Ajaran 2026/2027</p>
+          <div class="disclaimer">⚠️ Paket latihan berdasarkan kisi-kisi, bukan soal ujian asli.</div>
+        </div>
+
+        <div class="cards">
+          <div class="stat"><div class="big">3</div><div class="lbl">Bab Ringkasan Materi</div></div>
+          <div class="stat"><div class="big">50</div><div class="lbl">Soal Latihan &amp; Simulasi</div></div>
+          <div class="stat"><div class="big">50</div><div class="lbl">Total Skor Maksimal</div></div>
+          <div class="stat"><div class="big">90</div><div class="lbl">Menit Waktu Simulasi</div></div>
+        </div>
+
+        <div class="babgrid">
+          <div class="babcard b1"><h3>Bab 1 • Pancasila dalam Kehidupan Bangsaku</h3><p>Lima sila dan nilai pokoknya, fungsi Pancasila, serta pengamalannya dalam kehidupan sehari-hari.</p></div>
+          <div class="babcard b2"><h3>Bab 2 • Pedoman Negaraku</h3><p>Konstitusi, UUD 1945, amandemen, serta para perumus dasar negara.</p></div>
+          <div class="babcard b3"><h3>Bab 3 • Peraturan di Negaraku</h3><p>Tata urutan peraturan perundang-undangan, Pasal 27, dan ketaatan pada aturan.</p></div>
+        </div>
+
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Jumlah</th><th>Skor per Soal</th><th>Total Skor</th></tr>
+          <tr><td>Pilihan Ganda (PG)</td><td>50 soal (No. 1–50)</td><td>1</td><td>50</td></tr>
+          <tr><th colspan="3">Nilai Akhir = Total Skor ÷ 50 × 100</th><th>50 → 100</th></tr>
+        </table>
+
+        <div class="cta">
+          <button class="btn" data-go="ringkasan">📖 Mulai Belajar</button>
+          <button class="btn ghost" data-go="kisi">🗂️ Kisi-kisi</button>
+          <button class="btn orange" data-go="simulasi">📝 Simulasi PSAS</button>
+        </div>
+
+        <div class="howto">
+          <h2>Cara Menggunakan Paket Ini</h2>
+          <ol>
+            <li><b>Ringkasan</b> — Baca ringkasan materi 3 bab terlebih dahulu. Ada tombol <b>Cetak Ringkasan</b> bila ingin mencetaknya.</li>
+            <li><b>Kisi-kisi</b> — Lihat kisi-kisi penulisan naskah PSAS selengkapnya, supaya bisa dibandingkan dengan kisi-kisi dari gurumu di sekolah.</li>
+            <li><b>Latihan Soal</b> — Kerjakan 50 soal yang dikelompokkan per bab. Kunci dan pembahasan langsung muncul setelah kamu menjawab. Di bagian ini juga ada tombol <b>Cetak Soal</b> (lembar kerja siswa tanpa kunci) dan <b>Cetak Kunci &amp; Pembahasan</b> (untuk guru/orang tua).</li>
+            <li><b>Simulasi PSAS</b> — Uji kemampuanmu seperti ujian sungguhan: 50 soal, waktu 90 menit, ada palet nomor dan tombol ragu-ragu. Setelah selesai, ada tombol <b>← Pilih Mapel</b> di layar hasil untuk kembali ke pilihan mata pelajaran.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= RINGKASAN ================= -->
+      <section id="view-ringkasan" class="view">
+        <div class="ringkasan-print-nama" id="ringkasan-print-nama">Nama: —</div>
+        <div class="sec-head">
+          <h2>📖 Ringkasan Materi</h2>
+          <button class="btn small no-print" id="btn-print">🖨️ Cetak Ringkasan</button>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Baca baik-baik ya! Satu baris = satu konsep penting, lengkap dengan contohnya.</p>
+
+        <div class="babsec b1">
+          <h3>Bab 1 • Pancasila dalam Kehidupan Bangsaku</h3>
+          <p class="tema">Lima sila dan nilai pokoknya, fungsi Pancasila, serta pengamalannya</p>
+          <ul class="konsep">
+            <li><b>Sila 1 — Ketuhanan Yang Maha Esa.</b> Nilai pokok: ketuhanan.<span class="contoh">Beribadah sesuai agama masing-masing dan menghormati teman yang berbeda agama.</span></li>
+            <li><b>Sila 2 — Kemanusiaan yang adil dan beradab.</b> Nilai pokok: kemanusiaan.<span class="contoh">Menolong teman yang tertimpa musibah tanpa membedakan suku dan agama.</span></li>
+            <li><b>Sila 3 — Persatuan Indonesia.</b> Nilai pokok: persatuan.<span class="contoh">Mengikuti kerja bakti dan gotong royong di lingkungan.</span></li>
+            <li><b>Sila 4 — Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan.</b> Nilai pokok: kerakyatan atau demokrasi.<span class="contoh">Bermusyawarah memilih ketua kelas dan menghargai pendapat orang lain.</span></li>
+            <li><b>Sila 5 — Keadilan sosial bagi seluruh rakyat Indonesia.</b> Nilai pokok: keadilan sosial.<span class="contoh">Membagi tugas piket secara adil kepada semua siswa.</span></li>
+            <li><b>Fungsi Pancasila:</b> (1) dasar negara, (2) pandangan hidup bangsa, (3) ideologi negara, (4) pemersatu bangsa, (5) sumber dari segala sumber hukum, (6) kepribadian bangsa.</li>
+            <li><b>Pancasila sebagai dasar negara</b> berarti Pancasila menjadi dasar penyelenggaraan negara; rumusan Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat.</li>
+            <li><b>Pancasila dijadikan dasar negara</b> karena digali dari nilai-nilai luhur bangsa Indonesia sendiri — adat istiadat, budaya, dan agama — sehingga sesuai dengan kepribadian bangsa.</li>
+            <li><b>Ideologi terbuka:</b> nilai dasar Pancasila tetap, tetapi penjabarannya dapat dikembangkan mengikuti perkembangan zaman. Pancasila tidak dogmatis dan tidak tertutup terhadap perubahan.</li>
+            <li><b>Pancasila sebagai kepribadian bangsa</b> berarti Pancasila menjadi ciri khas bangsa Indonesia, misalnya ramah, gotong royong, dan musyawarah.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b2">
+          <h3>Bab 2 • Pedoman Negaraku</h3>
+          <p class="tema">Konstitusi, UUD 1945, amandemen, serta para perumus dasar negara</p>
+          <ul class="konsep">
+            <li><b>Konstitusi</b> adalah hukum dasar suatu negara; istilah lainnya adalah undang-undang dasar (UUD).</li>
+            <li><b>Fungsi konstitusi:</b> menjadi pedoman penyelenggaraan negara, membatasi kekuasaan pemerintah agar tidak bertindak sewenang-wenang, dan menjamin hak-hak warga negara.</li>
+            <li><b>UUD 1945</b> adalah konstitusi tertulis Indonesia. Pembukaannya terdiri atas 4 alinea; rumusan Pancasila tercantum dalam alinea keempat.</li>
+            <li><b>Muatan UUD 1945</b> antara lain bentuk dan kedaulatan negara, hak dan kewajiban warga negara, serta lembaga-lembaga negara.<span class="contoh">Pasal 1 ayat (2): kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.</span></li>
+            <li><b>Konstitusi yang pernah berlaku di Indonesia:</b> UUD 1945 (1945–1949); Konstitusi RIS 1949 (27 Desember 1949–17 Agustus 1950); UUDS 1950 (1950–1959); lalu UUD 1945 berlaku kembali melalui Dekrit Presiden 5 Juli 1959.</li>
+            <li><b>UUD 1945 disahkan oleh PPKI pada 18 Agustus 1945,</b> sehari setelah Proklamasi Kemerdekaan 17 Agustus 1945.</li>
+            <li><b>Amandemen</b> adalah perubahan atau penyempurnaan UUD 1945 oleh MPR. UUD 1945 diamandemen 4 kali, pada tahun 1999, 2000, 2001, dan 2002.</li>
+            <li><b>BPUPKI</b> (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia), diketuai Dr. Radjiman Wedyodiningrat, bersidang 29 Mei–1 Juni 1945 untuk merumuskan dasar negara.<span class="contoh">Muhammad Yamin berpidato 29 Mei, Soepomo 31 Mei, dan Soekarno 1 Juni 1945 — tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila.</span></li>
+            <li><b>Panitia Sembilan</b> merumuskan Piagam Jakarta pada 22 Juni 1945 sebagai rumusan awal dasar negara.</li>
+            <li><b>PPKI</b> (Panitia Persiapan Kemerdekaan Indonesia) dibentuk 7 Agustus 1945; sidangnya pada 18 Agustus 1945 mengesahkan UUD 1945 dan memilih Soekarno-Hatta sebagai presiden dan wakil presiden pertama.</li>
+            <li><b>Keteladanan para perumus:</b> bermusyawarah, menghargai perbedaan pendapat, rela berkorban, dan mengutamakan kepentingan bangsa di atas kepentingan pribadi atau golongan.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b3">
+          <h3>Bab 3 • Peraturan di Negaraku</h3>
+          <p class="tema">Tata urutan peraturan, Pasal 27, dan ketaatan pada aturan</p>
+          <ul class="konsep">
+            <li><b>Peraturan perundang-undangan</b> adalah peraturan tertulis yang memuat norma hukum dan mengikat secara umum, misalnya undang-undang dan peraturan pemerintah.</li>
+            <li><b>Tata urutan peraturan perundang-undangan</b> menurut UU Nomor 12 Tahun 2011 jo. UU Nomor 13 Tahun 2022: (1) UUD 1945, (2) Ketetapan MPR, (3) Undang-Undang/Perppu, (4) Peraturan Pemerintah, (5) Peraturan Presiden, (6) Perda Provinsi, (7) Perda Kabupaten/Kota.</li>
+            <li><b>UUD 1945 berkedudukan paling tinggi;</b> peraturan yang lebih rendah tidak boleh bertentangan dengan peraturan yang lebih tinggi.</li>
+            <li><b>Asas pembentukan peraturan perundang-undangan:</b> kejelasan tujuan; kelembagaan atau pejabat pembentuk yang tepat; kesesuaian antara jenis, hierarki, dan materi muatan; dapat dilaksanakan; kedayagunaan dan kehasilgunaan; kejelasan rumusan; keterbukaan.</li>
+            <li><b>Pasal 27 UUD 1945:</b> ayat (1) — segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan; ayat (2) — tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.</li>
+            <li><b>Ketaatan pada tata tertib sekolah:</b> datang tepat waktu, memakai seragam sesuai ketentuan, melaksanakan piket, dan tidak mengganggu teman saat belajar.</li>
+            <li><b>Ketaatan pada aturan di masyarakat:</b> membuang sampah pada tempatnya, menjaga fasilitas umum, dan menyeberang jalan pada tempatnya.</li>
+            <li><b>Jika ada peraturan yang dirasa kurang tepat,</b> sampaikan melalui musyawarah atau saluran yang tersedia — bukan dengan melanggarnya.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- ================= LATIHAN SOAL ================= -->
+      <section id="view-latihan" class="view">
+        <div class="sec-head">
+          <h2>✏️ Latihan Soal</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <button class="btn small" id="btn-print-soal">🖨️ Cetak Soal</button>
+            <button class="btn small ghost" id="btn-print-kunci">🖨️ Cetak Kunci &amp; Pembahasan</button>
+          </div>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0">50 soal dikelompokkan per bab. Jawab dulu, kunci dan pembahasan akan langsung muncul. Semangat! Tombol <b>Cetak Soal</b> untuk lembar kerja siswa (tanpa kunci), tombol <b>Cetak Kunci &amp; Pembahasan</b> untuk pegangan guru/orang tua.</p>
+        <div id="latihan-list"></div>
+        <div class="cta">
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn orange" data-go="simulasi">📝 Siap? Coba Simulasi PSAS</button>
+        </div>
+      </section>
+
+      <!-- ================= KISI-KISI ================= -->
+      <section id="view-kisi" class="view">
+        <div class="sec-head"><h2>🗂️ Kisi-kisi PSAS</h2></div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 10px">Kisi-kisi di bawah ini ditampilkan apa adanya, agar dapat dibandingkan dengan kisi-kisi yang diberikan guru di sekolah — sama atau tidak.</p>
+        <div class="kisi-title">KISI-KISI PENULISAN NASKAH<br>ASESMEN SUMATIF AKHIR SEMESTER GANJIL</div>
+        <div class="kisi-meta">
+          <table>
+            <tr><td>Mata Pelajaran</td><td>: Pendidikan Pancasila</td></tr>
+            <tr><td>Kurikulum</td><td>: Kurikulum Merdeka</td></tr>
+            <tr><td>Jumlah Soal</td><td>: 50</td></tr>
+            <tr><td>Bentuk Soal</td><td>: PG</td></tr>
+            <tr><td>Kelas</td><td>: VIII (Delapan)</td></tr>
+            <tr><td>Semester</td><td>: 1 (Ganjil)</td></tr>
+            <tr><td>Tahun Ajaran</td><td>: 2026/2027</td></tr>
+            <tr><td>Bank Soal</td><td>: SMP Islam Plus Assalamah</td></tr>
+          </table>
+        </div>
+        <div id="kisi-table"></div>
+        <div class="howto" style="margin-top:18px">
+          <h4>📝 Catatan tentang kisi-kisi ini</h4>
+          <ol>
+            <li><b>Skor tidak tertulis di kisi-kisi sumber.</b> Paket ini memakai pola yang sama dengan paket PSAS lainnya: Pilihan Ganda 1 poin. Total skor maksimal 50 (50 × 1).</li>
+            <li><b>Kisi-kisi sumber adalah dokumen PDF</b> (Kisi-kisi PP Kelas 8 PSAS TA 26-27) berisi 3 Bab dan indikator soal No. 1–50, tanpa kunci jawaban. Soal-soal pada paket ini disusun berdasarkan indikator tersebut; kunci ditentukan dari isi materi.</li>
+            <li><b>Kisi-kisi sumber tidak memuat gambar apa pun</b>, sehingga paket ini tidak memakai soal bergambar.</li>
+            <li><b>Catatan No. 43:</b> pada kisi-kisi sumber, No. 43 tercantum pada indikator Bab 1 (alasan Pancasila dijadikan dasar negara dan sifatnya sebagai ideologi terbuka), sedangkan penomoran Bab 3 dimulai dari No. 43. Pada paket ini No. 43 dijadikan soal Bab 3 tentang pengertian peraturan perundang-undangan, dan materi ideologi terbuka tetap diuji pada No. 8 dan No. 10.</li>
+            <li><b>Paket ini disusun untuk SMP Islam Plus Assalamah (Ungaran), Kelas VIII.</b></li>
+          </ol>
+        </div>
+        <div class="cta">
+          <button class="btn" data-go="latihan">✏️ Ke Latihan Soal</button>
+        </div>
+      </section>
+
+      <!-- ================= SIMULASI PSAS ================= -->
+      <section id="view-simulasi" class="view">
+        <div id="sim-start">
+          <div class="sec-head"><h2>📝 Simulasi PSAS</h2></div>
+          <div class="qcard">
+            <h3 style="margin-top:0">Petunjuk Pengerjaan</h3>
+            <ul style="margin:0;padding-left:22px">
+              <li>Jumlah soal <b>50</b>: PG No. 1–50.</li>
+              <li>Waktu pengerjaan <b>90 menit</b>. Jika waktu habis, simulasi otomatis selesai.</li>
+              <li>Gunakan <b>palet nomor</b> untuk berpindah soal. Hijau = sudah dijawab, kuning = ragu-ragu.</li>
+              <li>Tombol <b>Ragu-ragu</b> menandai soal yang belum yakin jawabannya.</li>
+              <li>Semua soal dinilai otomatis.</li>
+              <li>Total skor maksimal 50. Nilai = total skor ÷ 50 × 100.</li>
+            </ul>
+            <h3 style="margin:18px 0 4px">Identitas Peserta</h3>
+            <div class="admin-field">
+              <label for="sim-nama">Nama Siswa</label>
+              <input type="text" id="sim-nama" placeholder="Tulis nama lengkap siswa…" autocomplete="off" autocapitalize="characters" maxlength="80">
+            </div>
+            <div class="admin-field">
+              <label for="sim-kelas">Kelas</label>
+              <input type="text" id="sim-kelas" placeholder="Contoh: VIII A" autocomplete="off" maxlength="40">
+            </div>
+            <div class="admin-field">
+              <label for="sim-sekolah">Nama Sekolah</label>
+              <input type="text" id="sim-sekolah" placeholder="Contoh: SMP Islam Plus Assalamah" autocomplete="off" maxlength="80">
+            </div>
+            <div class="cta" style="justify-content:flex-start">
+              <button class="btn" id="btn-start-sim">▶️ Mulai Simulasi</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-quiz" class="hidden">
+          <div class="simbar">
+            <div class="timer" id="sim-timer">⏱️ 90:00</div>
+            <div class="prog">
+              <div style="font-weight:800;font-size:15px;margin-bottom:3px"><span id="sim-prog-text">Soal 1 dari 50</span> • Terjawab: <span id="sim-answered">0</span>/50</div>
+              <div class="progbar"><i id="sim-prog-bar"></i></div>
+            </div>
+            <button class="btn small" id="btn-finish-top" style="background:var(--bad)">✔ Selesai</button>
+          </div>
+          <div class="palette" id="sim-palette"></div>
+          <div class="legenda">
+            <span><span class="kotak" style="background:var(--good)"></span>Sudah dijawab</span>
+            <span><span class="kotak" style="background:var(--warn)"></span>Ragu-ragu</span>
+            <span><span class="kotak" style="background:var(--card)"></span>Belum dijawab</span>
+          </div>
+          <div id="sim-question"></div>
+          <div class="simnav">
+            <button class="btn ghost" id="btn-prev">⬅️ Sebelumnya</button>
+            <button class="btn ghost" id="btn-flag">🚩 Ragu-ragu</button>
+            <button class="btn" id="btn-next">Berikutnya ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HASIL ================= -->
+      <section id="view-hasil" class="view">
+        <div class="sec-head"><h2>🏆 Hasil Simulasi PSAS</h2></div>
+        <div class="hasil-nama" id="hasil-nama">👤 Nama: <b id="hasil-nama-val">—</b></div>
+        <div class="nilai-besar">
+          <div style="font-weight:800;font-size:18px">Nilai Akhir</div>
+          <div class="n" id="hasil-nilai">0</div>
+          <div class="p" id="hasil-predikat">—</div>
+          <div style="font-weight:700;opacity:.92">Total Skor: <span id="hasil-total">0</span> / 50</div>
+        </div>
+        <div class="scoregrid">
+          <div class="scorecard"><div class="angka"><span id="skor-pg">0</span>/50</div><div class="ket">Pilihan Ganda (50 soal × 1)</div></div>
+        </div>
+        <h3 style="margin:24px 0 4px;font-size:22px">📚 Pembahasan Semua Soal</h3>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Pelajari pembahasan tiap soal ya, supaya makin paham!</p>
+        <div id="hasil-review"></div>
+        <h3 style="margin:24px 0 4px;font-size:22px">🧾 Rekap Skor</h3>
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Skor Kamu</th><th>Skor Maksimal</th></tr>
+          <tr><td>Pilihan Ganda (50 soal × 1)</td><td><b id="rekap-pg">0</b></td><td>50</td></tr>
+          <tr><th>Total Skor</th><th><span id="rekap-total">0</span> / 50</th><th>Nilai: <span id="rekap-nilai">0</span></th></tr>
+        </table>
+        <div class="cta">
+          <button class="btn" id="btn-retry">🔁 Ulangi Simulasi</button>
+          <button class="btn orange" id="btn-unduh-rekap">📥 Unduh Rekap Hari Ini (Excel)</button>
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn ghost" data-go="ringkasan">📖 Baca Ringkasan Lagi</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== AREA CETAK: LEMBAR SOAL (tanpa kunci) ===== -->
+    <div id="print-soal" class="print-area" aria-hidden="true"></div>
+    <!-- ===== AREA CETAK: KUNCI & PEMBAHASAN ===== -->
+    <div id="print-kunci" class="print-area" aria-hidden="true"></div>
+
+    <footer>Dikembangkan oleh Abid Khoirul Ismail, S.Pd<br><button type="button" class="btn-admin-footer" id="btn-admin-open">🔐 Admin</button></footer>
+
+    <!-- Modal Admin -->
+    <div class="modal admin-modal" id="modal-admin" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="box">
+        <h3 id="admin-title">Panel Admin</h3>
+        <p style="margin:0;font-size:15.5px;color:var(--muted2);font-weight:600">Kelola daftar nama pembeli yang dapat membuka paket ini.</p>
+        <p class="admin-msg" id="admin-system-msg" role="alert"></p>
+        <div id="admin-login">
+          <div class="admin-field">
+            <label for="admin-pin">PIN Admin</label>
+            <input type="password" id="admin-pin" placeholder="Masukkan PIN" autocomplete="current-password">
+          </div>
+          <p class="admin-msg" id="admin-login-msg" role="alert"></p>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-close">Tutup</button>
+            <button type="button" class="btn" id="btn-admin-login">Masuk</button>
+          </div>
+        </div>
+        <div id="admin-content" class="hidden">
+          <p class="admin-msg" id="admin-msg" role="alert"></p>
+          <div class="admin-field">
+            <label for="admin-new-nama">Nama pembeli baru</label>
+            <input type="text" id="admin-new-nama" placeholder="Tulis nama lengkap pembeli…" autocomplete="off" autocapitalize="characters" maxlength="80">
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-mapel">Mapel</label>
+            <select id="admin-new-mapel">
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-ket">Keterangan (opsional)</label>
+            <input type="text" id="admin-new-ket" placeholder="Contoh: WA, Kelas VIII A, dsb." autocomplete="off" autocapitalize="characters" maxlength="120">
+          </div>
+          <button type="button" class="btn" id="btn-admin-add" style="width:100%">＋ Tambah</button>
+          <h4 style="margin:20px 0 4px;font-size:17px">Daftar Nama Pembeli</h4>
+          <div class="admin-list" id="admin-list"></div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-refresh">↻ Muat Ulang Daftar</button>
+            <button type="button" class="btn ghost" id="btn-admin-done">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal konfirmasi selesai -->
+    <div class="modal" id="modal-finish">
+      <div class="box">
+        <h3>Selesaikan Simulasi?</h3>
+        <p id="modal-finish-text" style="margin:0;font-size:16.5px"></p>
+        <div class="row">
+          <button class="btn ghost" id="btn-modal-back">Kembali Mengerjakan</button>
+          <button class="btn" id="btn-modal-yes" style="background:var(--bad)">Ya, Selesai ✔</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       TEMPEL URL /exec APPS SCRIPT DI SINI
+       Contoh: var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfyc.../exec";
+       Biarkan kosong ("") bila Apps Script belum dipasang —
+       gerbang akan terkunci dan menampilkan pesan hubungi penjual.
+       ============================================================ */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRi3IkD-9nmjKvU_luHZ1QqGcWijJ5NgDYAiBUJTK8Tss_EnQ4oqRYFQGLtDix2XLDGg/exec";
+    /* Identitas mapel paket ini — setiap mapel dibeli terpisah,
+       jadi pemeriksaan nama dan daftar pembeli selalu per mapel. */
+    var MAPEL_ID = "smp-kelas-8-pendidikan-pancasila";
+    var MAPEL_LABEL = "Pendidikan Pancasila Kelas VIII (SMP)";
+    var MAPEL_LIST = [
+      { id: "sd-kelas-4-bahasa-indonesia", label: "B. Indonesia Kelas IV (SD)" },
+      { id: "sd-kelas-4-matematika", label: "Matematika Kelas IV (SD)" },
+      { id: "sd-kelas-4-ipas", label: "IPAS Kelas IV (SD)" },
+      { id: "sd-kelas-4-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IV (SD)" },
+      { id: "sd-kelas-4-pai", label: "PAI Kelas IV (SD)" },
+      { id: "sd-kelas-4-btq", label: "BTQ Kelas IV (SD)" },
+      { id: "sd-kelas-4-seni-rupa", label: "Seni Rupa Kelas IV (SD)" },
+      { id: "sd-kelas-4-basa-jawa", label: "Basa Jawa Kelas IV (SD)" },
+      { id: "sd-kelas-4-bahasa-inggris", label: "B. Inggris Kelas IV (SD)" },
+      { id: "sd-kelas-2-bahasa-indonesia", label: "B. Indonesia Kelas II (SD)" },
+      { id: "sd-kelas-2-matematika", label: "Matematika Kelas II (SD)" },
+      { id: "sd-kelas-2-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas II (SD)" },
+      { id: "sd-kelas-2-pai", label: "PAI Kelas II (SD)" },
+      { id: "sd-kelas-2-btq", label: "BTQ Kelas II (SD)" },
+      { id: "sd-kelas-2-basa-jawa", label: "Basa Jawa Kelas II (SD)" },
+      { id: "sd-kelas-2-seni-rupa", label: "Seni Rupa Kelas II (SD)" },
+      { id: "sd-kelas-2-bahasa-inggris", label: "B. Inggris Kelas II (SD)" },
+      { id: "sd-kelas-2-pjok", label: "PJOK Kelas II (SD)" },
+      { id: "sd-kelas-5-bahasa-indonesia", label: "B. Indonesia Kelas V (SD)" },
+      { id: "sd-kelas-5-matematika", label: "Matematika Kelas V (SD)" },
+      { id: "sd-kelas-5-ipas", label: "IPAS Kelas V (SD)" },
+      { id: "sd-kelas-5-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas V (SD)" },
+      { id: "sd-kelas-5-pai", label: "PAI Kelas V (SD)" },
+      { id: "sd-kelas-5-btq", label: "BTQ Kelas V (SD)" },
+      { id: "sd-kelas-5-basa-jawa", label: "Basa Jawa Kelas V (SD)" },
+      { id: "sd-kelas-5-bahasa-inggris", label: "B. Inggris Kelas V (SD)" },
+      { id: "sd-kelas-5-seni-rupa", label: "Seni Rupa Kelas V (SD)" },
+      { id: "sd-kelas-6-bahasa-indonesia", label: "B. Indonesia Kelas VI (SD)" },
+      { id: "sd-kelas-6-matematika", label: "Matematika Kelas VI (SD)" },
+      { id: "sd-kelas-6-ipas", label: "IPAS Kelas VI (SD)" },
+      { id: "sd-kelas-6-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VI (SD)" },
+      { id: "sd-kelas-6-pai", label: "PAI Kelas VI (SD)" },
+      { id: "sd-kelas-6-btq", label: "BTQ Kelas VI (SD)" },
+      { id: "sd-kelas-6-basa-jawa", label: "Basa Jawa Kelas VI (SD)" },
+      { id: "sd-kelas-6-bahasa-inggris", label: "B. Inggris Kelas VI (SD)" },
+      { id: "sd-kelas-6-seni-rupa", label: "Seni Rupa Kelas VI (SD)" },
+      { id: "sd-kelas-3-bahasa-indonesia", label: "B. Indonesia Kelas III (SD)" },
+      { id: "sd-kelas-3-matematika", label: "Matematika Kelas III (SD)" },
+      { id: "sd-kelas-3-ipas", label: "IPAS Kelas III (SD)" },
+      { id: "sd-kelas-3-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas III (SD)" },
+      { id: "sd-kelas-3-pai", label: "PAI Kelas III (SD)" },
+      { id: "sd-kelas-3-btq", label: "BTQ Kelas III (SD)" },
+      { id: "sd-kelas-3-basa-jawa", label: "Basa Jawa Kelas III (SD)" },
+      { id: "sd-kelas-3-bahasa-inggris", label: "B. Inggris Kelas III (SD)" },
+      { id: "sd-kelas-4-pjok", label: "PJOK Kelas IV (SD)" },
+      { id: "sd-kelas-3-pjok", label: "PJOK Kelas III (SD)" },
+      { id: "smp-kelas-8-bahasa-indonesia", label: "Pendidikan Pancasila Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pai", label: "PAI Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-bahasa-indonesia", label: "Bahasa Indonesia Kelas IX (SMP)" },
+      { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)" },
+      { id: "smp-kelas-8-informatika", label: "Informatika Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-ips", label: "IPS Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IX (SMP)" },
+      { id: "semua", label: "Semua Mapel" }
+    ];
+    (function(){
+      var sel = document.getElementById("admin-new-mapel");
+      if(!sel) return;
+      MAPEL_LIST.forEach(function(m){
+        var o = document.createElement("option");
+        o.value = m.id; o.textContent = m.label;
+        if(m.id === MAPEL_ID) o.selected = true;
+        sel.appendChild(o);
+      });
+    })();
+
+    /* =============== BANK SOAL (sesuai nomor kisi-kisi) =============== */
+    var QUESTIONS = [
+      {"no": 1, "bab": 1, "type": "pg", "q": "Perhatikan pernyataan berikut.\n“Pancasila menjadi pedoman bagi seluruh rakyat Indonesia dalam bersikap dan bertindak.”\nPernyataan tersebut menunjukkan Pancasila sebagai …", "options": ["Dasar negara", "Pandangan hidup", "Ideologi negara", "Kepribadian bangsa"], "answer": 1, "explain": "Pancasila sebagai pandangan hidup berarti Pancasila menjadi pedoman dan penuntun bagi rakyat Indonesia dalam kehidupan sehari-hari."},
+      {"no": 2, "bab": 1, "type": "pg", "q": "Nilai pokok sila pertama Pancasila adalah nilai …", "options": ["Keadilan", "Persatuan", "Ketuhanan", "Kerakyatan"], "answer": 2, "explain": "Sila pertama, Ketuhanan Yang Maha Esa, mengandung nilai ketuhanan: percaya kepada Tuhan Yang Maha Esa dan menghormati agama serta kepercayaan orang lain."},
+      {"no": 3, "bab": 1, "type": "pg", "q": "Sila kedua Pancasila, Kemanusiaan yang adil dan beradab, mengandung nilai pokok …", "options": ["Kemanusiaan", "Persatuan", "Keadilan sosial", "Ketuhanan"], "answer": 0, "explain": "Sila kedua mengandung nilai kemanusiaan: mengakui dan menghormati hak asasi manusia serta bersikap adil dan beradab terhadap sesama."},
+      {"no": 4, "bab": 1, "type": "pg", "q": "Contoh penerapan nilai sila pertama di sekolah adalah …", "options": ["Memaksakan agama sendiri kepada teman", "Mengejek teman yang berbeda agama", "Melarang teman beribadah", "Menghormati teman yang berbeda agama saat beribadah"], "answer": 3, "explain": "Menghormati teman yang berbeda agama saat beribadah adalah wujud nilai ketuhanan pada sila pertama."},
+      {"no": 5, "bab": 1, "type": "pg", "q": "Pancasila sebagai dasar negara berarti …", "options": ["Pedoman hidup sehari-hari rakyat Indonesia", "Dasar dan sumber dari segala sumber hukum serta pedoman penyelenggaraan negara", "Ciri khas yang membedakan bangsa Indonesia dengan bangsa lain", "Alat untuk menghukum pelanggar hukum"], "answer": 1, "explain": "Sebagai dasar negara, Pancasila menjadi dasar penyelenggaraan negara dan sumber dari segala sumber hukum di Indonesia."},
+      {"no": 6, "bab": 1, "type": "pg", "q": "Fungsi Pancasila sebagai pemersatu bangsa tampak ketika …", "options": ["Rakyat dari berbagai suku dan agama hidup rukun dalam bingkai Negara Kesatuan Republik Indonesia", "Setiap daerah membuat aturan sendiri yang bertentangan dengan pusat", "Setiap golongan mengutamakan kepentingannya sendiri", "Pemerintah membatasi kebebasan warga negara"], "answer": 0, "explain": "Pancasila mempersatukan bangsa Indonesia yang beragam suku, agama, dan budaya dalam satu negara kesatuan."},
+      {"no": 7, "bab": 1, "type": "pg", "q": "Pancasila disebut sumber dari segala sumber hukum karena …", "options": ["Pancasila hanya berlaku bagi umat beragama", "Pancasila disusun oleh pemerintah daerah", "Semua peraturan perundang-undangan harus bersumber pada Pancasila dan tidak boleh bertentangan dengannya", "Pancasila dapat diganti setiap pergantian presiden"], "answer": 2, "explain": "Segala peraturan perundang-undangan di Indonesia harus bersumber pada Pancasila dan tidak boleh bertentangan dengan nilai-nilainya."},
+      {"no": 8, "bab": 1, "type": "pg", "q": "Pancasila dijadikan dasar negara karena …", "options": ["Disusun oleh penjajah untuk bangsa Indonesia", "Digali dari nilai-nilai luhur bangsa Indonesia sendiri", "Hanya berlaku di Pulau Jawa", "Meniru dasar negara lain"], "answer": 1, "explain": "Pancasila digali dari nilai-nilai luhur yang sudah hidup dalam masyarakat Indonesia, seperti adat istiadat, budaya, dan agama, sehingga sesuai dengan kepribadian bangsa."},
+      {"no": 9, "bab": 1, "type": "pg", "q": "Siswa yang mengamalkan nilai sila kedua akan …", "options": ["Memaksakan kehendaknya kepada teman", "Mengejek teman yang berbeda suku", "Mementingkan diri sendiri", "Menolong teman yang tertimpa musibah tanpa membedakan suku dan agama"], "answer": 3, "explain": "Menolong sesama tanpa membedakan suku dan agama adalah wujud nilai kemanusiaan pada sila kedua."},
+      {"no": 10, "bab": 1, "type": "pg", "q": "Pancasila disebut ideologi terbuka karena …", "options": ["Nilai-nilainya dapat dikembangkan sesuai dengan perkembangan zaman tanpa mengubah nilai dasarnya", "Setiap orang boleh menafsirkan Pancasila seenaknya", "Pancasila menolak semua nilai yang datang dari luar", "Pancasila hanya berlaku pada masa lalu"], "answer": 0, "explain": "Ideologi terbuka berarti Pancasila bersifat dinamis: nilai dasarnya tetap, tetapi penjabarannya dapat dikembangkan mengikuti perkembangan zaman."},
+      {"no": 11, "bab": 1, "type": "pg", "q": "Pancasila sebagai kepribadian bangsa berarti …", "options": ["Pancasila hanya dipelajari di sekolah", "Pancasila mengatur tata cara beribadah", "Pancasila menjadi ciri khas yang membedakan bangsa Indonesia dengan bangsa lain", "Pancasila menjadi hukum tertinggi setelah UUD 1945"], "answer": 2, "explain": "Sebagai kepribadian bangsa, Pancasila mencerminkan ciri khas bangsa Indonesia, misalnya sikap ramah, gotong royong, dan musyawarah."},
+      {"no": 12, "bab": 1, "type": "pg", "q": "Contoh pengamalan sila ketiga di lingkungan masyarakat adalah …", "options": ["Membeda-bedakan teman berdasarkan suku", "Mengikuti kerja bakti membersihkan lingkungan bersama warga", "Menolak gotong royong di lingkungan", "Mengutamakan kepentingan kelompok sendiri"], "answer": 1, "explain": "Kerja bakti dan gotong royong adalah wujud persatuan pada sila ketiga, Persatuan Indonesia."},
+      {"no": 13, "bab": 1, "type": "pg", "q": "Nilai pokok sila kelima Pancasila adalah nilai …", "options": ["Ketuhanan", "Persatuan", "Kerakyatan", "Keadilan sosial"], "answer": 3, "explain": "Sila kelima, Keadilan sosial bagi seluruh rakyat Indonesia, mengandung nilai keadilan sosial: keseimbangan antara hak dan kewajiban serta sikap adil terhadap sesama."},
+      {"no": 14, "bab": 1, "type": "pg", "q": "Sebagai pandangan hidup, Pancasila berfungsi sebagai …", "options": ["Pedoman dan penuntun dalam kehidupan berbangsa dan bernegara", "Alat untuk menghukum pelanggar hukum", "Kumpulan lagu kebangsaan", "Peraturan daerah"], "answer": 0, "explain": "Sebagai pandangan hidup, Pancasila menjadi pedoman bagi bangsa Indonesia dalam bersikap, bertindak, dan mengambil keputusan."},
+      {"no": 15, "bab": 1, "type": "pg", "q": "Di keluarga, nilai sila keempat dapat diamalkan dengan cara …", "options": ["Memaksakan pendapat ayah tanpa diskusi", "Membiarkan adik mengerjakan semua pekerjaan rumah", "Bermusyawarah menentukan pembagian tugas rumah", "Mengambil keputusan sendiri tanpa mendengar anggota keluarga"], "answer": 2, "explain": "Bermusyawarah adalah wujud sila keempat: Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan."},
+      {"no": 16, "bab": 1, "type": "pg", "q": "Contoh perilaku yang mencerminkan sila kelima di sekolah adalah …", "options": ["Hanya memberi tugas kepada siswa yang pandai", "Membagi tugas piket secara adil kepada semua siswa", "Membiarkan sebagian siswa tidak bekerja", "Memilih teman berdasarkan kekayaan"], "answer": 1, "explain": "Pembagian tugas yang adil mencerminkan nilai keadilan sosial pada sila kelima."},
+      {"no": 17, "bab": 1, "type": "pg", "q": "Pancasila sebagai ideologi negara berarti Pancasila menjadi …", "options": ["Sekadar lambang negara", "Peraturan lalu lintas", "Tata cara upacara bendera", "Cita-cita dan arah perjuangan bangsa Indonesia"], "answer": 3, "explain": "Sebagai ideologi negara, Pancasila menjadi cita-cita, pandangan, dan arah perjuangan bangsa Indonesia dalam mencapai tujuan nasional."},
+      {"no": 18, "bab": 1, "type": "pg", "q": "Pernyataan “Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat” menunjukkan Pancasila sebagai …", "options": ["Dasar negara", "Pandangan hidup", "Pemersatu bangsa", "Kepribadian bangsa"], "answer": 0, "explain": "Rumusan Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat, yang menjadi dasar hukum Pancasila sebagai dasar negara."},
+      {"no": 19, "bab": 1, "type": "pg", "q": "Ketika seluruh rakyat Indonesia menjadikan Pancasila sebagai pegangan dalam kehidupan sehari-hari, Pancasila berperan sebagai …", "options": ["Dasar negara", "Sumber hukum", "Pandangan hidup", "Ideologi tertutup"], "answer": 2, "explain": "Menjadikan Pancasila pegangan hidup sehari-hari berarti Pancasila berperan sebagai pandangan hidup bangsa."},
+      {"no": 20, "bab": 1, "type": "pg", "q": "Pemerintah membuat peraturan yang menjamin kebebasan beragama bagi seluruh warga. Tindakan tersebut menunjukkan Pancasila sebagai dasar negara karena …", "options": ["Peraturan itu hanya menguntungkan satu agama", "Peraturan itu bersumber pada nilai Ketuhanan Yang Maha Esa", "Peraturan itu dibuat tanpa musyawarah", "Peraturan itu mengabaikan nilai-nilai Pancasila"], "answer": 1, "explain": "Peraturan yang menjamin kebebasan beragama bersumber pada sila pertama, Ketuhanan Yang Maha Esa, sehingga menjadi bukti Pancasila sebagai dasar penyelenggaraan negara."},
+      {"no": 21, "bab": 1, "type": "pg", "q": "Bangsa Indonesia dikenal sebagai bangsa yang ramah dan gemar bergotong royong. Hal ini menunjukkan Pancasila sebagai …", "options": ["Dasar negara", "Pandangan hidup", "Kepribadian bangsa", "Sumber hukum"], "answer": 2, "explain": "Sikap ramah dan gotong royong adalah ciri khas bangsa Indonesia yang bersumber dari nilai-nilai Pancasila, sehingga menunjukkan Pancasila sebagai kepribadian bangsa."},
+      {"no": 22, "bab": 2, "type": "pg", "q": "Konstitusi adalah …", "options": ["Kumpulan lagu daerah", "Peraturan sekolah", "Tata cara upacara bendera", "Hukum dasar yang menjadi pedoman penyelenggaraan negara"], "answer": 3, "explain": "Konstitusi adalah hukum dasar suatu negara yang mengatur penyelenggaraan negara, pembagian kekuasaan, serta hak dan kewajiban warga negara."},
+      {"no": 23, "bab": 2, "type": "pg", "q": "Istilah lain dari konstitusi adalah …", "options": ["Undang-undang dasar", "Peraturan desa", "Tata tertib sekolah", "Keputusan rapat"], "answer": 0, "explain": "Konstitusi sering disebut undang-undang dasar (UUD), yaitu hukum dasar tertulis suatu negara."},
+      {"no": 24, "bab": 2, "type": "pg", "q": "Konstitusi pertama yang berlaku di Indonesia setelah kemerdekaan adalah …", "options": ["UUDS 1950", "Konstitusi RIS 1949", "UUD 1945", "Piagam Jakarta"], "answer": 2, "explain": "UUD 1945 adalah konstitusi pertama Indonesia, disahkan pada 18 Agustus 1945, sehari setelah Proklamasi Kemerdekaan."},
+      {"no": 25, "bab": 2, "type": "pg", "q": "Setelah UUD 1945, konstitusi yang berlaku pada masa Republik Indonesia Serikat adalah …", "options": ["UUDS 1950", "Konstitusi RIS 1949", "UUD 1945", "Dekrit Presiden 5 Juli 1959"], "answer": 1, "explain": "Konstitusi RIS 1949 berlaku pada 27 Desember 1949 sampai 17 Agustus 1950, ketika Indonesia berbentuk negara serikat."},
+      {"no": 26, "bab": 2, "type": "pg", "q": "Salah satu fungsi konstitusi adalah …", "options": ["Memberi kekuasaan tanpa batas kepada pemerintah", "Menghapus hak-hak warga negara", "Menggantikan kedudukan Pancasila", "Membatasi kekuasaan pemerintah agar tidak bertindak sewenang-wenang"], "answer": 3, "explain": "Konstitusi membatasi kekuasaan pemerintah dan menjamin hak-hak warga negara, sehingga pemerintah tidak dapat bertindak sewenang-wenang."},
+      {"no": 27, "bab": 2, "type": "pg", "q": "Konstitusi dan UUD 1945 memiliki hubungan …", "options": ["UUD 1945 adalah wujud konstitusi tertulis di Indonesia", "Konstitusi berkedudukan lebih rendah daripada peraturan daerah", "UUD 1945 tidak termasuk konstitusi", "Konstitusi hanya berlaku di daerah tertentu"], "answer": 0, "explain": "UUD 1945 adalah konstitusi tertulis Indonesia, yaitu hukum dasar yang menjadi pedoman penyelenggaraan negara."},
+      {"no": 28, "bab": 2, "type": "pg", "q": "Pembukaan UUD 1945 terdiri atas …", "options": ["2 alinea", "3 alinea", "4 alinea", "5 alinea"], "answer": 2, "explain": "Pembukaan UUD 1945 terdiri atas 4 alinea; rumusan Pancasila tercantum dalam alinea keempat."},
+      {"no": 29, "bab": 2, "type": "pg", "q": "Amandemen UUD 1945 adalah …", "options": ["Penggantian UUD 1945 dengan undang-undang yang baru", "Perubahan atau penyempurnaan terhadap UUD 1945", "Pembatalan seluruh isi UUD 1945", "Penambahan pasal tanpa persetujuan MPR"], "answer": 1, "explain": "Amandemen adalah perubahan atau penyempurnaan UUD 1945 yang dilakukan oleh MPR untuk menyesuaikannya dengan perkembangan zaman."},
+      {"no": 30, "bab": 2, "type": "pg", "q": "Keteladanan para perumus dasar negara yang patut diteladani adalah …", "options": ["Mengutamakan kepentingan pribadi", "Memaksakan kehendak sendiri", "Mengabaikan persatuan bangsa", "Bermusyawarah dan menghargai perbedaan pendapat"], "answer": 3, "explain": "Para perumus dasar negara bermusyawarah dengan menghargai perbedaan pendapat hingga mencapai kesepakatan, sikap yang patut diteladani."},
+      {"no": 31, "bab": 2, "type": "pg", "q": "Sikap para pendiri bangsa saat merumuskan dasar negara yang dapat diteladani siswa adalah …", "options": ["Rela berkorban demi kepentingan bangsa dan negara", "Mementingkan golongan sendiri", "Menolak mendengar pendapat orang lain", "Menghindari musyawarah"], "answer": 0, "explain": "Para pendiri bangsa rela berkorban dan mengutamakan kepentingan bangsa di atas kepentingan pribadi atau golongan."},
+      {"no": 32, "bab": 2, "type": "pg", "q": "UUD 1945 ditetapkan dan disahkan pada tanggal …", "options": ["1 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "5 Juli 1959"], "answer": 2, "explain": "UUD 1945 disahkan oleh PPKI pada 18 Agustus 1945, sehari setelah Proklamasi Kemerdekaan 17 Agustus 1945."},
+      {"no": 33, "bab": 2, "type": "pg", "q": "Lembaga yang mengesahkan UUD 1945 adalah …", "options": ["BPUPKI", "PPKI", "Panitia Sembilan", "MPR"], "answer": 1, "explain": "PPKI (Panitia Persiapan Kemerdekaan Indonesia) mengesahkan UUD 1945 dalam sidangnya pada 18 Agustus 1945."},
+      {"no": 34, "bab": 2, "type": "pg", "q": "UUD 1945 telah diamandemen sebanyak …", "options": ["1 kali", "2 kali", "3 kali", "4 kali"], "answer": 3, "explain": "UUD 1945 diamandemen sebanyak 4 kali, yaitu pada tahun 1999, 2000, 2001, dan 2002."},
+      {"no": 35, "bab": 2, "type": "pg", "q": "Amandemen UUD 1945 dilakukan pada tahun …", "options": ["1945–1949", "1950–1959", "1999–2002", "2003–2009"], "answer": 2, "explain": "Amandemen UUD 1945 dilakukan empat kali pada tahun 1999, 2000, 2001, dan 2002."},
+      {"no": 36, "bab": 2, "type": "pg", "q": "Salah satu muatan yang diatur dalam UUD 1945 adalah …", "options": ["Hak dan kewajiban warga negara", "Harga barang di pasar", "Jadwal pelajaran di sekolah", "Nama-nama pahlawan nasional"], "answer": 0, "explain": "UUD 1945 antara lain mengatur tentang hak dan kewajiban warga negara, bentuk dan kedaulatan negara, serta lembaga-lembaga negara."},
+      {"no": 37, "bab": 2, "type": "pg", "q": "UUD 1945 mengatur tentang bentuk dan kedaulatan negara. Hal ini tercantum dalam Pasal 1 yang menyatakan bahwa …", "options": ["Presiden berkuasa tanpa batas", "Kedaulatan berada di tangan rakyat", "Negara berbentuk kerajaan", "Kedaulatan berada di tangan golongan tertentu"], "answer": 1, "explain": "Pasal 1 ayat (2) UUD 1945 menyatakan bahwa kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar."},
+      {"no": 38, "bab": 2, "type": "pg", "q": "BPUPKI dibentuk untuk …", "options": ["Mengesahkan UUD 1945", "Menyusun peraturan daerah", "Memilih presiden pertama", "Mempersiapkan kemerdekaan Indonesia"], "answer": 3, "explain": "BPUPKI (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia) dibentuk untuk menyelidiki dan mempersiapkan kemerdekaan Indonesia, termasuk merumuskan dasar negara."},
+      {"no": 39, "bab": 2, "type": "pg", "q": "Tokoh yang menyampaikan usulan dasar negara pada 1 Juni 1945 adalah …", "options": ["Mohammad Hatta", "Muhammad Yamin", "Soekarno", "Soepomo"], "answer": 2, "explain": "Soekarno menyampaikan pidato tentang dasar negara pada 1 Juni 1945, yang kemudian diperingati sebagai Hari Lahir Pancasila."},
+      {"no": 40, "bab": 2, "type": "pg", "q": "Panitia Sembilan bertugas …", "options": ["Merumuskan Piagam Jakarta sebagai rumusan awal dasar negara", "Mengesahkan UUD 1945", "Memilih presiden dan wakil presiden", "Menyusun UUDS 1950"], "answer": 0, "explain": "Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945, yang menjadi rumusan awal dasar negara Indonesia."},
+      {"no": 41, "bab": 2, "type": "pg", "q": "Ketua BPUPKI adalah …", "options": ["Soekarno", "Dr. Radjiman Wedyodiningrat", "Mohammad Hatta", "Achmad Soebardjo"], "answer": 1, "explain": "BPUPKI diketuai oleh Dr. Radjiman Wedyodiningrat."},
+      {"no": 42, "bab": 2, "type": "pg", "q": "PPKI dibentuk pada tanggal …", "options": ["29 April 1945", "1 Juni 1945", "22 Juni 1945", "7 Agustus 1945"], "answer": 3, "explain": "PPKI (Panitia Persiapan Kemerdekaan Indonesia) dibentuk pada 7 Agustus 1945 untuk mempersiapkan kemerdekaan Indonesia."},
+      {"no": 43, "bab": 3, "type": "pg", "q": "Peraturan perundang-undangan adalah …", "options": ["Aturan tidak tertulis yang hidup dalam masyarakat", "Keputusan pribadi seseorang", "Peraturan tertulis yang memuat norma hukum dan mengikat secara umum", "Tata tertib keluarga"], "answer": 2, "explain": "Peraturan perundang-undangan adalah peraturan tertulis yang memuat norma hukum dan mengikat secara umum, misalnya undang-undang dan peraturan pemerintah."},
+      {"no": 44, "bab": 3, "type": "pg", "q": "Contoh sikap taat pada tata tertib sekolah adalah …", "options": ["Datang tepat waktu dan memakai seragam sesuai ketentuan", "Membolos saat pelajaran berlangsung", "Membuang sampah sembarangan", "Mengganggu teman saat belajar"], "answer": 0, "explain": "Datang tepat waktu dan memakai seragam sesuai ketentuan adalah wujud ketaatan pada tata tertib sekolah."},
+      {"no": 45, "bab": 3, "type": "pg", "q": "Pasal 27 UUD 1945 menyatakan bahwa segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan. Hal ini berarti …", "options": ["Hanya pejabat yang tunduk pada hukum", "Semua warga negara diperlakukan sama di hadapan hukum", "Warga yang kaya mendapat perlakuan istimewa", "Hukum hanya berlaku bagi orang dewasa"], "answer": 1, "explain": "Pasal 27 ayat (1) UUD 1945 menjamin kesamaan kedudukan setiap warga negara di dalam hukum dan pemerintahan tanpa membeda-bedakan."},
+      {"no": 46, "bab": 3, "type": "pg", "q": "Jika ada peraturan sekolah yang dirasa kurang tepat, sikap yang benar adalah …", "options": ["Melanggarnya diam-diam", "Mengajak teman melanggar bersama", "Mengabaikan peraturan itu", "Menyampaikannya melalui musyawarah atau saluran yang tersedia"], "answer": 3, "explain": "Peraturan yang dirasa kurang tepat disampaikan melalui musyawarah atau saluran yang tersedia, bukan dengan melanggarnya."},
+      {"no": 47, "bab": 3, "type": "pg", "q": "Urutan peraturan perundang-undangan yang benar dari yang tertinggi adalah …", "options": ["Undang-Undang – UUD 1945 – Peraturan Pemerintah – Peraturan Presiden", "Peraturan Daerah – Peraturan Pemerintah – Undang-Undang – UUD 1945", "UUD 1945 – Ketetapan MPR – Undang-Undang/Perppu – Peraturan Pemerintah", "Peraturan Presiden – Peraturan Pemerintah – Undang-Undang – Ketetapan MPR"], "answer": 2, "explain": "Menurut UU Nomor 12 Tahun 2011 jo. UU Nomor 13 Tahun 2022, tata urutannya adalah UUD 1945, Ketetapan MPR, Undang-Undang/Perppu, Peraturan Pemerintah, Peraturan Presiden, Perda Provinsi, dan Perda Kabupaten/Kota."},
+      {"no": 48, "bab": 3, "type": "pg", "q": "Peraturan perundang-undangan yang kedudukannya paling tinggi adalah …", "options": ["UUD 1945", "Undang-Undang", "Peraturan Pemerintah", "Peraturan Daerah"], "answer": 0, "explain": "UUD 1945 berkedudukan paling tinggi dalam tata urutan peraturan perundang-undangan di Indonesia."},
+      {"no": 49, "bab": 3, "type": "pg", "q": "Contoh ketaatan pada aturan di masyarakat adalah …", "options": ["Membuang sampah pada tempatnya dan tidak merusak fasilitas umum", "Mencoret-coret dinding sekolah", "Menyeberang jalan sembarangan", "Bermain petasan di jalan raya"], "answer": 0, "explain": "Membuang sampah pada tempatnya dan menjaga fasilitas umum adalah wujud ketaatan pada aturan di masyarakat."},
+      {"no": 50, "bab": 3, "type": "pg", "q": "Salah satu asas pembentukan peraturan perundang-undangan adalah …", "options": ["Kerahasiaan dalam penyusunan peraturan", "Kepentingan segelintir orang", "Rumusan yang membingungkan", "Kejelasan tujuan"], "answer": 3, "explain": "Asas-asas pembentukan peraturan perundang-undangan antara lain kejelasan tujuan, kedayagunaan dan kehasilgunaan, kejelasan rumusan, serta keterbukaan."}
+    ];
+    var BAB_NAMES = {1:"Bab 1 • Pancasila dalam Kehidupan Bangsaku", 2:"Bab 2 • Pedoman Negaraku", 3:"Bab 3 • Peraturan di Negaraku"};
+    var TYPE_NAMES = {pg:"Pilihan Ganda"};
+    var TYPE_SCORE = {pg:1};
+    function byNo(n){ for(var i=0;i<QUESTIONS.length;i++){ if(QUESTIONS[i].no===n) return QUESTIONS[i]; } return null; }
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function nl2br(s){ return esc(s).replace(/\n/g,"<br>"); }
+    /* Penanda tebal/miring dari sumber diubah menjadi <b>/<i> SETELAH esc(),
+       jadi tidak ada tag mentah di dalam string soal. */
+    function fmt(s){ return esc(s).replace(/\[\[b\]\]/g,"<b>").replace(/\[\[\/b\]\]/g,"</b>").replace(/\[\[i\]\]/g,"<i>").replace(/\[\[\/i\]\]/g,"</i>"); }
+    function fmtBr(s){ return fmt(s).replace(/\n/g,"<br>"); }
+    function optText(q,op){ return q.optionsHtml ? op : esc(op); }
+    function norm(s){ return String(s==null?"":s).toLowerCase().trim().replace(/\s+/g," ").replace(/[.?!]+$/,""); }
+
+    /* =============== NAMA PEMILIK PAKET (gerbang akses) =============== */
+    var OWNER_KEY = "paket-asas-pp8-nama";
+    var ownerName = "";
+    try{ ownerName = String(sessionStorage.getItem(OWNER_KEY) || "").trim().replace(/\s+/g, " ").toUpperCase(); }catch(e){ ownerName = ""; }
+    function saveOwnerName(n){ ownerName = String(n == null ? "" : n).trim().replace(/\s+/g, " ").toUpperCase(); try{ sessionStorage.setItem(OWNER_KEY, ownerName); }catch(e){} }
+    function forceUpperInput(el){
+      if(!el) return;
+      var applyUpper = function(){
+        var v = el.value, u = String(v == null ? "" : v).toUpperCase();
+        if(v !== u){
+          var s = el.selectionStart, en = el.selectionEnd;
+          el.value = u;
+          try{ if(s != null && en != null) el.setSelectionRange(s, en); }catch(e){}
+        }
+      };
+      el.addEventListener("input", applyUpper);
+      el.addEventListener("change", applyUpper);
+      el.addEventListener("blur", applyUpper);
+    }
+    function refreshOwnerUI(){
+      var on = document.getElementById("owner-name"); if(on) on.textContent = ownerName || "—";
+      var hv = document.getElementById("hasil-nama-val"); if(hv) hv.textContent = ownerName || "—";
+      var rp = document.getElementById("ringkasan-print-nama"); if(rp) rp.textContent = "Nama: " + (ownerName || "—") + "  •  Paket PSAS Pendidikan Pancasila Kelas VIII — Ringkasan Materi";
+    }
+
+    /* =============== NAVIGASI =============== */
+    var VIEWS = ["home","ringkasan","kisi","latihan","simulasi","hasil"];
+    function showView(name){
+      for(var i=0;i<VIEWS.length;i++){
+        document.getElementById("view-"+VIEWS[i]).classList.toggle("active", VIEWS[i]===name);
+      }
+      var btns = document.querySelectorAll(".navbtn");
+      for(var j=0;j<btns.length;j++){ btns[j].classList.toggle("active", btns[j].getAttribute("data-nav")===name); }
+      window.scrollTo(0,0);
+    }
+    var navBtns = document.querySelectorAll("[data-nav]");
+    for(var nb=0; nb<navBtns.length; nb++){ navBtns[nb].addEventListener("click", function(){ showView(this.getAttribute("data-nav")); }); }
+    var goBtns = document.querySelectorAll("[data-go]");
+    for(var gb=0; gb<goBtns.length; gb++){ goBtns[gb].addEventListener("click", function(){ showView(this.getAttribute("data-go")); }); }
+    function printWithMode(mode){
+      if(typeof renderPrintAreas === "function"){ renderPrintAreas(); }
+      refreshOwnerUI();
+      document.body.setAttribute("data-print", mode);
+      setTimeout(function(){ window.print(); }, 60);
+    }
+    window.addEventListener("afterprint", function(){ document.body.removeAttribute("data-print"); });
+    document.getElementById("btn-print").addEventListener("click", function(){ printWithMode("ringkasan"); });
+
+    function renderPrintAreas(){
+      /* --- Lembar Soal (tanpa kunci & tanpa pembahasan) --- */
+      var sh = '<div class="p-head"><h1>Paket PSAS Pendidikan Pancasila Kelas VIII — Latihan Soal</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Jumlah soal: 50 (PG No. 1–50) • Skor maksimal: 50</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>'
+        + '<div class="p-petunjuk"><b>Petunjuk:</b> Bacalah setiap soal dengan teliti. Untuk Pilihan Ganda, beri tanda silang (×) pada huruf jawaban yang paling tepat.</div>';
+      var lastBabS = 0;
+      var sortedS = QUESTIONS.slice().sort(function(a,b){ return a.no-b.no; });
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabS){ lastBabS=q.bab; sh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        sh += '<div class="pq">';
+        if(q.stimulus){ sh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        sh += '<span class="pq-no">'+q.no+'. </span><span style="font-weight:600">'+fmt(q.q)+'</span>';
+        if(q.type==="pg"){
+          sh += '<ul class="pq-opts">';
+          q.options.forEach(function(op,i){ sh += '<li><b>'+"ABCD"[i]+'.</b> '+optText(q,op)+'</li>'; });
+          sh += '</ul>';
+        }
+        sh += '</div>';
+      });
+      sh += '<p style="text-align:center;font-weight:700;margin-top:20px">— Selamat mengerjakan, semoga berhasil! —</p>';
+      document.getElementById("print-soal").innerHTML = sh;
+
+      /* --- Kunci & Pembahasan (untuk guru / orang tua) --- */
+      var kh = '<div class="p-head"><h1>Paket PSAS Pendidikan Pancasila Kelas VIII — Kunci &amp; Pembahasan</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Pegangan guru / orang tua — kunci jawaban dan pembahasan 50 soal latihan</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>';
+      var lastBabK = 0;
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabK){ lastBabK=q.bab; kh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        kh += '<div class="pk-item"><h4>No. '+q.no+' • '+TYPE_NAMES[q.type]+' • Skor '+TYPE_SCORE[q.type]+'</h4>';
+        if(q.stimulus){ kh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        kh += '<div style="font-weight:600">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+"ABCD"[q.answer]+'. '+optText(q,q.options[q.answer])+'</div>';
+        }
+        kh += '<p class="pk-exp"><b>Pembahasan:</b> '+fmt(q.explain)+'</p></div>';
+      });
+      document.getElementById("print-kunci").innerHTML = kh;
+    }
+    renderPrintAreas();
+
+    /* =============== GERBANG NAMA TERVERIFIKASI =============== */
+    function isBackendReady(){ return !!(APPS_SCRIPT_URL && String(APPS_SCRIPT_URL).trim() !== ""); }
+    function normalizeName(s){ return String(s == null ? "" : s).toLowerCase().trim().replace(/\s+/g, " "); }
+    function showGateError(msg){
+      var err = document.getElementById("gate-error");
+      err.textContent = msg; err.classList.add("show");
+    }
+    function hideGateError(){ document.getElementById("gate-error").classList.remove("show"); }
+    function refreshGateSystemMsg(){
+      var el = document.getElementById("gate-system-msg");
+      var btn = document.getElementById("btn-buka-paket");
+      if(!isBackendReady()){
+        el.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        el.classList.add("show");
+        if(btn){ btn.disabled = true; }
+      } else {
+        el.textContent = ""; el.classList.remove("show");
+        if(btn){ btn.disabled = false; }
+      }
+    }
+    function unlockPackage(){
+      document.getElementById("gate").classList.add("hidden");
+      document.body.classList.remove("locked");
+      document.getElementById("owner-bar").classList.remove("hidden");
+      refreshOwnerUI();
+      renderPrintAreas();
+    }
+    function lockPackage(){
+      var inp = document.getElementById("gate-nama");
+      inp.value = ownerName || "";
+      hideGateError();
+      refreshGateSystemMsg();
+      document.getElementById("gate").classList.remove("hidden");
+      document.body.classList.add("locked");
+      setTimeout(function(){ inp.focus(); inp.select(); }, 60);
+      window.scrollTo(0,0);
+    }
+    document.getElementById("gate-form").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var raw = document.getElementById("gate-nama").value;
+      var displayName = String(raw || "").trim().replace(/\s+/g, " ").toUpperCase();
+      document.getElementById("gate-nama").value = displayName;
+      if(!isBackendReady()){
+        showGateError("Sistem pemeriksaan nama belum dipasang. Hubungi penjual.");
+        var sm = document.getElementById("gate-system-msg");
+        sm.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual."; sm.classList.add("show");
+        return;
+      }
+      if(!displayName){
+        showGateError("Nama lengkap wajib diisi.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      if(displayName.length < 3){
+        showGateError("Nama lengkap minimal 3 huruf.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      hideGateError();
+      var btn = document.getElementById("btn-buka-paket");
+      var labelAsli = btn.textContent;
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa nama…";
+      var namaNorm = normalizeName(displayName);
+      var url = APPS_SCRIPT_URL + "?action=check&nama=" + encodeURIComponent(namaNorm) + "&mapel=" + encodeURIComponent(MAPEL_ID);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = labelAsli;
+          if(data && data.allowed){
+            saveOwnerName(displayName);
+            unlockPackage();
+          } else {
+            showGateError("Nama belum terdaftar. Silakan hubungi penjual.");
+            document.getElementById("gate-nama").focus();
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = labelAsli;
+          showGateError("Tidak bisa memeriksa nama. Periksa internet Anda lalu coba lagi.");
+        });
+    });
+    forceUpperInput(document.getElementById("gate-nama"));
+    forceUpperInput(document.getElementById("admin-new-nama"));
+    forceUpperInput(document.getElementById("admin-new-ket"));
+    forceUpperInput(document.getElementById("sim-nama"));
+    document.getElementById("gate-nama").addEventListener("input", function(){
+      hideGateError();
+    });
+    document.getElementById("btn-ganti-nama").addEventListener("click", lockPackage);
+    refreshGateSystemMsg();
+    if(isBackendReady() && ownerName && ownerName.length >= 3){ unlockPackage(); } else { refreshOwnerUI(); if(!isBackendReady()){ refreshGateSystemMsg(); } }
+
+    /* =============== PANEL ADMIN =============== */
+    var adminPin = "";
+    function setAdminMsg(id, msg, kind){
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(!msg){ el.textContent = ""; el.className = "admin-msg"; return; }
+      el.textContent = msg; el.className = "admin-msg show " + (kind || "info");
+    }
+    function renderAdminList(rows){
+      var host = document.getElementById("admin-list");
+      if(!rows || rows.length === 0){
+        host.innerHTML = '<div class="admin-empty">Belum ada nama pembeli terdaftar.</div>';
+        return;
+      }
+      var html = "";
+      rows.forEach(function(r){
+        var meta = [];
+        if(r.mapel) meta.push("Mapel: " + (r.mapel === "semua" ? "Semua Mapel" : (r.mapel === MAPEL_ID ? MAPEL_LABEL : esc(r.mapel))));
+        if(r.tanggal) meta.push(esc(r.tanggal));
+        if(r.ket) meta.push(esc(r.ket));
+        html += '<div class="admin-row"><div class="info"><b>' + esc(String(r.nama || "").toUpperCase()) + '</b>'
+          + (meta.length ? '<span>' + meta.join(" • ") + '</span>' : '')
+          + '</div><button type="button" class="btn-hapus" data-admin-remove="' + esc(String(r.row)) + '">Hapus</button></div>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-admin-remove]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var row = b.getAttribute("data-admin-remove");
+          removeBuyer(row, b);
+        });
+      });
+    }
+    function loadAdminList(){
+      if(!isBackendReady()){ setAdminMsg("admin-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return Promise.resolve(); }
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(adminPin);
+      return fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(!data || !data.ok){ throw new Error("pin"); }
+          renderAdminList(data.rows || []);
+        });
+    }
+    function postAdmin(payload){
+      return fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json(); });
+    }
+    function addBuyer(){
+      var namaEl = document.getElementById("admin-new-nama");
+      var ketEl = document.getElementById("admin-new-ket");
+      var mapelEl = document.getElementById("admin-new-mapel");
+      var nama = namaEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      var ket = ketEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      namaEl.value = nama; ketEl.value = ket;
+      var mapel = mapelEl ? mapelEl.value : MAPEL_ID;
+      if(!nama){ setAdminMsg("admin-msg", "Nama pembeli baru wajib diisi.", "err"); namaEl.focus(); return; }
+      var btn = document.getElementById("btn-admin-add");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan…";
+      postAdmin({ action: "add", pin: adminPin, nama: nama, ket: ket, mapel: mapel })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil ditambahkan.", "ok");
+            namaEl.value = ""; ketEl.value = "";
+            if(mapelEl) mapelEl.value = MAPEL_ID;
+            return loadAdminList();
+          } else {
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menambahkan nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function removeBuyer(row, btnEl){
+      if(btnEl){ btnEl.disabled = true; btnEl.textContent = "…"; }
+      postAdmin({ action: "remove", pin: adminPin, row: isNaN(+row) ? row : +row })
+        .then(function(data){
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil dihapus.", "ok");
+            return loadAdminList();
+          } else {
+            if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menghapus nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function openAdmin(){
+      var modal = document.getElementById("modal-admin");
+      modal.classList.add("show");
+      setAdminMsg("admin-login-msg", "", "");
+      setAdminMsg("admin-msg", "", "");
+      var sys = document.getElementById("admin-system-msg");
+      if(!isBackendReady()){
+        sys.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        sys.className = "admin-msg show err";
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        return;
+      }
+      sys.textContent = ""; sys.className = "admin-msg";
+      if(adminPin){
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.remove("hidden");
+        loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+      } else {
+        document.getElementById("admin-login").classList.remove("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        setTimeout(function(){ document.getElementById("admin-pin").focus(); }, 60);
+      }
+    }
+    function closeAdmin(){ document.getElementById("modal-admin").classList.remove("show"); }
+    document.getElementById("btn-admin-open").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-open-gate").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-close").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-done").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-login").addEventListener("click", function(){
+      var pin = document.getElementById("admin-pin").value;
+      if(!isBackendReady()){ setAdminMsg("admin-login-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return; }
+      if(!pin){ setAdminMsg("admin-login-msg", "PIN wajib diisi.", "err"); return; }
+      var btn = document.getElementById("btn-admin-login");
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa…";
+      setAdminMsg("admin-login-msg", "", "");
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(pin);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "Masuk";
+          if(data && data.ok){
+            adminPin = pin;
+            document.getElementById("admin-pin").value = "";
+            document.getElementById("admin-login").classList.add("hidden");
+            document.getElementById("admin-content").classList.remove("hidden");
+            setAdminMsg("admin-msg", "", "");
+            renderAdminList(data.rows || []);
+          } else {
+            setAdminMsg("admin-login-msg", "PIN salah.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "Masuk";
+          setAdminMsg("admin-login-msg", "Tidak bisa memeriksa PIN. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    });
+    document.getElementById("admin-pin").addEventListener("keydown", function(ev){
+      if(ev.key === "Enter"){ ev.preventDefault(); document.getElementById("btn-admin-login").click(); }
+    });
+    document.getElementById("btn-admin-add").addEventListener("click", addBuyer);
+    document.getElementById("btn-admin-refresh").addEventListener("click", function(){
+      setAdminMsg("admin-msg", "", "");
+      loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+    });
+
+    var btnPS = document.getElementById("btn-print-soal");
+    if(btnPS){ btnPS.addEventListener("click", function(){ printWithMode("soal"); }); }
+    var btnPK = document.getElementById("btn-print-kunci");
+    if(btnPK){ btnPK.addEventListener("click", function(){ printWithMode("kunci"); }); }
+
+    function qHeadHtml(q){
+      return '<div class="qhead"><span class="qno">No. '+q.no+'</span>'
+        +'<span class="qtype '+q.type+'">'+TYPE_NAMES[q.type]+'</span>'
+        +'<span class="qtype">'+BAB_NAMES[q.bab]+'</span>'
+        +'<span class="qskor">Skor: '+TYPE_SCORE[q.type]+'</span></div>';
+    }
+
+    /* =============== LATIHAN SOAL =============== */
+    function renderLatihan(){
+      var host = document.getElementById("latihan-list");
+      var html = "", lastBab = 0;
+      var order = [];
+      QUESTIONS.forEach(function(q){ order.push(q); });
+      order.sort(function(a,b){ if(a.bab!==b.bab) return a.bab-b.bab; return a.no-b.no; });
+      order.forEach(function(q){
+        if(q.bab!==lastBab){ lastBab=q.bab; html += '<h3 style="margin:26px 0 4px;font-size:22px">'+BAB_NAMES[q.bab]+'</h3>'; }
+        html += '<div class="qcard" id="lat-'+q.no+'">'+qHeadHtml(q);
+        if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        html += '<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          html += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            html += '<button class="opt" data-lat-pg="'+q.no+'" data-idx="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+          });
+          html += '</div><div class="explain" id="lat-ex-'+q.no+'"></div>';
+        }
+        html += '</div>';
+      });
+      host.innerHTML = html;
+
+      var pgBtns = host.querySelectorAll("[data-lat-pg]");
+      pgBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-pg"), idx = +btn.getAttribute("data-idx"), q = byNo(no);
+          var card = document.getElementById("lat-"+no);
+          var opts = card.querySelectorAll(".opt");
+          opts.forEach(function(o,i){ o.disabled = true; o.classList.toggle("benar", i===q.answer); o.classList.remove("sel"); });
+          if(idx!==q.answer){ btn.classList.add("salah"); }
+          var ex = document.getElementById("lat-ex-"+no);
+          ex.className = "explain show " + (idx===q.answer ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(idx===q.answer ? "🎉 Benar! Kerja bagus." : "Belum tepat. Jawaban yang benar: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain);
+        });
+      });
+    }
+    renderLatihan();
+
+    /* =============== KISI-KISI (sesuai berkas kisi-kisi PSAS) =============== */
+    var KISI = [{"bab": 1, "rows": [["Peserta didik dapat menentukan kedudukan Pancasila berdasarkan pernyataan atau kasus.", "PG", 1, 1], ["Peserta didik dapat menjelaskan nilai pokok sila-sila Pancasila (sila pertama).", "PG", 2, 1], ["Peserta didik dapat menjelaskan nilai pokok sila-sila Pancasila (sila kedua).", "PG", 3, 1], ["Peserta didik dapat menerapkan nilai Pancasila dalam kehidupan sehari-hari (sila pertama).", "PG", 4, 1], ["Peserta didik dapat menjelaskan fungsi Pancasila bagi bangsa dan negara (dasar negara).", "PG", 5, 1], ["Peserta didik dapat menjelaskan fungsi Pancasila bagi bangsa dan negara (pemersatu bangsa).", "PG", 6, 1], ["Peserta didik dapat menjelaskan fungsi Pancasila bagi bangsa dan negara (sumber hukum).", "PG", 7, 1], ["Peserta didik dapat menjelaskan alasan Pancasila dijadikan dasar negara.", "PG", 8, 1], ["Peserta didik dapat menerapkan nilai Pancasila dalam kehidupan sehari-hari (sila kedua).", "PG", 9, 1], ["Peserta didik dapat menjelaskan sifat Pancasila sebagai ideologi terbuka.", "PG", 10, 1], ["Peserta didik dapat menentukan kedudukan Pancasila (kepribadian bangsa).", "PG", 11, 1], ["Peserta didik dapat menerapkan nilai Pancasila dalam kehidupan sehari-hari (sila ketiga).", "PG", 12, 1], ["Peserta didik dapat menjelaskan nilai pokok sila-sila Pancasila (sila kelima).", "PG", 13, 1], ["Peserta didik dapat menjelaskan fungsi Pancasila bagi bangsa dan negara (pandangan hidup).", "PG", 14, 1], ["Peserta didik dapat menerapkan nilai Pancasila dalam kehidupan sehari-hari (sila keempat di keluarga).", "PG", 15, 1], ["Peserta didik dapat menerapkan nilai Pancasila dalam kehidupan sehari-hari (sila kelima di sekolah).", "PG", 16, 1], ["Peserta didik dapat menentukan kedudukan Pancasila (ideologi negara).", "PG", 17, 1], ["Peserta didik dapat menentukan kedudukan Pancasila (dasar negara).", "PG", 18, 1], ["Peserta didik dapat menentukan kedudukan Pancasila (pandangan hidup).", "PG", 19, 1], ["Peserta didik dapat menganalisis hubungan Pancasila sebagai dasar negara dengan praktik penyelenggaraan negara.", "PG", 20, 1], ["Peserta didik dapat menentukan kedudukan Pancasila (kepribadian bangsa).", "PG", 21, 1]]}, {"bab": 2, "rows": [["Peserta didik dapat menjelaskan pengertian, istilah, dan fungsi konstitusi.", "PG", 22, 1], ["Peserta didik dapat menjelaskan istilah konstitusi.", "PG", 23, 1], ["Peserta didik dapat mengidentifikasi konstitusi yang pernah berlaku di Indonesia (konstitusi pertama).", "PG", 24, 1], ["Peserta didik dapat mengidentifikasi konstitusi yang pernah berlaku di Indonesia (Konstitusi RIS 1949).", "PG", 25, 1], ["Peserta didik dapat menjelaskan fungsi konstitusi.", "PG", 26, 1], ["Peserta didik dapat menjelaskan hubungan konstitusi dengan UUD 1945.", "PG", 27, 1], ["Peserta didik dapat mengidentifikasi isi UUD 1945 (Pembukaan).", "PG", 28, 1], ["Peserta didik dapat menjelaskan pengertian amandemen UUD 1945.", "PG", 29, 1], ["Peserta didik dapat menunjukkan keteladanan tokoh perumus dasar negara.", "PG", 30, 1], ["Peserta didik dapat menunjukkan keteladanan tokoh perumus dasar negara dan UUD 1945.", "PG", 31, 1], ["Peserta didik dapat menjelaskan waktu penetapan UUD 1945.", "PG", 32, 1], ["Peserta didik dapat menjelaskan kedudukan dan lembaga yang menetapkan UUD 1945.", "PG", 33, 1], ["Peserta didik dapat menjelaskan makna amandemen UUD 1945 (jumlah amandemen).", "PG", 34, 1], ["Peserta didik dapat menjelaskan tujuan dan makna amandemen UUD 1945 (tahun pelaksanaan).", "PG", 35, 1], ["Peserta didik dapat mengidentifikasi muatan konstitusi dan isi UUD 1945 (hak dan kewajiban warga negara).", "PG", 36, 1], ["Peserta didik dapat mengidentifikasi muatan konstitusi dan isi UUD 1945 (bentuk dan kedaulatan negara).", "PG", 37, 1], ["Peserta didik dapat mengidentifikasi lembaga dalam perumusan dasar negara dan UUD 1945 (BPUPKI).", "PG", 38, 1], ["Peserta didik dapat mengidentifikasi tokoh dalam perumusan dasar negara (1 Juni 1945).", "PG", 39, 1], ["Peserta didik dapat mengidentifikasi lembaga dalam perumusan dasar negara (Panitia Sembilan).", "PG", 40, 1], ["Peserta didik dapat mengidentifikasi tokoh dalam perumusan dasar negara (ketua BPUPKI).", "PG", 41, 1], ["Peserta didik dapat mengidentifikasi lembaga dalam perumusan dasar negara dan UUD 1945 (PPKI).", "PG", 42, 1]]}, {"bab": 3, "rows": [["Peserta didik dapat menjelaskan pengertian peraturan perundang-undangan.", "PG", 43, 1], ["Peserta didik dapat menerapkan ketaatan pada tata tertib di sekolah.", "PG", 44, 1], ["Peserta didik dapat menganalisis perilaku yang mencerminkan pelaksanaan Pasal 27 UUD 1945.", "PG", 45, 1], ["Peserta didik dapat menerapkan ketaatan pada aturan (sikap terhadap peraturan yang kurang tepat).", "PG", 46, 1], ["Peserta didik dapat menjelaskan tata urutan peraturan perundang-undangan.", "PG", 47, 1], ["Peserta didik dapat menjelaskan tata urutan peraturan perundang-undangan (kedudukan tertinggi).", "PG", 48, 1], ["Peserta didik dapat menerapkan ketaatan pada aturan di masyarakat.", "PG", 49, 1], ["Peserta didik dapat menjelaskan asas pembentukan peraturan perundang-undangan.", "PG", 50, 1]]}];
+    function renderKisi(){
+      var html = '<table class="kisi"><thead><tr><th>Bab</th><th>Indikator Soal</th><th>Bentuk Soal</th><th>No. Soal</th><th>Skor</th></tr></thead><tbody>';
+      KISI.forEach(function(g){
+        html += '<tr class="kisi-bab"><td colspan="5">'+esc(BAB_NAMES[g.bab])+'</td></tr>';
+        g.rows.forEach(function(r){
+          html += '<tr><td data-l="Bab">'+esc(BAB_NAMES[g.bab].split("•")[1].trim())+'</td>'
+            + '<td data-l="Indikator Soal">'+esc(r[0])+'</td>'
+            + '<td class="c" data-l="Bentuk Soal">'+esc(r[1])+'</td>'
+            + '<td class="c" data-l="No. Soal">'+r[2]+'</td>'
+            + '<td class="c" data-l="Skor">'+r[3]+'</td></tr>';
+        });
+      });
+      html += '<tr class="kisi-total"><td colspan="2">Total Skor: PG 50 × 1</td><td class="c" colspan="2">50 soal</td><td class="c">50</td></tr>';
+      html += '</tbody></table>';
+      document.getElementById("kisi-table").innerHTML = html;
+    }
+    renderKisi();
+
+    /* =============== SIMULASI PSAS =============== */
+    var sim = { aktif:false, idx:0, answers:{}, flags:{}, sisa:90*60, timerId:null, selesai:false };
+    var simIdent = { nama:"", kelas:"", sekolah:"" };
+
+    function renderPalette(){
+      var host = document.getElementById("sim-palette");
+      var html = "";
+      QUESTIONS.forEach(function(q,i){
+        var cls = "pal";
+        if(sim.answers[q.no] !== undefined && sim.answers[q.no] !== null && String(sim.answers[q.no]).trim()!=="") cls += " terjawab";
+        if(sim.flags[q.no]) cls += " ragu";
+        if(i===sim.idx) cls += " kini";
+        html += '<button class="'+cls+'" data-pal="'+i+'">'+q.no+'</button>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-pal]").forEach(function(b){
+        b.addEventListener("click", function(){ sim.idx = +b.getAttribute("data-pal"); renderSimQuestion(); });
+      });
+      var terjawab = 0;
+      QUESTIONS.forEach(function(q){ if(sim.answers[q.no] !== undefined && String(sim.answers[q.no]).trim()!=="") terjawab++; });
+      document.getElementById("sim-answered").textContent = terjawab;
+      document.getElementById("sim-prog-bar").style.width = (terjawab/QUESTIONS.length*100)+"%";
+    }
+
+    function renderSimQuestion(){
+      var q = QUESTIONS[sim.idx];
+      document.getElementById("sim-prog-text").textContent = "Soal "+(sim.idx+1)+" dari "+QUESTIONS.length;
+      var host = document.getElementById("sim-question");
+      var html = '<div class="qcard">'+qHeadHtml(q);
+      if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+      html += '<div class="qtext">'+fmt(q.q)+'</div>';
+      if(q.type==="pg"){
+        html += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          var sel = sim.answers[q.no]===i ? " sel" : "";
+          html += '<button class="opt'+sel+'" data-sim-pg="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+      host.innerHTML = html;
+
+      host.querySelectorAll("[data-sim-pg]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sim.answers[q.no] = +b.getAttribute("data-sim-pg");
+          renderSimQuestion();
+        });
+      });
+      var inp = document.getElementById("sim-in");
+      if(inp){
+        inp.addEventListener("input", function(){ sim.answers[q.no] = inp.value; renderPaletteSoft(); });
+      }
+      var flagBtn = document.getElementById("btn-flag");
+      flagBtn.classList.toggle("ragu-on", !!sim.flags[q.no]);
+      flagBtn.textContent = sim.flags[q.no] ? "🚩 Ragu-ragu (Aktif)" : "🚩 Ragu-ragu";
+      document.getElementById("btn-prev").disabled = sim.idx===0;
+      document.getElementById("btn-next").disabled = sim.idx===QUESTIONS.length-1;
+      renderPalette();
+    }
+    function renderPaletteSoft(){ renderPalette(); }
+
+    function fmtTime(s){ var m=Math.floor(s/60), d=s%60; return (m<10?"0":"")+m+":"+(d<10?"0":"")+d; }
+    function tickTimer(){
+      sim.sisa--;
+      var el = document.getElementById("sim-timer");
+      el.textContent = "⏱️ " + fmtTime(Math.max(sim.sisa,0));
+      el.classList.toggle("kritis", sim.sisa<=300);
+      if(sim.sisa<=0){ finishSim(true); }
+    }
+    function startSim(){
+      var nmEl = document.getElementById("sim-nama");
+      if(nmEl && !nmEl.value.trim()){ nmEl.value = ownerName || ""; }
+      simIdent = {
+        nama: (nmEl ? nmEl.value : "").trim().replace(/\s+/g, " ").toUpperCase() || ownerName || "",
+        kelas: (document.getElementById("sim-kelas").value || "").trim(),
+        sekolah: (document.getElementById("sim-sekolah").value || "").trim()
+      };
+      sim.aktif = true; sim.selesai = false; sim.idx = 0; sim.answers = {}; sim.flags = {}; sim.sisa = 90*60;
+      document.getElementById("sim-start").classList.add("hidden");
+      document.getElementById("sim-quiz").classList.remove("hidden");
+      document.getElementById("sim-timer").textContent = "⏱️ 90:00";
+      document.getElementById("sim-timer").classList.remove("kritis");
+      if(sim.timerId) clearInterval(sim.timerId);
+      sim.timerId = setInterval(tickTimer, 1000);
+      renderSimQuestion();
+      window.scrollTo(0,0);
+    }
+    document.getElementById("btn-start-sim").addEventListener("click", startSim);
+    document.getElementById("btn-prev").addEventListener("click", function(){ if(sim.idx>0){ sim.idx--; renderSimQuestion(); } });
+    document.getElementById("btn-next").addEventListener("click", function(){ if(sim.idx<QUESTIONS.length-1){ sim.idx++; renderSimQuestion(); } });
+    document.getElementById("btn-flag").addEventListener("click", function(){
+      var q = QUESTIONS[sim.idx]; sim.flags[q.no] = !sim.flags[q.no]; renderSimQuestion();
+    });
+    function askFinish(){
+      var terjawab=0, ragu=0;
+      QUESTIONS.forEach(function(q){
+        if(sim.answers[q.no]!==undefined && String(sim.answers[q.no]).trim()!=="") terjawab++;
+        if(sim.flags[q.no]) ragu++;
+      });
+      document.getElementById("modal-finish-text").innerHTML =
+        "Kamu sudah menjawab <b>"+terjawab+"</b> dari "+QUESTIONS.length+" soal. Belum dijawab: <b>"+(QUESTIONS.length-terjawab)+"</b> soal. Ditandai ragu-ragu: <b>"+ragu+"</b> soal.<br><br>Setelah selesai, kamu tidak dapat mengubah jawabanmu.";
+      document.getElementById("modal-finish").classList.add("show");
+    }
+    document.getElementById("btn-finish-top").addEventListener("click", askFinish);
+    document.getElementById("btn-modal-back").addEventListener("click", function(){ document.getElementById("modal-finish").classList.remove("show"); });
+    document.getElementById("btn-modal-yes").addEventListener("click", function(){
+      document.getElementById("modal-finish").classList.remove("show"); finishSim(false);
+    });
+
+    function hitungSkor(){
+      var pg=0;
+      QUESTIONS.forEach(function(q){
+        if(q.type==="pg"){ if(sim.answers[q.no]===q.answer) pg += 1; }
+      });
+      return {pg:pg, total:pg};
+    }
+    function updateHasil(){
+      var s = hitungSkor();
+      var nilai = Math.round(s.total/50*100);
+      document.getElementById("skor-pg").textContent = s.pg;
+      document.getElementById("hasil-total").textContent = s.total;
+      document.getElementById("hasil-nilai").textContent = nilai;
+      var predikat, pesan;
+      if(nilai>=90){ predikat="🌟 Sangat Baik — Luar Biasa!"; }
+      else if(nilai>=75){ predikat="👍 Baik — Hebat!"; }
+      else if(nilai>=60){ predikat="🙂 Cukup — Terus Berlatih!"; }
+      else { predikat="💪 Perlu Berlatih Lagi — Kamu Pasti Bisa!"; }
+      document.getElementById("hasil-predikat").textContent = predikat;
+      var rp1=document.getElementById("rekap-pg"); if(rp1) rp1.textContent = s.pg;
+      var rp4=document.getElementById("rekap-total"); if(rp4) rp4.textContent = s.total;
+      var rp5=document.getElementById("rekap-nilai"); if(rp5) rp5.textContent = nilai;
+    }
+    function finishSim(karenaWaktu){
+      if(sim.selesai) return;
+      sim.selesai = true; sim.aktif = false;
+      if(sim.timerId) clearInterval(sim.timerId);
+      document.getElementById("sim-quiz").classList.add("hidden");
+      document.getElementById("sim-start").classList.remove("hidden");
+      renderHasil(karenaWaktu);
+      showView("hasil");
+    }
+    function renderHasil(karenaWaktu){
+      var hn = document.getElementById("hasil-nama");
+      if(hn){ hn.innerHTML = "👤 Nama: <b>"+esc(simIdent.nama || ownerName || "—")+"</b> • Kelas: <b>"+esc(simIdent.kelas || "—")+"</b> • Sekolah: <b>"+esc(simIdent.sekolah || "—")+"</b>"; }
+      /* --- Pembahasan semua soal --- */
+      var rh = "";
+      if(karenaWaktu){ rh += '<div class="disclaimer" style="margin:0 0 14px">⏰ Waktu habis! Simulasi otomatis diselesaikan.</div>'; }
+      QUESTIONS.forEach(function(q){
+        rh += '<div class="qcard">'+qHeadHtml(q);
+        if(q.stimulus){ rh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        rh += '<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          var pilih = sim.answers[q.no];
+          rh += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            var cls = "opt";
+            if(i===q.answer) cls += " benar";
+            else if(pilih===i) cls += " salah";
+            rh += '<button class="'+cls+'" disabled><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+(pilih===i ? ' <b>(jawabanmu)</b>' : '')+'</button>';
+          });
+          rh += '</div>';
+          var ok = pilih===q.answer;
+          rh += '<div class="explain show '+(ok?"ok":"no")+'"><span class="verdict">'+(ok?"🎉 Benar!":"Jawabanmu belum tepat. Kunci jawaban: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain)+'</div>';
+        }
+        rh += '</div>';
+      });
+      document.getElementById("hasil-review").innerHTML = rh;
+      updateHasil();
+    }
+    document.getElementById("btn-retry").addEventListener("click", function(){
+      showView("simulasi"); startSim();
+    });
+    document.getElementById("btn-unduh-rekap").addEventListener("click", function(){
+      var sc = hitungSkor();
+      var nilai = Math.round(sc.total/50*100);
+      var predikat = document.getElementById("hasil-predikat").textContent;
+      var tgl = new Date();
+      var tglStr = tgl.getFullYear()+"-"+("0"+(tgl.getMonth()+1)).slice(-2)+"-"+("0"+tgl.getDate()).slice(-2);
+      var rows = "";
+      QUESTIONS.forEach(function(q){
+        var jwb = "", kunci = "", skor = 0;
+        if(q.type==="pg"){
+          kunci = "ABCD"[q.answer]+". "+(q.optionsHtml ? q.options[q.answer].replace(/<[^>]+>/g,"") : q.options[q.answer]);
+          jwb = (sim.answers[q.no]===undefined) ? "(tidak dijawab)" : "ABCD"[sim.answers[q.no]]+". "+(q.optionsHtml ? q.options[sim.answers[q.no]].replace(/<[^>]+>/g,"") : q.options[sim.answers[q.no]]);
+          skor = (sim.answers[q.no]===q.answer) ? 1 : 0;
+        }
+        rows += "<tr><td>"+q.no+"</td><td>"+TYPE_NAMES[q.type]+"</td><td>"+esc(jwb)+"</td><td>"+esc(kunci)+"</td><td>"+skor+"</td><td>"+TYPE_SCORE[q.type]+"</td></tr>";
+      });
+      var html = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>"
+        + "<h3>Rekap Hasil Simulasi PSAS — Pendidikan Pancasila Kelas VIII (SMP)</h3>"
+        + "<table border='1'>"
+        + "<tr><td><b>Nama</b></td><td>"+esc(simIdent.nama||ownerName||"—")+"</td></tr>"
+        + "<tr><td><b>Kelas</b></td><td>"+esc(simIdent.kelas||"—")+"</td></tr>"
+        + "<tr><td><b>Nama Sekolah</b></td><td>"+esc(simIdent.sekolah||"—")+"</td></tr>"
+        + "<tr><td><b>Mapel</b></td><td>Pendidikan Pancasila Kelas VIII (SMP) — SMP Islam Plus Assalamah</td></tr>"
+        + "<tr><td><b>Tanggal</b></td><td>"+tglStr+"</td></tr>"
+        + "<tr><td><b>Skor Pilihan Ganda</b></td><td>"+sc.pg+" / 50</td></tr>"
+        + "<tr><td><b>Total Skor</b></td><td>"+sc.total+" / 50</td></tr>"
+        + "<tr><td><b>Nilai Akhir</b></td><td>"+nilai+"</td></tr>"
+        + "<tr><td><b>Predikat</b></td><td>"+esc(predikat)+"</td></tr>"
+        + "</table><br><table border='1'><tr><th>No.</th><th>Jenis</th><th>Jawaban Siswa</th><th>Kunci</th><th>Skor</th><th>Skor Maks.</th></tr>"
+        + rows + "</table></body></html>";
+      var blob = new Blob(["\ufeff"+html], {type:"application/vnd.ms-excel"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Rekap-Simulasi-PSAS-Pendidikan-Pancasila-Kelas-VIII-"+tglStr+".xls";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    });
+    </script>
+  </body>
+</html>
