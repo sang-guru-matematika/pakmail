@@ -1,31 +1,30 @@
-CARA UNGGAH — ZIP v20 (1 Paket Baru: PSAS Matematika Kelas 8)
-================================================================
-Isi ZIP ini: 4 berkas
-1. paket-soal/index.html (10217 B) — badge SMP 8 -> 9 paket tersedia
-2. paket-soal/smp/index.html (10246 B) — Kelas 8: 5 -> 6 paket tersedia
-3. paket-soal/smp/kelas-8/index.html (21967 B) — katalog Kelas 8 + kartu Matematika; Menyusul 5 -> 4
-4. paket-soal/smp/kelas-8/matematika/index.html (127709 B) — paket PSAS Matematika Kelas 8 (BARU)
+CARA UNGGAH — REVISI ZIP v20 (Perbaikan Equation + Gambar: PSAS Matematika Kelas 8)
+================================================================================
+PENTING: Ini REVISI dari ZIP v20 yang sudah live. Hanya 1 berkas yang
+berubah — 3 berkas katalog TIDAK berubah, JANGAN diunggah ulang.
 
-Langkah unggah (repo sang-guru-matematika/pakmail), URUT:
-1. Buka repo di GitHub, masuk ke folder paket-soal/
+Isi ZIP ini: 4 berkas (3 katalog lama + 1 paket BARU)
+1. paket-soal/index.html (10.217 B) — TIDAK BERUBAH (badge SMP 9)
+2. paket-soal/smp/index.html (10.246 B) — TIDAK BERUBAH (Kelas 8: 6 paket)
+3. paket-soal/smp/kelas-8/index.html (21.967 B) — TIDAK BERUBAH (kartu Matematika)
+4. paket-soal/smp/kelas-8/matematika/index.html (250.620 B) — *** BARU ***
+   Perbaikan: (a) semua pangkat kini tampil sebagai superscript sungguhan
+   (mis. 5^0 menjadi 5⁰, 2^-3 menjadi 2⁻³, (a^-2)^3 menjadi (a⁻²)³);
+   (b) 12 gambar ilustrasi baru (4 di Ringkasan + 8 di soal Latihan)
+   agar konsepnya mudah dipahami. Soal, kunci jawaban, dan skor TIDAK
+   berubah (total tetap 50).
+
+Langkah unggah (repo sang-guru-matematika/pakmail), HANYA 1 berkas:
+1. Buka repo di GitHub, masuk ke folder paket-soal/smp/kelas-8/matematika/
    Unggah index.html (menimpa yang lama) -> klik "Commit changes"
-2. Masuk ke folder paket-soal/smp/
-   Unggah index.html (menimpa yang lama) -> klik "Commit changes"
-3. Masuk ke folder paket-soal/smp/kelas-8/
-   Unggah index.html (menimpa yang lama) -> klik "Commit changes"
-4. Di folder paket-soal/smp/kelas-8/ yang sama, buat folder baru "matematika"
-   (Add file -> Create new file -> ketik "matematika/index.html" -> Commit),
-   lalu unggah index.html paket ke dalam folder matematika/
-   -> klik "Commit changes"
    (PENTING: tanpa klik "Commit changes", berkas TIDAK terunggah.)
    (PENTING: unggah ke repo pakmail, BUKAN ke repo asesmen-sumatif.)
-5. Tunggu 1-3 menit, lalu cek:
-   - https://pakmail.web.id/paket-soal/ -> kartu SMP "9 paket tersedia"
-   - https://pakmail.web.id/paket-soal/smp/ -> pilih "SMP Islam Plus Assalamah"
-     -> Kelas 8 "6 paket tersedia"; pilih "SMP Negeri 4 Ungaran"
-     -> Kelas 9 tetap "3 paket tersedia"
-   - https://pakmail.web.id/paket-soal/smp/kelas-8/ -> ada kartu Matematika
-   - paket Matematika terbuka (gerbang nama muncul)
+2. Tunggu 1-3 menit, lalu cek:
+   - https://pakmail.web.id/paket-soal/smp/kelas-8/matematika/
+     -> soal No. 1 tampil "5⁰ + 3⁰ + 7⁰" (pangkat kecil di atas),
+        BUKAN "5^0 + 3^0 + 7^0"
+     -> soal No. 6 ada gambar kubus, soal No. 8 ada gambar contoh 3×3×3×3
+     -> Ringkasan Bab 1 ada gambar tangga pangkat 2
 
 LANGKAH BERIKUTNYA — MAPEL_LIST deploy #14 (SETELAH unggah v20):
 Buka proyek Apps Script Daftar Pembeli -> Code.gs. Sisipkan SATU baris
