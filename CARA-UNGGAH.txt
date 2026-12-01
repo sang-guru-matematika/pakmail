@@ -1,55 +1,24 @@
-CARA UNGGAH — ZIP v22 (3 Paket Baru Kelas 8 Assalamah: Bahasa Arab, IPA, Bahasa Inggris)
-====================================================================================
-Repo: sang-guru-matematika/pakmail (GitHub Pages, pakmail.web.id)
-Isi ZIP ini (7 berkas):
-  1. paket-soal/smp/kelas-8/bahasa-arab/index.html
-       -> PAKET BARU: PSAS Bahasa Arab Kelas VIII (SMP Islam Plus Assalamah)
-          25 soal (20 PG + 5 Esai), total skor 50,
-          Simulasi 90 menit, 4 gambar jam PNG, teks Arab RTL.
-  2. paket-soal/smp/kelas-8/ipa/index.html
-       -> PAKET BARU: PAS IPA Kelas VIII (SMP Islam Plus Assalamah)
-          42 soal (40 PG + 2 Uraian), total skor 50,
-          Simulasi 90 menit, 11 gambar PNG (nefron, jantung, pernapasan,
-          pencernaan, ginjal). Judul memakai PAS sesuai kisi-kisi.
-  3. paket-soal/smp/kelas-8/bahasa-inggris/index.html
-       -> PAKET BARU: PSAS Bahasa Inggris Kelas VIII (SMP Islam Plus Assalamah)
-          40 soal (35 PG + 5 Benar/Salah @3 pernyataan), total skor 50,
-          Simulasi 90 menit, 12 teks prosedur ditulis baru.
-  4. paket-soal/smp/kelas-8/index.html
-       -> KATALOG Kelas 8: 3 kartu baru (Bahasa Arab, IPA, Bahasa Inggris);
-          kartu Menyusul IPA + Bahasa Inggris dihapus, tinggal PJOK + Seni Budaya.
-  5. paket-soal/smp/index.html
-       -> KATALOG SMP: Kelas 8 "6 paket tersedia" -> "9 paket tersedia".
-  6. paket-soal/index.html
-       -> KATALOG root: badge SMP 10 -> 13 paket tersedia + teks info.
-  7. CARA-UNGGAH.txt (berkas ini).
+CARA UNGGAH — Belajar Bahasa Inggris (pakmail.web.id)
+=====================================================
+Isi paket (3 berkas):
+1. index.html
+   -> unggah ke AKAR repo (ganti index.html beranda yang lama).
+   Isinya sama persis dengan beranda live, hanya DITAMBAH 1 kartu
+   "Belajar Bahasa Inggris" di Portal.
+2. belajar-bahasa-inggris/index.html
+   -> unggah ke folder baru: belajar-bahasa-inggris/
+   (homepage bagian Belajar Bahasa Inggris)
+3. belajar-bahasa-inggris/percakapan-sehari-hari/index.html
+   -> unggah ke folder: belajar-bahasa-inggris/percakapan-sehari-hari/
+   (aplikasi Percakapan Sehari-hari di Rumah, 192 frasa, 30 situasi)
 
-Setelah unggah, toko jadi 59 paket (SD 46 + SMP 13); Kelas 8 jadi 9 paket.
-
-LANGKAH UNGGAH (satu per satu, konfirmasi tiap langkah):
-  1. Buka repo pakmail di GitHub -> Add file -> Upload files.
-  2. Seret ke-7 berkas di atas SESUAI FOLDER-nya (jangan diubah namanya).
-     - bahasa-arab/index.html masuk ke folder paket-soal/smp/kelas-8/bahasa-arab/
-     - ipa/index.html masuk ke folder paket-soal/smp/kelas-8/ipa/
-     - bahasa-inggris/index.html masuk ke folder paket-soal/smp/kelas-8/bahasa-inggris/
-     - kelas-8/index.html menimpa berkas lama di paket-soal/smp/kelas-8/
-     - smp/index.html menimpa berkas lama di paket-soal/smp/
-     - index.html menimpa berkas lama di paket-soal/
-  3. Klik "Commit changes". Tunggu 1-3 menit (GitHub Pages).
-  4. Cek live: https://pakmail.web.id/paket-soal/smp/kelas-8/
-     (3 kartu baru ada, badge SMP jadi 13, Kelas 8 "9 paket tersedia").
-
-SETELAH UNGGAH — DEPLOY #16-18 (Apps Script Daftar Pembeli):
-  Buka Code.gs, sisipkan KETIGA BARIS ini tepat di bawah baris
-  { id: "smp-kelas-8-matematika", label: "Matematika Kelas VIII (SMP)"},
-  lalu Ctrl+S -> Deploy -> Manage deployments -> pensil -> New version -> Deploy.
-  (URL /exec TIDAK berubah. JANGAN sentuh baris PIN_ADMIN.)
-
-    { id: "smp-kelas-8-bahasa-arab", label: "Bahasa Arab Kelas VIII (SMP)" },
-    { id: "smp-kelas-8-ipa", label: "IPA Kelas VIII (SMP)" },
-    { id: "smp-kelas-8-bahasa-inggris", label: "Bahasa Inggris Kelas VIII (SMP)" },
-
-  Deploy #10-15 sudah selesai (terakhir IPA K9, 2026-12-01 08:46),
-  jadi deploy ini adalah #16-18 (sekaligus 3 baris).
-  Uji alur penuh setelah deploy: daftar nama tes via Admin -> buka salah satu
-  paket baru (seperti uji v18 dulu).
+Langkah (satu per satu, seperti biasa):
+- Buka repo pakmail di GitHub > Add file > Upload files.
+- Unggah index.html dulu (ke akar), Commit changes.
+- Buat folder belajar-bahasa-inggris, unggah index.html-nya, Commit.
+- Masuk folder itu, buat subfolder percakapan-sehari-hari,
+  unggah index.html aplikasi, Commit.
+- Tunggu 1-3 menit, lalu cek:
+  pakmail.web.id (kartu baru di Portal)
+  pakmail.web.id/belajar-bahasa-inggris/
+  pakmail.web.id/belajar-bahasa-inggris/percakapan-sehari-hari/

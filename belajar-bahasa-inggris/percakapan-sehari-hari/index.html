@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Percakapan Sehari-hari di Rumah</title>
+<style>
+  :root{
+    --bg:#dff2ff; --bg2:#eef9ff; --card:#ffffff; --ink:#0c2d48; --muted:#47657e;
+    --blue:#0284c7; --blue-dark:#0369a1; --blue-soft:#e0f2fe;
+    --yellow:#fbbf24; --yellow-soft:#fef9c3; --green:#16a34a; --pink:#ec4899;
+    --radius:22px; --shadow:0 6px 20px rgba(2,132,199,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 340px,#f8fdff 100%);color:var(--ink);font-family:ui-rounded, "Comic Sans MS","Chalkboard SE", system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45;-webkit-tap-highlight-color:transparent}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+
+  .wrap{max-width:980px;margin:0 auto;padding:16px 16px 8px}
+  /* Top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 14px}
+  .stars-pill{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #fde68a;border-radius:999px;padding:8px 14px;font-weight:800;font-size:18px;box-shadow:var(--shadow);min-height:48px}
+  .stars-pill small{font-weight:700;color:var(--muted);font-size:13px}
+  .home-btn{border:2px solid #bae6fd;background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:16px;min-height:48px;box-shadow:var(--shadow)}
+  .home-btn:active{transform:scale(.97)}
+
+  /* Hero */
+  .hero{text-align:center;padding:8px 8px 4px}
+  .hero-emoji{font-size:54px;line-height:1}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:10px 0 6px;letter-spacing:-.02em}
+  .hero h1 span{color:var(--blue)}
+  .hero p{margin:0 auto;max-width:560px;color:var(--muted);font-size:17px;font-weight:600}
+  .hero p b{color:var(--ink)}
+
+  /* Frasa Hari Ini */
+  .today{background:linear-gradient(135deg,#fff7ed,#fef9c3);border:2.5px dashed #f59e0b;border-radius:24px;padding:18px;margin:20px 0 8px;box-shadow:var(--shadow)}
+  .today-label{display:inline-flex;align-items:center;gap:6px;background:#f59e0b;color:#fff;font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:12px;padding:6px 10px;border-radius:999px}
+  .today-en{font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.15;margin:12px 0 4px}
+  .today-id{font-size:17px;color:#713f12;font-weight:700;margin:0}
+  .today-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .today-hint{font-size:14px;color:#92400e;font-weight:600;flex:1;min-width:180px}
+
+  /* Buttons */
+  .btn-listen{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;background:var(--blue);color:#fff;font-weight:900;font-size:17px;padding:12px 20px;min-height:52px;box-shadow:0 4px 0 var(--blue-dark)}
+  .btn-listen:active{transform:translateY(2px);box-shadow:0 2px 0 var(--blue-dark)}
+  .btn-listen.small{font-size:15px;padding:9px 16px;min-height:46px}
+  .btn-star{display:inline-flex;align-items:center;gap:8px;border:2.5px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;font-weight:900;font-size:16px;padding:11px 18px;min-height:52px}
+  .btn-star.done{background:var(--yellow);border-color:#d97706;color:#451a03}
+  .btn-star:active{transform:scale(.97)}
+  .btn-ghost{border:2px solid #bae6fd;background:#fff;border-radius:999px;font-weight:800;padding:11px 18px;min-height:50px;font-size:16px}
+  .btn-practice{width:100%;border:none;border-radius:18px;background:#16a34a;color:#fff;font-weight:900;font-size:19px;padding:16px;min-height:60px;box-shadow:0 4px 0 #15803d;display:flex;align-items:center;justify-content:center;gap:10px}
+  .btn-practice:active{transform:translateY(2px)}
+
+  /* Level picker */
+  .section-title{font-size:22px;font-weight:900;margin:26px 0 6px;text-align:center}
+  .section-sub{text-align:center;color:var(--muted);font-weight:600;margin:0 0 14px;font-size:15px}
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.levels{grid-template-columns:1fr}}
+  .level-card{border:3px solid transparent;background:#fff;border-radius:24px;padding:20px 18px;text-align:left;box-shadow:var(--shadow);width:100%}
+  .level-card:active{transform:scale(.99)}
+  .level-card.selected{border-color:var(--blue);background:#f0f9ff}
+  .level-card .big-emoji{font-size:46px}
+  .level-card h3{margin:8px 0 4px;font-size:24px}
+  .level-card p{margin:0;color:var(--muted);font-weight:600;font-size:15px}
+  .level-badge{display:inline-block;margin-top:10px;background:var(--blue-soft);color:var(--blue-dark);font-weight:900;font-size:13px;padding:5px 10px;border-radius:999px}
+  .level-card.big .level-badge{background:#fce7f3;color:#9d174d}
+
+  /* Situations grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:380px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+  .sit-card{border:none;background:#fff;border-radius:22px;padding:18px 14px 16px;text-align:center;box-shadow:var(--shadow);width:100%;position:relative}
+  .sit-card:active{transform:scale(.98)}
+  .sit-emoji{font-size:48px;line-height:1.1}
+  .sit-name{font-weight:900;font-size:18px;margin:6px 0 2px;line-height:1.2}
+  .sit-count{font-size:13px;color:var(--muted);font-weight:700}
+  .sit-progress{height:10px;background:#e0f2fe;border-radius:999px;overflow:hidden;margin-top:10px}
+  .sit-progress i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f59e0b);border-radius:999px}
+  .sit-done{position:absolute;top:10px;right:10px;background:#dcfce7;color:#166534;font-size:12px;font-weight:900;padding:4px 8px;border-radius:999px}
+
+  /* Detail */
+  .view{display:none}
+  .view.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
+  .detail-head{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .detail-head .emoji{font-size:52px}
+  .detail-head h2{margin:0;font-size:26px;line-height:1.1}
+  .detail-head p{margin:4px 0 0;color:var(--muted);font-weight:600}
+  .phrase-list{display:flex;flex-direction:column;gap:12px}
+  .phrase{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);border:2px solid #f0f9ff}
+  .phrase-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .who{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:900;padding:5px 10px;border-radius:999px;background:#e0f2fe;color:#075985;white-space:nowrap}
+  .who.kid{background:#fef9c3;color:#854d0e}
+  .phrase-en{font-size:clamp(22px,4.5vw,28px);font-weight:900;line-height:1.2;margin:8px 0 4px}
+  .phrase-id{font-size:16px;color:var(--muted);font-weight:700;margin:0 0 14px}
+  .phrase-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .phrase-num{font-size:13px;font-weight:900;color:#7dd3fc}
+
+  /* Dialog */
+  .dialog-box{background:#fff;border:3px solid #bae6fd;border-radius:22px;padding:18px;margin-top:18px;box-shadow:var(--shadow)}
+  .dialog-box h3{margin:0 0 4px;font-size:21px}
+  .dialog-box>p{margin:0 0 14px;color:var(--muted);font-weight:600;font-size:14px}
+  .line{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;background:#f0f9ff;margin-bottom:10px}
+  .line .avatar{font-size:28px;line-height:1}
+  .line b{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--blue-dark)}
+  .line p{margin:2px 0 0;font-size:18px;font-weight:800;line-height:1.3}
+  .line .mini-listen{margin-left:auto;flex-shrink:0;width:48px;height:48px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-size:20px;display:grid;place-items:center;box-shadow:0 3px 0 var(--blue-dark)}
+  .line .mini-listen:active{transform:scale(.95)}
+
+  /* Practice overlay */
+  .practice{background:#fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:var(--shadow);border:3px solid #bbf7d0}
+  .practice .step{font-weight:900;color:var(--green);letter-spacing:.05em;text-transform:uppercase;font-size:13px}
+  .practice .p-emoji{font-size:64px;margin:10px 0}
+  .practice .p-en{font-size:clamp(28px,6vw,38px);font-weight:900;line-height:1.15;margin:6px 0}
+  .practice .p-id{font-size:18px;color:var(--muted);font-weight:700}
+  .practice .p-who{margin-top:8px}
+  .practice-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  @media(min-width:560px){.practice-actions{flex-direction:row;justify-content:center}}
+  .btn-next{border:none;background:#111827;color:#fff;border-radius:999px;font-weight:900;font-size:17px;padding:13px 22px;min-height:52px}
+  .tip{background:#f0fdf4;border:1.5px dashed #86efac;border-radius:16px;padding:12px 14px;font-weight:700;color:#166534;font-size:15px;margin-top:14px;text-align:left}
+
+  /* Sound check */
+  .sound-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;margin-top:14px;box-shadow:var(--shadow)}
+  .sound-status{font-weight:700;color:var(--muted);font-size:14px;flex:1;min-width:180px}
+  .help-box{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
+  .help-box h3{margin:0 0 8px;font-size:18px}
+  .help-box ol{margin:0 0 12px;padding-left:20px;color:var(--muted);font-weight:600}
+  .help-box li{margin:6px 0}
+  .help-box .test-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+  .parent-box{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:18px}
+  .parent-box h3{margin:0 0 8px;font-size:18px}
+  .parent-box ol{margin:0;padding-left:20px;color:var(--muted);font-weight:600}
+  .parent-box li{margin:6px 0}
+  footer{text-align:center;padding:28px 16px 30px;color:var(--muted);font-weight:700;font-size:14px}
+  footer b{color:var(--ink)}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <button class="home-btn" id="btnHome" aria-label="Kembali ke beranda">🏠 Beranda</button>
+    <div class="stars-pill" aria-live="polite">⭐ <span id="starCount">0</span> <small>/ 192 bintang</small></div>
+  </div>
+
+  <!-- VIEW: HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-emoji" aria-hidden="true">🏠💬🌟</div>
+      <h1>Let's Speak English<br><span>at Home!</span></h1>
+      <p>Belajar bicara bahasa Inggris dari percakapan di rumah — <b>dengarkan, tirukan, lalu pakai sungguhan</b> bersama Mama &amp; Papa.</p>
+    </div>
+
+    <div class="today" id="todayCard">
+      <span class="today-label">⭐ Frasa Hari Ini — Pakai di rumah hari ini!</span>
+      <div class="today-en" id="todayEn">Good morning!</div>
+      <p class="today-id" id="todayId">Selamat pagi!</p>
+      <div class="today-meta">
+        <button class="btn-listen" id="todayListen">🔊 Dengarkan</button>
+        <span class="today-hint" id="todayHint">Ucapkan frasa ini saat bangun pagi. Satu frasa setiap hari, lama-lama jadi berani bicara!</span>
+      </div>
+    </div>
+
+    <div class="sound-bar">
+      <button class="btn-ghost" id="btnCheckSound">🔊 Cek Suara</button>
+      <span class="sound-status" id="soundStatus">Suara belum dicek. Ketuk “Cek Suara” untuk memastikan frasa bisa dibacakan dengan suara.</span>
+    </div>
+
+    <div class="help-box">
+      <h3>🔇 Tidak dengar suara? Periksa 3 hal ini:</h3>
+      <ol>
+        <li><b>Volume MEDIA</b> — naikkan dengan tombol volume di samping HP. Volume media berbeda dari volume dering/telepon! Cara mengetes: putar video di YouTube — kalau YouTube berbunyi, speaker HP baik-baik saja.</li>
+        <li><b>Bluetooth / earphone</b> — pastikan HP tidak tersambung ke headset, earphone, atau speaker Bluetooth; suaranya bisa keluar di sana, bukan di speaker HP.</li>
+        <li><b>Tes suara Indonesia</b> — ketuk tombol di bawah. Kalau suara Indonesia berbunyi tapi Inggris tidak, berarti HP belum punya suara Inggris — aplikasi akan memakai suara online untuk frasa Inggris.</li>
+      </ol>
+      <div class="test-row">
+        <button class="btn-ghost" id="btnTestIndo">🔊 Tes Suara Indonesia</button>
+        <span class="sound-status" id="indoStatus">Belum dites.</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">1. Pilih Levelmu 🎯</h2>
+    <p class="section-sub">TK pilih Little Speaker, SD pilih Big Speaker. Bisa ganti kapan saja.</p>
+    <div class="levels" role="group" aria-label="Pilih level">
+      <button class="level-card" id="levelLittle" data-level="little">
+        <div class="big-emoji">🐣</div>
+        <h3>Little Speaker</h3>
+        <p>Untuk anak TK (5–6 tahun). Kalimat sangat pendek, suara lebih pelan, gampang ditirukan.</p>
+        <span class="level-badge">TK • Kalimat Pendek • 🔊 Pelan</span>
+      </button>
+      <button class="level-card big" id="levelBig" data-level="big">
+        <div class="big-emoji">🦁</div>
+        <h3>Big Speaker</h3>
+        <p>Untuk anak SD. Kalimat lengkap yang sopan + ada dialog pendek untuk latihan berdua.</p>
+        <span class="level-badge">SD • Kalimat Lengkap + Dialog</span>
+      </button>
+    </div>
+
+    <div id="homeSituations" class="hidden">
+      <h2 class="section-title">2. Pilih Situasi di Rumah 🏡</h2>
+      <p class="section-sub" id="levelInfo">Ketuk satu situasi, dengarkan frasanya, lalu tirukan dengan suara keras!</p>
+      <div class="grid" id="sitGrid"></div>
+
+      <div class="parent-box">
+        <h3>👨‍👩‍👧 Cara Main untuk Orang Tua (10–15 menit)</h3>
+        <ol>
+          <li>Ketuk 🔊, biarkan anak mendengar dulu — jangan langsung menyuruh membaca.</li>
+          <li>Anak menirukan dengan suara keras. Orang tua ikut mengucapkan juga, jadi contoh.</li>
+          <li>Kalau sudah berani, ketuk ⭐ <b>“Aku bisa!”</b> untuk mengumpulkan bintang.</li>
+          <li>Pakai <b>Frasa Hari Ini</b> sungguhan di rumah — di situlah bahasa Inggrisnya jadi hidup.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: DETAIL -->
+  <section id="view-detail" class="view">
+    <button class="btn-ghost" id="btnBack">← Kembali ke Situasi</button>
+    <div style="height:12px"></div>
+    <div class="detail-head">
+      <div class="emoji" id="detailEmoji">🌅</div>
+      <div>
+        <h2 id="detailTitle">Bangun Pagi</h2>
+        <p id="detailSub">6 frasa • Dengarkan &amp; tirukan</p>
+      </div>
+    </div>
+
+    <button class="btn-practice" id="btnStartPractice">🎤 Mulai Latihan: Dengarkan &amp; Tirukan</button>
+    <div style="height:14px"></div>
+
+    <div class="phrase-list" id="phraseList"></div>
+
+    <div id="dialogWrap"></div>
+  </section>
+
+  <!-- VIEW: PRACTICE -->
+  <section id="view-practice" class="view">
+    <button class="btn-ghost" id="btnExitPractice">← Selesai Latihan</button>
+    <div style="height:12px"></div>
+    <div class="practice" id="practiceBox">
+      <div class="step" id="pStep">Frasa 1 dari 6</div>
+      <div class="p-emoji" id="pEmoji">🌅</div>
+      <div class="p-who"><span class="who" id="pWho">👧 Anak</span></div>
+      <div class="p-en" id="pEn">Good morning!</div>
+      <p class="p-id" id="pId">Selamat pagi!</p>
+      <div class="tip">🎧 Dengarkan baik-baik, lalu <b>tirukan dengan suara keras</b> seperti suara di HP. Tidak apa-apa kalau belum sempurna — yang penting berani bersuara!</div>
+      <div class="practice-actions">
+        <button class="btn-listen" id="pListen">🔊 Dengarkan Lagi</button>
+        <button class="btn-star" id="pStar">⭐ Aku bisa!</button>
+        <button class="btn-next" id="pNext">Berikutnya →</button>
+      </div>
+    </div>
+    <div id="practiceDone" class="practice hidden">
+      <div style="font-size:64px">🎉🏆</div>
+      <h2 style="font-size:28px;margin:8px 0">Hebat Sekali!</h2>
+      <p style="font-weight:700;color:var(--muted);font-size:17px">Kamu sudah latihan semua frasa di situasi ini.<br>Sekarang coba pakai sungguhan di rumah ya!</p>
+      <div class="practice-actions" style="justify-content:center">
+        <button class="btn-listen" id="btnDoneBack">🏠 Pilih Situasi Lain</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dibuat untuk latihan bicara di rumah bersama keluarga ❤️<br>
+    <b>Dikembangkan oleh Abid Khoirul Ismail, S.Pd</b>
+  </footer>
+</div>
+
+<script>
+var SITUATIONS = [
+  {
+    id:"bangun", name:"Bangun Pagi", emoji:"🌅", color:"#fef3c7",
+    phrases:[
+      {tk:"Good morning!", sd:"Good morning, Mom!", id:"Selamat pagi!", who:"kid", emoji:"👋"},
+      {tk:"Wake up, it's time to get up.", sd:"Time to wake up, sweetie.", id:"Bangun, sudah waktunya bangun.", who:"mom", emoji:"⏰"},
+      {tk:"Did you sleep well?", sd:"Did you sleep well last night?", id:"Tidurmu nyenyak?", who:"mom", emoji:"😴"},
+      {tk:"I slept well, thank you.", sd:"I slept very well, thank you!", id:"Tidurku nyenyak, terima kasih.", who:"kid", emoji:"🥰"},
+      {tk:"Let's make the bed.", sd:"Let's make our beds together.", id:"Ayo merapikan tempat tidur.", who:"mom", emoji:"🛏️"},
+      {tk:"Open the window, please.", sd:"Could you open the window, please?", id:"Tolong buka jendelanya.", who:"mom", emoji:"🪟"},
+      {tk:"Get dressed, please.", sd:"Please get dressed.", id:"Pakai bajumu.", who:"mom", emoji:"👕"},
+      {tk:"Comb your hair.", sd:"Please comb your hair.", id:"Sisir rambutmu.", who:"mom", emoji:"💇"}
+    ],
+    dialog:[
+      {who:"kid", text:"Good morning!"},
+      {who:"mom", text:"Good morning! Did you sleep well?"},
+      {who:"kid", text:"Yes, I slept very well."},
+      {who:"mom", text:"Great! Let's make the bed."}
+    ]
+  },
+  {
+    id:"sarapan", name:"Sarapan", emoji:"🍞", color:"#ffedd5",
+    phrases:[
+      {tk:"I'm hungry!", sd:"I'm so hungry!", id:"Aku lapar!", who:"kid", emoji:"😋"},
+      {tk:"Let's eat breakfast.", sd:"Let's have breakfast together.", id:"Ayo sarapan.", who:"mom", emoji:"🍽️"},
+      {tk:"I want some bread.", sd:"May I have some bread, please?", id:"Aku mau roti.", who:"kid", emoji:"🍞"},
+      {tk:"Would you like some milk?", sd:"Would you like milk or juice?", id:"Mau susu?", who:"mom", emoji:"🥛"},
+      {tk:"This is yummy!", sd:"This breakfast is so yummy!", id:"Ini enak!", who:"kid", emoji:"🤤"},
+      {tk:"Thank you for the food.", sd:"Thank you for the delicious food, Mom.", id:"Terima kasih makanannya.", who:"kid", emoji:"🙏"},
+      {tk:"Eat slowly.", sd:"Please eat slowly.", id:"Makan pelan-pelan.", who:"mom", emoji:"🐢"},
+      {tk:"Drink your milk.", sd:"Drink your milk, please.", id:"Minum susumu.", who:"mom", emoji:"🥛"}
+    ],
+    dialog:[
+      {who:"kid", text:"Good morning! I'm hungry."},
+      {who:"mom", text:"Good morning! Would you like some bread and eggs?"},
+      {who:"kid", text:"Yes, please. May I have some milk too?"},
+      {who:"mom", text:"Of course! Here you are."}
+    ]
+  },
+  {
+    id:"sekolah", name:"Berangkat Sekolah", emoji:"🎒", color:"#dbeafe",
+    phrases:[
+      {tk:"Get ready for school.", sd:"Get ready, it's time for school.", id:"Siap-siap sekolah.", who:"mom", emoji:"🎒"},
+      {tk:"Put on your shoes.", sd:"Put on your shoes, please.", id:"Pakai sepatumu.", who:"mom", emoji:"👟"},
+      {tk:"Don't forget your bag.", sd:"Don't forget your school bag.", id:"Jangan lupa tasmu.", who:"dad", emoji:"👜"},
+      {tk:"Have a nice day at school!", sd:"Have a great day at school!", id:"Selamat belajar di sekolah!", who:"dad", emoji:"🌞"},
+      {tk:"See you later!", sd:"See you after school!", id:"Sampai jumpa nanti!", who:"kid", emoji:"👋"},
+      {tk:"I love you.", sd:"I love you, Mom and Dad!", id:"Aku sayang kalian.", who:"kid", emoji:"❤️"},
+      {tk:"Bring your water bottle.", sd:"Don't forget your water bottle.", id:"Bawa botol minummu.", who:"mom", emoji:"🍶"},
+      {tk:"Be careful on the road.", sd:"Be careful on the road!", id:"Hati-hati di jalan.", who:"dad", emoji:"🚸"}
+    ],
+    dialog:[
+      {who:"mom", text:"Are you ready?"},
+      {who:"kid", text:"Yes! I have my bag and my water bottle."},
+      {who:"mom", text:"Great! Have a nice day at school!"},
+      {who:"kid", text:"Thank you! See you later!"}
+    ]
+  },
+  {
+    id:"mandi", name:"Mandi & Bersih", emoji:"🛁", color:"#cffafe",
+    phrases:[
+      {tk:"It's time to take a bath.", sd:"It's bath time!", id:"Waktunya mandi.", who:"mom", emoji:"🛁"},
+      {tk:"Wash your hands.", sd:"Please wash your hands with soap.", id:"Cuci tanganmu.", who:"mom", emoji:"🧼"},
+      {tk:"Brush your teeth.", sd:"Don't forget to brush your teeth.", id:"Gosok gigimu.", who:"mom", emoji:"🪥"},
+      {tk:"I need a towel.", sd:"May I have a towel, please?", id:"Aku butuh handuk.", who:"kid", emoji:"🏖️"},
+      {tk:"Wash your face.", sd:"Wash your face with water.", id:"Cuci mukamu.", who:"mom", emoji:"💧"},
+      {tk:"You are so clean!", sd:"You look so clean and fresh!", id:"Kamu bersih sekali!", who:"mom", emoji:"✨"},
+      {tk:"Wash your hair.", sd:"Please wash your hair.", id:"Keramas rambutmu.", who:"mom", emoji:"🚿"},
+      {tk:"Dry yourself with the towel.", sd:"Dry yourself with the towel.", id:"Keringkan badanmu dengan handuk.", who:"mom", emoji:"🧖"}
+    ],
+    dialog:[
+      {who:"mom", text:"It's bath time!"},
+      {who:"kid", text:"Okay! I need my towel."},
+      {who:"mom", text:"Here it is. Don't forget to brush your teeth after."},
+      {who:"kid", text:"I will!"}
+    ]
+  },
+  {
+    id:"malam", name:"Makan Malam", emoji:"🍽️", color:"#fce7f3",
+    phrases:[
+      {tk:"Dinner is ready!", sd:"Dinner is ready, everyone!", id:"Makan malam sudah siap!", who:"mom", emoji:"🍲"},
+      {tk:"Let's wash our hands.", sd:"Let's wash our hands before dinner.", id:"Ayo cuci tangan dulu.", who:"mom", emoji:"🧼"},
+      {tk:"Sit down, please.", sd:"Please sit down at the table.", id:"Duduklah.", who:"dad", emoji:"🪑"},
+      {tk:"I like this food.", sd:"I really like this food!", id:"Aku suka makanan ini.", who:"kid", emoji:"😋"},
+      {tk:"May I have more rice, please?", sd:"May I have some more rice, please?", id:"Boleh tambah nasi?", who:"kid", emoji:"🍚"},
+      {tk:"I'm full.", sd:"I'm full, thank you!", id:"Aku kenyang.", who:"kid", emoji:"😊"},
+      {tk:"Say Bismillah.", sd:"Let's say Bismillah before we eat.", id:"Ucapkan Bismillah.", who:"mom", emoji:"🤲"},
+      {tk:"Help me set the table.", sd:"Can you help me set the table?", id:"Bantu siapkan meja.", who:"mom", emoji:"🍽️"}
+    ],
+    dialog:[
+      {who:"mom", text:"Dinner is ready!"},
+      {who:"kid", text:"Yum! What are we having?"},
+      {who:"mom", text:"We're having chicken soup and rice."},
+      {who:"kid", text:"I love chicken soup!"}
+    ]
+  },
+  {
+    id:"tidur", name:"Tidur", emoji:"🌙", color:"#ede9fe",
+    phrases:[
+      {tk:"It's time to sleep.", sd:"It's time for bed.", id:"Waktunya tidur.", who:"mom", emoji:"🌙"},
+      {tk:"Put on your pajamas.", sd:"Put on your pajamas, please.", id:"Pakai baju tidurmu.", who:"mom", emoji:"👕"},
+      {tk:"Can you read me a story?", sd:"Could you read me a bedtime story?", id:"Bacakan dongeng?", who:"kid", emoji:"📖"},
+      {tk:"Good night!", sd:"Good night, sleep tight!", id:"Selamat tidur!", who:"kid", emoji:"😴"},
+      {tk:"Sweet dreams!", sd:"Sweet dreams, my love.", id:"Mimpi indah!", who:"mom", emoji:"💤"},
+      {tk:"I love you.", sd:"I love you too, good night!", id:"Aku sayang kamu.", who:"kid", emoji:"❤️"},
+      {tk:"Say your prayer.", sd:"Let's say our prayer before sleeping.", id:"Berdoa dulu sebelum tidur.", who:"mom", emoji:"🤲"},
+      {tk:"Turn off the light.", sd:"Please turn off the light.", id:"Matikan lampunya.", who:"mom", emoji:"💡"}
+    ],
+    dialog:[
+      {who:"mom", text:"It's time for bed."},
+      {who:"kid", text:"Can you read me a story, please?"},
+      {who:"mom", text:"Of course! Once upon a time..."},
+      {who:"kid", text:"Good night, Mom!"},
+      {who:"mom", text:"Good night, sweet dreams!"}
+    ]
+  },
+  {
+    id:"siang", name:"Makan Siang", emoji:"🥗", color:"#dcfce7",
+    phrases:[
+      {tk:"It's lunch time!", sd:"It's time for lunch!", id:"Waktunya makan siang.", who:"mom", emoji:"🕛"},
+      {tk:"Wash your hands first.", sd:"Please wash your hands first.", id:"Cuci tangan dulu.", who:"mom", emoji:"🧼"},
+      {tk:"What are we having?", sd:"What are we having for lunch?", id:"Kita makan apa?", who:"kid", emoji:"🤔"},
+      {tk:"I want some vegetables.", sd:"May I have some vegetables, please?", id:"Aku mau sayur.", who:"kid", emoji:"🥦"},
+      {tk:"This soup is hot.", sd:"Careful, this soup is hot!", id:"Sup ini panas.", who:"mom", emoji:"🍲"},
+      {tk:"I'm full.", sd:"I'm full, thank you!", id:"Aku kenyang.", who:"kid", emoji:"😊"}
+    ],
+    dialog:[
+      {who:"mom", text:"It's lunch time!"},
+      {who:"kid", text:"What are we having today?"},
+      {who:"mom", text:"We're having fried rice and vegetables."},
+      {who:"kid", text:"Yum! I love fried rice!"}
+    ]
+  },
+  {
+    id:"bermain", name:"Bermain", emoji:"🧸", color:"#fce7f3",
+    phrases:[
+      {tk:"Let's play!", sd:"Let's play together!", id:"Ayo bermain!", who:"kid", emoji:"🎈"},
+      {tk:"It's my turn.", sd:"It's my turn now!", id:"Sekarang giliranku.", who:"kid", emoji:"🙋"},
+      {tk:"Your turn!", sd:"Now it's your turn!", id:"Sekarang giliranmu!", who:"kid", emoji:"👉"},
+      {tk:"Can I play with you?", sd:"May I play with you?", id:"Boleh aku ikut main?", who:"kid", emoji:"🧩"},
+      {tk:"Let's share the toys.", sd:"Let's share our toys.", id:"Ayo berbagi mainan.", who:"mom", emoji:"🤝"},
+      {tk:"Let's tidy up the toys.", sd:"Let's put the toys away.", id:"Ayo merapikan mainan.", who:"mom", emoji:"🧺"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's play hide and seek!"},
+      {who:"mom", text:"Okay! You count first."},
+      {who:"kid", text:"One, two, three... Ready or not, here I come!"},
+      {who:"mom", text:"You found me!"}
+    ]
+  },
+  {
+    id:"membantu", name:"Membantu di Rumah", emoji:"🧹", color:"#ffedd5",
+    phrases:[
+      {tk:"Can I help you?", sd:"Can I help you, Mom?", id:"Boleh aku bantu?", who:"kid", emoji:"🙋"},
+      {tk:"Let's clean the room.", sd:"Let's clean our room together.", id:"Ayo membersihkan kamar.", who:"mom", emoji:"🧹"},
+      {tk:"Put the books on the shelf.", sd:"Please put the books on the shelf.", id:"Taruh buku di rak.", who:"mom", emoji:"📚"},
+      {tk:"Throw it in the trash.", sd:"Please throw it in the trash can.", id:"Buang ke tempat sampah.", who:"mom", emoji:"🗑️"},
+      {tk:"Water the plants.", sd:"Let's water the plants.", id:"Ayo menyiram tanaman.", who:"mom", emoji:"🪴"},
+      {tk:"Good job!", sd:"Good job! You helped a lot!", id:"Kerja bagus!", who:"mom", emoji:"👍"}
+    ],
+    dialog:[
+      {who:"kid", text:"Can I help you, Mom?"},
+      {who:"mom", text:"Yes! Please put the books on the shelf."},
+      {who:"kid", text:"Done! What else can I do?"},
+      {who:"mom", text:"You can water the plants. Thank you!"}
+    ]
+  },
+  {
+    id:"membaca", name:"Membaca Buku", emoji:"📚", color:"#e0f2fe",
+    phrases:[
+      {tk:"Let's read a book.", sd:"Let's read a book together.", id:"Ayo membaca buku.", who:"kid", emoji:"📖"},
+      {tk:"What is this?", sd:"What is this in the picture?", id:"Ini apa?", who:"kid", emoji:"❓"},
+      {tk:"Turn the page.", sd:"Please turn the page.", id:"Balik halamannya.", who:"mom", emoji:"📄"},
+      {tk:"I like this story.", sd:"I really like this story!", id:"Aku suka cerita ini.", who:"kid", emoji:"😍"},
+      {tk:"Read it again!", sd:"Can you read it again, please?", id:"Baca lagi!", who:"kid", emoji:"🔁"},
+      {tk:"The end.", sd:"And they lived happily ever after. The end!", id:"Tamat.", who:"mom", emoji:"🌟"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's read a book!"},
+      {who:"mom", text:"Which book do you want?"},
+      {who:"kid", text:"The one about the little rabbit, please!"},
+      {who:"mom", text:"Okay! Once upon a time..."}
+    ]
+  },
+  {
+    id:"memasak", name:"Memasak Bersama", emoji:"🍳", color:"#fef3c7",
+    phrases:[
+      {tk:"I want to help!", sd:"Can I help you cook, Mom?", id:"Aku mau bantu!", who:"kid", emoji:"🙋"},
+      {tk:"Wash your hands first.", sd:"Please wash your hands first.", id:"Cuci tangan dulu.", who:"mom", emoji:"🧼"},
+      {tk:"Stir it slowly.", sd:"Please stir it slowly.", id:"Aduk pelan-pelan.", who:"mom", emoji:"🥄"},
+      {tk:"It smells yummy!", sd:"It smells so yummy!", id:"Baunya enak!", who:"kid", emoji:"👃"},
+      {tk:"Taste it, please.", sd:"Can you taste it, please?", id:"Tolong cicipi.", who:"mom", emoji:"😋"},
+      {tk:"Let's eat together.", sd:"Let's eat what we cooked together.", id:"Ayo makan bersama.", who:"dad", emoji:"🍽️"}
+    ],
+    dialog:[
+      {who:"kid", text:"Can I help you cook, Mom?"},
+      {who:"mom", text:"Yes! Wash your hands first."},
+      {who:"kid", text:"Done! What can I do?"},
+      {who:"mom", text:"Stir the soup slowly, please."}
+    ]
+  },
+  {
+    id:"pr", name:"Mengerjakan PR", emoji:"✏️", color:"#e0e7ff",
+    phrases:[
+      {tk:"Let's do homework.", sd:"It's time to do your homework.", id:"Ayo mengerjakan PR.", who:"mom", emoji:"📚"},
+      {tk:"I need a pencil.", sd:"May I have a pencil, please?", id:"Aku butuh pensil.", who:"kid", emoji:"✏️"},
+      {tk:"This is hard.", sd:"This question is hard.", id:"Ini sulit.", who:"kid", emoji:"😣"},
+      {tk:"Can you help me?", sd:"Can you help me with this, please?", id:"Bisa bantu aku?", who:"kid", emoji:"🙋"},
+      {tk:"You did it!", sd:"You did it! Great job!", id:"Kamu berhasil!", who:"mom", emoji:"🎉"},
+      {tk:"Put your books away.", sd:"Please put your books away.", id:"Simpan bukumu.", who:"mom", emoji:"🎒"}
+    ],
+    dialog:[
+      {who:"mom", text:"It's time to do your homework."},
+      {who:"kid", text:"Okay! But this question is hard."},
+      {who:"mom", text:"Let's read it together."},
+      {who:"kid", text:"Oh, I understand now! Thank you!"}
+    ]
+  },
+  {
+    id:"menggambar", name:"Menggambar & Mewarnai", emoji:"🎨", color:"#fce7f3",
+    phrases:[
+      {tk:"Let's draw!", sd:"Let's draw together!", id:"Ayo menggambar!", who:"kid", emoji:"✏️"},
+      {tk:"I need a red crayon.", sd:"May I have the red crayon, please?", id:"Aku butuh krayon merah.", who:"kid", emoji:"🖍️"},
+      {tk:"What are you drawing?", sd:"What are you drawing there?", id:"Kamu menggambar apa?", who:"mom", emoji:"❓"},
+      {tk:"I'm drawing a house.", sd:"I'm drawing our house.", id:"Aku menggambar rumah.", who:"kid", emoji:"🏠"},
+      {tk:"This is beautiful!", sd:"Your drawing is so beautiful!", id:"Ini indah!", who:"mom", emoji:"😍"},
+      {tk:"Let's show it to Papa.", sd:"Let's show your drawing to Papa.", id:"Tunjukkan ke Papa.", who:"mom", emoji:"👨"}
+    ],
+    dialog:[
+      {who:"mom", text:"What are you drawing?"},
+      {who:"kid", text:"I'm drawing our house and the sun."},
+      {who:"mom", text:"Beautiful! What colour is the roof?"},
+      {who:"kid", text:"Red! My favourite colour."}
+    ]
+  },
+  {
+    id:"luar", name:"Bermain di Luar", emoji:"⚽", color:"#dcfce7",
+    phrases:[
+      {tk:"Let's play outside!", sd:"Let's go play outside!", id:"Ayo main di luar!", who:"kid", emoji:"🌳"},
+      {tk:"Put on your sandals.", sd:"Put on your sandals, please.", id:"Pakai sandalmu.", who:"mom", emoji:"🩴"},
+      {tk:"Don't run too fast.", sd:"Don't run too fast, be careful!", id:"Jangan lari terlalu cepat.", who:"mom", emoji:"🏃"},
+      {tk:"Let's play ball!", sd:"Let's play ball together!", id:"Ayo main bola!", who:"kid", emoji:"⚽"},
+      {tk:"I caught the ball!", sd:"I caught it!", id:"Aku menangkap bolanya!", who:"kid", emoji:"🙌"},
+      {tk:"Let's go inside.", sd:"Let's go inside and drink some water.", id:"Ayo masuk dan minum air.", who:"mom", emoji:"🚪"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's go play outside!"},
+      {who:"mom", text:"Okay! Put on your sandals first."},
+      {who:"kid", text:"Can we play ball?"},
+      {who:"mom", text:"Yes! Don't run too fast."}
+    ]
+  },
+  {
+    id:"sakit", name:"Saat Sakit", emoji:"🤒", color:"#fee2e2",
+    phrases:[
+      {tk:"I don't feel well.", sd:"I don't feel well today.", id:"Badanku tidak enak.", who:"kid", emoji:"🤒"},
+      {tk:"You have a fever.", sd:"You have a fever, let's rest.", id:"Kamu demam.", who:"mom", emoji:"🌡️"},
+      {tk:"Take your medicine.", sd:"Please take your medicine.", id:"Minum obatmu.", who:"mom", emoji:"💊"},
+      {tk:"Drink some water.", sd:"Drink some warm water.", id:"Minum air.", who:"mom", emoji:"💧"},
+      {tk:"Get some rest.", sd:"You need to get some rest.", id:"Istirahatlah.", who:"mom", emoji:"🛏️"},
+      {tk:"I feel better now.", sd:"I feel much better now, thank you!", id:"Aku sudah lebih baik.", who:"kid", emoji:"😊"}
+    ],
+    dialog:[
+      {who:"kid", text:"Mom, I don't feel well."},
+      {who:"mom", text:"Oh no! You have a fever."},
+      {who:"mom", text:"Take your medicine and rest."},
+      {who:"kid", text:"Okay, Mom. Thank you."}
+    ]
+  },
+  {
+    id:"hewan", name:"Hewan Peliharaan", emoji:"🐱", color:"#ffedd5",
+    phrases:[
+      {tk:"Look at the cat!", sd:"Look at that cute cat!", id:"Lihat kucing itu!", who:"kid", emoji:"🐱"},
+      {tk:"The cat is sleeping.", sd:"The cat is sleeping on the chair.", id:"Kucing itu tidur.", who:"kid", emoji:"😴"},
+      {tk:"Can I feed the fish?", sd:"May I feed the fish, please?", id:"Boleh aku memberi makan ikan?", who:"kid", emoji:"🐠"},
+      {tk:"The dog is barking.", sd:"The dog is barking loudly.", id:"Anjing itu menggonggong.", who:"kid", emoji:"🐶"},
+      {tk:"Be gentle with it.", sd:"Please be gentle with the cat.", id:"Pelan-pelan dengan kucingnya.", who:"mom", emoji:"🤲"},
+      {tk:"I love my pet!", sd:"I love my cat so much!", id:"Aku sayang peliharaanku!", who:"kid", emoji:"❤️"}
+    ],
+    dialog:[
+      {who:"kid", text:"Look! The cat is sleeping."},
+      {who:"mom", text:"Shh, don't wake it up."},
+      {who:"kid", text:"Can I pet it gently?"},
+      {who:"mom", text:"Yes, be very gentle."}
+    ]
+  },
+  {
+    id:"bernyanyi", name:"Bernyanyi", emoji:"🎤", color:"#ede9fe",
+    phrases:[
+      {tk:"Let's sing a song!", sd:"Let's sing a song together!", id:"Ayo bernyanyi!", who:"kid", emoji:"🎵"},
+      {tk:"Sing it again!", sd:"Can you sing it again?", id:"Nyanyi lagi!", who:"kid", emoji:"🔁"},
+      {tk:"I like this song.", sd:"I really like this song!", id:"Aku suka lagu ini.", who:"kid", emoji:"😍"},
+      {tk:"Clap your hands!", sd:"Clap your hands with the music!", id:"Tepuk tanganmu!", who:"mom", emoji:"👏"},
+      {tk:"Your voice is beautiful!", sd:"Your voice is so beautiful!", id:"Suaramu indah!", who:"mom", emoji:"🌟"},
+      {tk:"Let's sing in English!", sd:"Let's sing the song in English!", id:"Ayo nyanyi dalam bahasa Inggris!", who:"dad", emoji:"🎤"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's sing a song!"},
+      {who:"mom", text:"Which song do you like?"},
+      {who:"kid", text:"The one about the rainbow!"},
+      {who:"mom", text:"Okay! One, two, three..."}
+    ]
+  },
+  {
+    id:"tv", name:"Menonton TV", emoji:"📺", color:"#dbeafe",
+    phrases:[
+      {tk:"Can I watch TV?", sd:"May I watch TV, please?", id:"Boleh aku menonton TV?", who:"kid", emoji:"📺"},
+      {tk:"Only for thirty minutes.", sd:"You can watch for thirty minutes.", id:"Hanya tiga puluh menit.", who:"mom", emoji:"⏰"},
+      {tk:"What are you watching?", sd:"What cartoon are you watching?", id:"Kamu menonton apa?", who:"dad", emoji:"❓"},
+      {tk:"This cartoon is funny!", sd:"This cartoon is so funny!", id:"Kartun ini lucu!", who:"kid", emoji:"😂"},
+      {tk:"Turn off the TV.", sd:"Please turn off the TV now.", id:"Matikan TV-nya.", who:"mom", emoji:"🔌"},
+      {tk:"Time is up!", sd:"Time is up! Let's play outside.", id:"Waktunya habis!", who:"mom", emoji:"⏰"}
+    ],
+    dialog:[
+      {who:"kid", text:"May I watch TV, please?"},
+      {who:"mom", text:"Yes, only for thirty minutes."},
+      {who:"kid", text:"Okay! I want to watch the animal cartoon."},
+      {who:"mom", text:"Good choice! Time starts now."}
+    ]
+  },
+  {
+    id:"hujan", name:"Hari Hujan", emoji:"🌧️", color:"#cffafe",
+    phrases:[
+      {tk:"It's raining!", sd:"It's raining outside!", id:"Hujan!", who:"kid", emoji:"🌧️"},
+      {tk:"Take your umbrella.", sd:"Don't forget your umbrella.", id:"Bawa payungmu.", who:"mom", emoji:"☂️"},
+      {tk:"Don't get wet!", sd:"Don't get wet in the rain!", id:"Jangan kehujanan!", who:"mom", emoji:"💧"},
+      {tk:"I like the rain.", sd:"I love the sound of the rain!", id:"Aku suka hujan.", who:"kid", emoji:"😊"},
+      {tk:"Let's stay inside.", sd:"Let's stay inside and read a book.", id:"Ayo di dalam saja.", who:"dad", emoji:"🏠"},
+      {tk:"The rain has stopped.", sd:"Look! The rain has stopped.", id:"Hujannya sudah berhenti.", who:"kid", emoji:"🌈"}
+    ],
+    dialog:[
+      {who:"kid", text:"It's raining!"},
+      {who:"mom", text:"Take your umbrella, please."},
+      {who:"kid", text:"Can I jump in the puddles?"},
+      {who:"mom", text:"Not today — you'll get wet!"}
+    ]
+  },
+  {
+    id:"ultah", name:"Ulang Tahun", emoji:"🎂", color:"#fef9c3",
+    phrases:[
+      {tk:"Happy birthday!", sd:"Happy birthday to you!", id:"Selamat ulang tahun!", who:"kid", emoji:"🎉"},
+      {tk:"Make a wish!", sd:"Close your eyes and make a wish!", id:"Buat permohonan!", who:"mom", emoji:"🙏"},
+      {tk:"Blow the candles!", sd:"Blow out the candles!", id:"Tiup lilinnya!", who:"dad", emoji:"🕯️"},
+      {tk:"This cake is yummy!", sd:"This birthday cake is so yummy!", id:"Kue ini enak!", who:"kid", emoji:"🎂"},
+      {tk:"I have a present for you!", sd:"I have a special present for you!", id:"Aku punya hadiah untukmu!", who:"mom", emoji:"🎁"},
+      {tk:"Thank you for the gift!", sd:"Thank you so much for the gift!", id:"Terima kasih hadiahnya!", who:"kid", emoji:"🥰"}
+    ],
+    dialog:[
+      {who:"mom", text:"Happy birthday!"},
+      {who:"kid", text:"Thank you! Make a wish first."},
+      {who:"kid", text:"I wish for a new bicycle!"},
+      {who:"dad", text:"Blow the candles!"}
+    ]
+  },
+  {
+    id:"mobil", name:"Pergi Naik Mobil", emoji:"🚗", color:"#e0f2fe",
+    phrases:[
+      {tk:"Let's go!", sd:"Let's go, everyone!", id:"Ayo pergi!", who:"dad", emoji:"🚗"},
+      {tk:"Fasten your seatbelt.", sd:"Please fasten your seatbelt.", id:"Pakai sabuk pengaman.", who:"dad", emoji:"🔒"},
+      {tk:"Where are we going?", sd:"Where are we going today?", id:"Kita mau ke mana?", who:"kid", emoji:"❓"},
+      {tk:"We're going to grandma's house.", sd:"We're going to visit grandma today.", id:"Kita ke rumah nenek.", who:"mom", emoji:"👵"},
+      {tk:"Look at the mountain!", sd:"Look at that big mountain!", id:"Lihat gunung itu!", who:"kid", emoji:"⛰️"},
+      {tk:"We're here!", sd:"We're here! Let's get out.", id:"Kita sampai!", who:"dad", emoji:"📍"}
+    ],
+    dialog:[
+      {who:"dad", text:"Let's go!"},
+      {who:"mom", text:"Wait, fasten your seatbelt first."},
+      {who:"kid", text:"Where are we going today?"},
+      {who:"mom", text:"We're going to grandma's house!"}
+    ]
+  },
+  {
+    id:"belanja", name:"Berbelanja", emoji:"🛒", color:"#dcfce7",
+    phrases:[
+      {tk:"Let's go shopping!", sd:"Let's go to the market!", id:"Ayo belanja!", who:"kid", emoji:"🛒"},
+      {tk:"I need some eggs.", sd:"We need to buy some eggs.", id:"Kita butuh telur.", who:"mom", emoji:"🥚"},
+      {tk:"How much is this?", sd:"Excuse me, how much is this?", id:"Ini berapa harganya?", who:"mom", emoji:"💰"},
+      {tk:"Can I have an ice cream?", sd:"May I have an ice cream, please?", id:"Boleh aku minta es krim?", who:"kid", emoji:"🍦"},
+      {tk:"Hold my hand.", sd:"Hold my hand, please.", id:"Pegang tanganku.", who:"mom", emoji:"🤝"},
+      {tk:"Let's pay now.", sd:"Let's go pay at the counter.", id:"Ayo bayar sekarang.", who:"dad", emoji:"🧾"}
+    ],
+    dialog:[
+      {who:"mom", text:"Let's go to the market!"},
+      {who:"kid", text:"What do we need to buy?"},
+      {who:"mom", text:"Eggs, bread, and some fruit."},
+      {who:"kid", text:"Can I choose the fruit?"}
+    ]
+  },
+  {
+    id:"sepeda", name:"Bersepeda", emoji:"🚲", color:"#fef3c7",
+    phrases:[
+      {tk:"Let's ride our bikes!", sd:"Let's go ride our bikes!", id:"Ayo bersepeda!", who:"kid", emoji:"🚲"},
+      {tk:"Wear your helmet.", sd:"Please wear your helmet.", id:"Pakai helmmu.", who:"dad", emoji:"⛑️"},
+      {tk:"Pedal slowly!", sd:"Pedal slowly and be careful!", id:"Kayuh pelan-pelan!", who:"mom", emoji:"🐢"},
+      {tk:"I can ride fast!", sd:"Look, I can ride really fast!", id:"Aku bisa naik cepat!", who:"kid", emoji:"💨"},
+      {tk:"Stop at the corner.", sd:"Stop at the corner, please.", id:"Berhenti di tikungan.", who:"dad", emoji:"🛑"},
+      {tk:"That was fun!", sd:"That was so much fun!", id:"Seru sekali!", who:"kid", emoji:"😄"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's ride our bikes!"},
+      {who:"dad", text:"Wear your helmet first."},
+      {who:"kid", text:"Okay! Where shall we go?"},
+      {who:"dad", text:"Around the block, slowly!"}
+    ]
+  },
+  {
+    id:"berenang", name:"Berenang", emoji:"🏊", color:"#cffafe",
+    phrases:[
+      {tk:"Let's go swimming!", sd:"Let's go to the pool!", id:"Ayo berenang!", who:"kid", emoji:"🏊"},
+      {tk:"Put on your swimsuit.", sd:"Put on your swimsuit, please.", id:"Pakai baju renangmu.", who:"mom", emoji:"🩱"},
+      {tk:"Don't go to the deep part.", sd:"Don't go to the deep part, stay here.", id:"Jangan ke bagian dalam.", who:"dad", emoji:"⚠️"},
+      {tk:"The water is cold!", sd:"The water is so cold!", id:"Airnya dingin!", who:"kid", emoji:"🥶"},
+      {tk:"I can float!", sd:"Look! I can float on the water!", id:"Aku bisa mengapung!", who:"kid", emoji:"🌊"},
+      {tk:"Let's dry off.", sd:"Let's dry off with the towel.", id:"Ayo keringkan badan.", who:"mom", emoji:"🧖"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's go swimming!"},
+      {who:"mom", text:"Put on your swimsuit first."},
+      {who:"kid", text:"Is the water cold?"},
+      {who:"mom", text:"A little! Jump in!"}
+    ]
+  },
+  {
+    id:"eskrim", name:"Makan Es Krim", emoji:"🍦", color:"#fce7f3",
+    phrases:[
+      {tk:"I want an ice cream!", sd:"May I have an ice cream, please?", id:"Aku mau es krim!", who:"kid", emoji:"🍦"},
+      {tk:"What flavour do you like?", sd:"What flavour would you like?", id:"Kamu suka rasa apa?", who:"mom", emoji:"❓"},
+      {tk:"I like chocolate!", sd:"I like chocolate flavour!", id:"Aku suka cokelat!", who:"kid", emoji:"🍫"},
+      {tk:"It's so sweet!", sd:"It's so sweet and yummy!", id:"Manis sekali!", who:"kid", emoji:"😋"},
+      {tk:"Don't eat too fast.", sd:"Don't eat it too fast!", id:"Jangan makan terlalu cepat.", who:"mom", emoji:"🐢"},
+      {tk:"My hands are sticky!", sd:"My hands are all sticky!", id:"Tanganku lengket!", who:"kid", emoji:"🙌"}
+    ],
+    dialog:[
+      {who:"kid", text:"May I have an ice cream, please?"},
+      {who:"mom", text:"Yes! What flavour do you like?"},
+      {who:"kid", text:"Chocolate, please!"},
+      {who:"mom", text:"Here you are! Don't eat too fast."}
+    ]
+  },
+  {
+    id:"mencuci", name:"Mencuci Baju", emoji:"👕", color:"#e0f2fe",
+    phrases:[
+      {tk:"Let's wash the clothes.", sd:"Let's wash our clothes together.", id:"Ayo mencuci baju.", who:"mom", emoji:"🧺"},
+      {tk:"Put the clothes in the basket.", sd:"Put the dirty clothes in the basket.", id:"Taruh baju di keranjang.", who:"mom", emoji:"🧺"},
+      {tk:"This shirt is dirty.", sd:"My shirt is all dirty!", id:"Baju ini kotor.", who:"kid", emoji:"👕"},
+      {tk:"Hang them to dry.", sd:"Let's hang them to dry.", id:"Jemur bajunya.", who:"mom", emoji:"☀️"},
+      {tk:"The clothes are dry now.", sd:"Look! The clothes are dry now.", id:"Bajunya sudah kering.", who:"kid", emoji:"✨"},
+      {tk:"Fold the clothes.", sd:"Please help me fold the clothes.", id:"Lipat bajunya.", who:"mom", emoji:"👔"}
+    ],
+    dialog:[
+      {who:"mom", text:"Let's wash the clothes!"},
+      {who:"mom", text:"Put the dirty clothes in the basket."},
+      {who:"kid", text:"Done! What is next?"},
+      {who:"mom", text:"Hang them to dry in the sun."}
+    ]
+  },
+  {
+    id:"puzzle", name:"Main Puzzle", emoji:"🧩", color:"#ffedd5",
+    phrases:[
+      {tk:"Let's do a puzzle!", sd:"Let's do this puzzle together!", id:"Ayo main puzzle!", who:"kid", emoji:"🧩"},
+      {tk:"Find the corner piece.", sd:"Can you find a corner piece?", id:"Cari potongan sudut.", who:"mom", emoji:"🔍"},
+      {tk:"This piece doesn't fit.", sd:"This piece doesn't fit here.", id:"Potongan ini tidak cocok.", who:"kid", emoji:"😕"},
+      {tk:"Try the blue one.", sd:"Try the blue piece.", id:"Coba yang biru.", who:"dad", emoji:"🔵"},
+      {tk:"We finished it!", sd:"We finished the puzzle!", id:"Kita menyelesaikannya!", who:"kid", emoji:"🎉"},
+      {tk:"Let's do another one.", sd:"Let's do another puzzle!", id:"Ayo main satu lagi.", who:"kid", emoji:"🔁"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's do a puzzle!"},
+      {who:"mom", text:"Can you find a corner piece?"},
+      {who:"kid", text:"Here! This one fits!"},
+      {who:"mom", text:"Great! We are almost done!"}
+    ]
+  },
+  {
+    id:"berkebun", name:"Berkebun", emoji:"🌱", color:"#dcfce7",
+    phrases:[
+      {tk:"Let's plant a seed!", sd:"Let's plant a seed in the garden!", id:"Ayo menanam benih!", who:"kid", emoji:"🌱"},
+      {tk:"Dig a small hole.", sd:"Dig a small hole here.", id:"Gali lubang kecil.", who:"dad", emoji:"🕳️"},
+      {tk:"Put the seed in.", sd:"Now put the seed in the hole.", id:"Masukkan benihnya.", who:"dad", emoji:"🌰"},
+      {tk:"Water it every day.", sd:"Water it a little every day.", id:"Siram setiap hari.", who:"mom", emoji:"💧"},
+      {tk:"Look! It's growing!", sd:"Look! The plant is growing!", id:"Lihat! Tumbuh!", who:"kid", emoji:"🌿"},
+      {tk:"The flower is beautiful!", sd:"The flower is so beautiful!", id:"Bunganya indah!", who:"kid", emoji:"🌸"}
+    ],
+    dialog:[
+      {who:"kid", text:"Let's plant a seed!"},
+      {who:"dad", text:"Dig a small hole first."},
+      {who:"kid", text:"Now what?"},
+      {who:"dad", text:"Put the seed in and water it every day."}
+    ]
+  },
+  {
+    id:"tamu", name:"Ada Tamu", emoji:"🚪", color:"#fef9c3",
+    phrases:[
+      {tk:"Someone is at the door!", sd:"Someone is knocking at the door!", id:"Ada orang di pintu!", who:"kid", emoji:"🚪"},
+      {tk:"Say hello!", sd:"Say hello to our guest!", id:"Ucapkan halo!", who:"mom", emoji:"👋"},
+      {tk:"Please come in!", sd:"Please come in and sit down!", id:"Silakan masuk!", who:"dad", emoji:"🙏"},
+      {tk:"Would you like some tea?", sd:"Would you like some tea or water?", id:"Mau teh?", who:"mom", emoji:"🍵"},
+      {tk:"Thank you for coming!", sd:"Thank you so much for coming!", id:"Terima kasih sudah datang!", who:"kid", emoji:"🥰"},
+      {tk:"Goodbye! See you again!", sd:"Goodbye! See you again soon!", id:"Sampai jumpa lagi!", who:"kid", emoji:"👋"}
+    ],
+    dialog:[
+      {who:"kid", text:"Someone is at the door!"},
+      {who:"mom", text:"Say hello to our guest!"},
+      {who:"kid", text:"Hello! Please come in!"},
+      {who:"mom", text:"Would you like some tea?"}
+    ]
+  },
+  {
+    id:"pulang", name:"Pulang Sekolah", emoji:"🏫", color:"#dbeafe",
+    phrases:[
+      {tk:"I'm home!", sd:"Mom, I'm home!", id:"Aku pulang!", who:"kid", emoji:"🏠"},
+      {tk:"How was school today?", sd:"How was your day at school?", id:"Sekolahmu bagaimana hari ini?", who:"mom", emoji:"❓"},
+      {tk:"It was fun!", sd:"School was so much fun today!", id:"Seru!", who:"kid", emoji:"😄"},
+      {tk:"Take off your shoes.", sd:"Please take off your shoes.", id:"Lepas sepatumu.", who:"mom", emoji:"👟"},
+      {tk:"Change your clothes.", sd:"Please change your clothes.", id:"Ganti bajumu.", who:"mom", emoji:"👕"},
+      {tk:"Let's have a snack.", sd:"Let's have a snack together.", id:"Ayo makan camilan.", who:"mom", emoji:"🍪"}
+    ],
+    dialog:[
+      {who:"kid", text:"Mom, I'm home!"},
+      {who:"mom", text:"How was school today?"},
+      {who:"kid", text:"It was fun! We played football!"},
+      {who:"mom", text:"Great! Wash your hands and have a snack."}
+    ]
+  }
+];
+
+var WHO_LABEL = { mom:"👩 Mama", dad:"👨 Papa", kid:"👧 Anak" };
+var WHO_AVATAR = { mom:"👩", dad:"👨", kid:"👧" };
+
+var state = {
+  level: null, // 'little' | 'big'
+  stars: new Set(), // keys: sitId-index
+  currentSit: null,
+  practiceIdx: 0
+};
+
+function phraseText(p){ return state.level === "big" ? p.sd : p.tk; }
+function speakRate(){ return state.level === "big" ? 0.95 : 0.85; }
+
+/* ---------- Mesin suara ----------
+   Jalur 1: speechSynthesis perangkat. PERINGATAN: onstart/onend saja TIDAK
+   membuktikan ada bunyi — di sebagian HP Android ucapan "selesai" seketika
+   tanpa suara apa pun. Jadi keberhasilan diukur dari DURASI ucapan: kalau
+   onend datang jauh lebih cepat daripada perkiraan panjang frasa, ucapan
+   dianggap tidak berbunyi (silent) dan sesi ini menandai perangkat diam.
+   Jalur 2: audio TTS online (Google Translate TTS, URL lengkap dengan
+   q=, tl=en, client=tw-ob) yang diverifikasi lewat event playing/ended
+   pada elemen audio — audio harus benar-benar mulai berbunyi.
+   Jalur yang akhirnya dipakai selalu dilaporkan lewat #soundStatus. */
+var currentAudio = null;
+var speakToken = 0;
+var deviceSilent = false;     // terbukti tidak berbunyi pada sesi ini
+var englishVoiceKnown = null; // true = ada suara Inggris, false = tidak ada, null = belum tahu
+
+function setSoundStatus(msg){
+  var el = document.getElementById("soundStatus");
+  if(el) el.textContent = msg;
+}
+
+function stopAll(){
+  speakToken++;
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+  if(currentAudio){ try{ currentAudio.pause(); }catch(e){} currentAudio = null; }
+}
+
+/* Info suara perangkat: apakah daftar suara sudah terisi, dan adakah suara Inggris di dalamnya. */
+function voiceInfo(){
+  var info = { ready:false, english:null };
+  if(!("speechSynthesis" in window)) return info;
+  var voices = [];
+  try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){}
+  if(!voices.length) return info;
+  info.ready = true;
+  var i;
+  for(i=0;i<voices.length;i++){ if(voices[i].lang === "en-US"){ info.english = voices[i]; return info; } }
+  for(i=0;i<voices.length;i++){ if(voices[i].lang === "en-GB"){ info.english = voices[i]; return info; } }
+  for(i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.indexOf("en")===0){ info.english = voices[i]; return info; } }
+  return info;
+}
+
+/* Tunggu daftar suara sampai terisi (maks ±1,2 detik), lalu panggil cb(info). */
+function ensureVoice(cb){
+  var info = voiceInfo();
+  if(info.ready || !("speechSynthesis" in window)){ cb(info); return; }
+  var done = false, tries = 0;
+  function finish(v){ if(done) return; done = true; cb(v); }
+  try{ window.speechSynthesis.onvoiceschanged = function(){ var nv = voiceInfo(); if(nv.ready) finish(nv); }; }catch(e){}
+  var iv = setInterval(function(){
+    tries++;
+    var nv = voiceInfo();
+    if(nv.ready){ clearInterval(iv); finish(nv); }
+    else if(tries >= 12){ clearInterval(iv); finish(nv); }
+  }, 100);
+}
+/* Panaskan daftar suara sejak halaman dibuka. */
+if("speechSynthesis" in window){
+  try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ voiceInfo(); }; }catch(e){}
+}
+
+/* Perkiraan durasi bicara minimum (ms) untuk sebuah frasa. Ucapan asli tidak
+   mungkin selesai lebih cepat dari ini; kalau onend datang lebih cepat,
+   berarti mesin suara hanya pura-pura bicara tanpa mengeluarkan bunyi. */
+function minSpeakMs(text, rate){
+  var words = String(text).trim().split(/\s+/).length;
+  return Math.max(400, Math.round(words * 170 / (rate || 1)));
+}
+
+/* cb(ok, reason) — reason: "ok" | "silent" (selesai seketika / tidak pernah
+   mulai = tidak ada bunyi) | "error" | "cancelled". */
+function speakDevice(text, rate, voice, token, cb, who){
+  var t0 = Date.now();
+  var started = false, finished = false;
+  function done(ok, reason){ if(finished) return; finished = true; cb(ok, reason); }
+  var u;
+  try{ u = new SpeechSynthesisUtterance(text); }catch(e){ done(false, "error"); return; }
+  u.lang = (voice && voice.lang) || "en-US";
+  if(voice) u.voice = voice;
+  /* Suara dibedakan per pembicara: Anak lebih tinggi & ceria, Papa lebih rendah. */
+  var effRate = who === "kid" ? 1.05 : rate;
+  u.rate = effRate;
+  u.pitch = who === "kid" ? 1.7 : (who === "dad" ? 0.8 : 1.2);
+  u.onstart = function(){ started = true; };
+  u.onend = function(){
+    if(token !== speakToken){ done(false, "cancelled"); return; }
+    var elapsed = Date.now() - t0;
+    /* Verifikasi bunyi sungguhan: ucapan yang benar-benar dibacakan tidak
+       mungkin selesai secepat ini. */
+    if(elapsed < minSpeakMs(text, effRate)) done(false, "silent");
+    else done(true, "ok");
+  };
+  u.onerror = function(){ done(false, token !== speakToken ? "cancelled" : "error"); };
+  try{ window.speechSynthesis.speak(u); }catch(e){ done(false, "error"); return; }
+  /* Watchdog: sebagian browser menerima speak() tapi onstart tidak pernah datang. */
+  setTimeout(function(){
+    if(finished || token !== speakToken) return;
+    if(!started){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+      done(false, "silent");
+    }
+  }, 1800);
+  /* Pengaman terakhir: onend tidak pernah datang → jangan menggantung. */
+  setTimeout(function(){
+    if(finished || token !== speakToken) return;
+    if(started) done(true, "ok");
+  }, minSpeakMs(text, effRate) + 12000);
+}
+
+/* cb(ok) — ok hanya true bila audio benar-benar mulai berbunyi (event
+   "playing") dan selesai diputar; error / ditolak / tidak mulai dalam
+   6 detik dianggap gagal. */
+function speakOnline(text, rate, token, cb, who){
+  if(token !== speakToken){ cb(false); return; }
+  var finished = false, started = false;
+  function done(ok){ if(finished) return; finished = true; cb(ok); }
+  try{
+    var url = "https://translate.google.com/translate_tts?ie=UTF-8&q=" + encodeURIComponent(text) + "&tl=en&client=tw-ob";
+    var a = new Audio(url);
+    currentAudio = a;
+    /* Baris Anak diputar sedikit lebih cepat (1.12) agar terdengar lebih ceria; dewasa normal (1.0). */
+    try{ a.playbackRate = who === "kid" ? 1.12 : 1.0; }catch(e){}
+    a.addEventListener("playing", function(){ started = true; });
+    a.addEventListener("ended", function(){ done(true); });
+    a.addEventListener("error", function(){ done(false); });
+    var p = a.play();
+    if(p && p.catch) p.catch(function(){ done(false); });
+    setTimeout(function(){ if(!started) done(false); }, 6000);
+    setTimeout(function(){ if(started) done(true); }, 20000);
+  }catch(e){ done(false); }
+}
+
+/* onDone(ok, path, reason) — path: "device" | "online";
+   reason menjelaskan penyebab bila jalur perangkat tidak dipakai/gagal:
+   "no-english-voice" | "no-voice" | "no-device-tts" | "device-silent" |
+   "device-error" | "online-failed". */
+function speak(text, rateOverride, onDone, who){
+  var rate = rateOverride || speakRate();
+  stopAll();
+  var token = speakToken;
+  function finish(ok, path, reason){ if(onDone) onDone(ok, path, reason); }
+  function goOnline(reason){
+    if(token !== speakToken) return;
+    speakOnline(text, rate, token, function(ok){
+      if(token !== speakToken) return;
+      finish(ok, "online", reason);
+    }, who);
+  }
+  if(deviceSilent){ goOnline("device-silent"); return; }
+  if(!("speechSynthesis" in window)){ goOnline("no-device-tts"); return; }
+  ensureVoice(function(info){
+    if(token !== speakToken) return;
+    if(!info.english){
+      if(info.ready) englishVoiceKnown = false;
+      goOnline(info.ready ? "no-english-voice" : "no-voice");
+      return;
+    }
+    englishVoiceKnown = true;
+    speakDevice(text, rate, info.english, token, function(ok, reason){
+      if(token !== speakToken) return;
+      if(ok){ finish(true, "device", ""); return; }
+      if(reason === "cancelled") return;
+      deviceSilent = true;
+      setSoundStatus("🔇 Suara perangkat tidak berbunyi di HP ini — mengalihkan ke suara online…");
+      goOnline(reason === "silent" ? "device-silent" : "device-error");
+    }, who);
+  });
+}
+
+function showView(id){
+  var views = document.querySelectorAll(".view");
+  for(var i=0;i<views.length;i++) views[i].classList.remove("active");
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function updateStars(){
+  document.getElementById("starCount").textContent = state.stars.size;
+  renderGrid();
+}
+
+function starKey(sitId, idx){ return sitId + "-" + idx; }
+
+function toggleStar(sitId, idx){
+  var k = starKey(sitId, idx);
+  if(state.stars.has(k)) state.stars.delete(k); else state.stars.add(k);
+  updateStars();
+}
+
+/* ---------- Frasa Hari Ini ---------- */
+(function initToday(){
+  var all = [];
+  SITUATIONS.forEach(function(s){ s.phrases.forEach(function(p, idx){ all.push({sit:s, p:p, idx:idx}); }); });
+  var now = new Date();
+  var start = new Date(now.getFullYear(),0,0);
+  var day = Math.floor((now - start) / 86400000);
+  var pick = all[day % all.length];
+  // Show SD (complete) form on the home card so parents see the full sentence; TK form is inside the level.
+  document.getElementById("todayEn").textContent = pick.p.sd;
+  document.getElementById("todayId").textContent = pick.p.id + "  •  Situasi: " + pick.sit.name + " " + pick.sit.emoji;
+  var hints = {
+    bangun: "Ucapkan frasa ini saat bangun pagi di rumah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    sarapan: "Ucapkan frasa ini saat sarapan bersama keluarga. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    sekolah: "Ucapkan frasa ini saat bersiap berangkat sekolah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    mandi: "Ucapkan frasa ini saat mandi dan bersih-bersih. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    malam: "Ucapkan frasa ini saat makan malam bersama keluarga. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    tidur: "Ucapkan frasa ini sebelum tidur malam ini. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    siang: "Ucapkan frasa ini saat makan siang bersama keluarga. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    bermain: "Ucapkan frasa ini saat bermain di rumah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    membantu: "Ucapkan frasa ini saat membantu Mama dan Papa di rumah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    membaca: "Ucapkan frasa ini saat membaca buku bersama. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    memasak: "Ucapkan frasa ini saat membantu memasak di dapur. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    pr: "Ucapkan frasa ini saat mengerjakan PR di rumah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    menggambar: "Ucapkan frasa ini saat menggambar dan mewarnai. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    luar: "Ucapkan frasa ini saat bermain di luar rumah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    sakit: "Ucapkan frasa ini saat badan kurang enak atau sedang istirahat. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    hewan: "Ucapkan frasa ini saat bermain dengan hewan peliharaan. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    bernyanyi: "Ucapkan frasa ini saat bernyanyi bersama keluarga. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    tv: "Ucapkan frasa ini saat menonton TV bersama. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    hujan: "Ucapkan frasa ini saat hari hujan. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    ultah: "Ucapkan frasa ini saat ada yang berulang tahun. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    mobil: "Ucapkan frasa ini saat pergi naik mobil. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    belanja: "Ucapkan frasa ini saat berbelanja bersama Mama dan Papa. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    sepeda: "Ucapkan frasa ini saat bersepeda di sekitar rumah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    berenang: "Ucapkan frasa ini saat berenang. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    eskrim: "Ucapkan frasa ini saat makan es krim. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    mencuci: "Ucapkan frasa ini saat membantu mencuci baju. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    puzzle: "Ucapkan frasa ini saat main puzzle bersama. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    berkebun: "Ucapkan frasa ini saat berkebun di halaman. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    tamu: "Ucapkan frasa ini saat ada tamu datang ke rumah. Satu frasa setiap hari, lama-lama jadi berani bicara!",
+    pulang: "Ucapkan frasa ini saat pulang sekolah. Satu frasa setiap hari, lama-lama jadi berani bicara!"
+  };
+  document.getElementById("todayHint").textContent = hints[pick.sit.id] || "Pakai frasa ini sungguhan di rumah hari ini. Satu frasa setiap hari, lama-lama jadi berani bicara!";
+  document.getElementById("todayListen").addEventListener("click", function(){
+    speak(pick.p.sd, 0.9, null, pick.p.who);
+  });
+  document.getElementById("todayCard").dataset.sit = pick.sit.id;
+})();
+
+/* ---------- Level ---------- */
+function setLevel(level){
+  state.level = level;
+  document.getElementById("levelLittle").classList.toggle("selected", level==="little");
+  document.getElementById("levelBig").classList.toggle("selected", level==="big");
+  document.getElementById("homeSituations").classList.remove("hidden");
+  document.getElementById("levelInfo").textContent = level==="little"
+    ? "Level Little Speaker 🐣 — kalimat pendek, suara pelan. Ketuk satu situasi untuk mulai!"
+    : "Level Big Speaker 🦁 — kalimat lengkap + dialog. Ketuk satu situasi untuk mulai!";
+  renderGrid();
+  // gentle scroll to situations
+  setTimeout(function(){
+    document.getElementById("homeSituations").scrollIntoView({behavior:"smooth", block:"start"});
+  }, 80);
+}
+document.getElementById("levelLittle").addEventListener("click", function(){ setLevel("little"); speak("Hello! Let's speak English!", 0.85); });
+document.getElementById("levelBig").addEventListener("click", function(){ setLevel("big"); speak("Hello! Let's speak English!", 0.95); });
+
+/* ---------- Grid ---------- */
+function renderGrid(){
+  var grid = document.getElementById("sitGrid");
+  if(!grid) return;
+  grid.innerHTML = "";
+  SITUATIONS.forEach(function(s){
+    var done = 0;
+    s.phrases.forEach(function(_, idx){ if(state.stars.has(starKey(s.id, idx))) done++; });
+    var pct = Math.round(done / s.phrases.length * 100);
+    var btn = document.createElement("button");
+    btn.className = "sit-card";
+    btn.innerHTML =
+      (done===s.phrases.length ? '<span class="sit-done">✓ Selesai</span>' : '') +
+      '<div class="sit-emoji" aria-hidden="true">'+s.emoji+'</div>' +
+      '<div class="sit-name">'+s.name+'</div>' +
+      '<div class="sit-count">'+s.phrases.length+' frasa • ⭐ '+done+'/'+s.phrases.length+'</div>' +
+      '<div class="sit-progress"><i style="width:'+pct+'%"></i></div>';
+    btn.addEventListener("click", function(){ openSit(s.id); });
+    grid.appendChild(btn);
+  });
+}
+renderGrid();
+
+/* ---------- Detail ---------- */
+function openSit(sitId){
+  if(!state.level){ setLevel("little"); }
+  var sit = SITUATIONS.filter(function(s){ return s.id===sitId; })[0];
+  if(!sit) return;
+  state.currentSit = sit;
+  document.getElementById("detailEmoji").textContent = sit.emoji;
+  document.getElementById("detailTitle").textContent = sit.name;
+  document.getElementById("detailSub").textContent = sit.phrases.length + " frasa • " + (state.level==="big" ? "Big Speaker 🦁 kalimat lengkap" : "Little Speaker 🐣 kalimat pendek");
+  renderPhrases();
+  renderDialog();
+  showView("view-detail");
+}
+
+function renderPhrases(){
+  var sit = state.currentSit;
+  var list = document.getElementById("phraseList");
+  list.innerHTML = "";
+  sit.phrases.forEach(function(p, idx){
+    var text = phraseText(p);
+    var has = state.stars.has(starKey(sit.id, idx));
+    var card = document.createElement("article");
+    card.className = "phrase";
+    card.innerHTML =
+      '<div class="phrase-top"><span class="phrase-num">Frasa '+(idx+1)+' dari '+sit.phrases.length+' &nbsp; '+p.emoji+'</span>' +
+      '<span class="who '+(p.who==="kid"?"kid":"")+'">'+WHO_LABEL[p.who]+'</span></div>' +
+      '<div class="phrase-en"></div>' +
+      '<p class="phrase-id"></p>' +
+      '<div class="phrase-actions">' +
+        '<button class="btn-listen listen-btn">🔊 Dengarkan</button>' +
+        '<button class="btn-star star-btn '+(has?"done":"")+'">'+(has?"⭐⭐ Hebat! Kamu bisa!":"⭐ Aku bisa!")+'</button>' +
+      '</div>';
+    card.querySelector(".phrase-en").textContent = text;
+    card.querySelector(".phrase-id").textContent = p.id;
+    card.querySelector(".listen-btn").addEventListener("click", function(){ speak(text, null, null, p.who); });
+    card.querySelector(".star-btn").addEventListener("click", function(){
+      toggleStar(sit.id, idx);
+      renderPhrases();
+      if(state.stars.has(starKey(sit.id, idx))) speak(text, null, null, p.who);
+    });
+    list.appendChild(card);
+  });
+}
+
+function renderDialog(){
+  var wrap = document.getElementById("dialogWrap");
+  var sit = state.currentSit;
+  if(state.level !== "big"){
+    wrap.innerHTML = '<div class="dialog-box"><h3>💬 Dialog</h3><p>Dialog pendek hanya ada di level <b>Big Speaker (SD)</b>. Ganti level di Beranda kalau kakak mau latihan dialog berdua!</p></div>';
+    return;
+  }
+  var html = '<div class="dialog-box"><h3>💬 Dialog Pendek — Latihan Berdua!</h3><p>Satu orang jadi Mama/Papa, satu orang jadi Anak. Ketuk 🔊 di tiap baris, atau putar semuanya.</p>';
+  html += '<button class="btn-listen" id="btnPlayDialog" style="margin-bottom:14px">▶️ Putar Semua Dialog</button>';
+  sit.dialog.forEach(function(line){
+    html += '<div class="line"><div class="avatar">'+WHO_AVATAR[line.who]+'</div><div><b>'+WHO_LABEL[line.who]+'</b><p></p></div><button class="mini-listen" aria-label="Dengarkan">🔊</button></div>';
+  });
+  html += '</div>';
+  wrap.innerHTML = html;
+  var lines = wrap.querySelectorAll(".line");
+  sit.dialog.forEach(function(line, i){
+    lines[i].querySelector("p").textContent = line.text;
+    lines[i].querySelector(".mini-listen").addEventListener("click", function(){ speak(line.text, null, null, line.who); });
+  });
+  document.getElementById("btnPlayDialog").addEventListener("click", function(){
+    // Putar baris demi baris lewat mesin suara yang sama (perangkat / online)
+    var i = 0;
+    function next(){
+      if(i >= sit.dialog.length) return;
+      var line = sit.dialog[i++];
+      speak(line.text, 0.95, function(){ setTimeout(next, 300); }, line.who);
+    }
+    next();
+  });
+}
+
+document.getElementById("btnBack").addEventListener("click", function(){ showView("view-home"); });
+document.getElementById("btnHome").addEventListener("click", function(){ stopAll(); showView("view-home"); });
+
+/* ---------- Cek Suara ---------- */
+document.getElementById("btnCheckSound").addEventListener("click", function(){
+  setSoundStatus("🔄 Mengecek suara… dengarkan DUA contoh: pertama suara dewasa (Mama), lalu suara anak yang lebih tinggi dan ceria.");
+  speak("Hello! Let's speak English!", 0.9, function(ok, path, reason){
+    if(!ok){ reportCheckResult(ok, path, reason); return; }
+    speak("Hello! I love English!", 1.05, function(ok2, path2, reason2){
+      reportCheckResult(ok2, path2, reason2);
+    }, "kid");
+  }, "mom");
+});
+
+function reportCheckResult(ok, path, reason){
+    if(ok && path === "device"){
+      setSoundStatus("✅ Suara menyala! Kedua contoh tadi — suara dewasa (Mama) dan suara anak — benar-benar dibacakan dengan suara perangkat. Suara anak memang dibuat lebih tinggi dan ceria daripada suara dewasa. Silakan pilih level dan mulai.");
+    }else if(ok && path === "online"){
+      if(reason === "no-english-voice"){
+        setSoundStatus("🌐 Tidak ada suara Inggris di HP ini, jadi kedua contoh tadi — suara dewasa dan suara anak — dibacakan dengan suara online dan BERHASIL berbunyi! Suara anak diputar sedikit lebih cepat agar terdengar lebih ceria. Semua frasa akan memakai suara online (butuh internet sebentar).");
+      }else{
+        setSoundStatus("🌐 Suara perangkat tidak berbunyi di HP ini, jadi kedua contoh tadi — suara dewasa dan suara anak — dialihkan ke suara online dan BERHASIL berbunyi! Suara anak diputar sedikit lebih cepat agar terdengar lebih ceria. Semua frasa akan memakai suara online (butuh internet sebentar).");
+      }
+    }else{
+      var msg;
+      if(reason === "no-english-voice" || englishVoiceKnown === false){
+        msg = "❌ Tidak ada suara Inggris di HP ini, dan suara online gagal dimuat (periksa internet). ";
+      }else if(reason === "no-voice" || reason === "no-device-tts"){
+        msg = "❌ HP ini tidak menyediakan suara bawaan, dan suara online gagal dimuat (periksa internet). ";
+      }else{
+        msg = "❌ Suara perangkat tidak berbunyi, dan suara online gagal dimuat (periksa internet). ";
+      }
+      msg += "Periksa juga volume MEDIA HP — mungkin nol — lalu ikuti panduan “Tidak dengar suara?” di bawah tombol ini.";
+      setSoundStatus(msg);
+    }
+}
+
+/* ---------- Tes Suara Indonesia (alat diagnosis di panduan) ---------- */
+document.getElementById("btnTestIndo").addEventListener("click", function(){
+  var st = document.getElementById("indoStatus");
+  if(!("speechSynthesis" in window)){ st.textContent = "Perangkat ini tidak punya suara bawaan sama sekali."; return; }
+  st.textContent = "🔄 Memutar tes suara Indonesia… dengarkan.";
+  stopAll();
+  ensureVoice(function(){
+    var voices = [];
+    try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){}
+    var v = null;
+    for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.indexOf("id")===0){ v = voices[i]; break; } }
+    var text = "Halo! Ini tes suara bahasa Indonesia.";
+    var t0 = Date.now(), started = false, finished = false;
+    var u;
+    try{ u = new SpeechSynthesisUtterance(text); }catch(e){ st.textContent = "❌ Suara bawaan tidak bisa dipakai di perangkat ini."; return; }
+    u.lang = v ? v.lang : "id-ID";
+    if(v) u.voice = v;
+    u.rate = 0.95;
+    u.onstart = function(){ started = true; };
+    u.onend = function(){
+      if(finished) return; finished = true;
+      if(Date.now() - t0 < minSpeakMs(text, 0.95)){
+        st.textContent = "🔇 Suara Indonesia juga selesai seketika tanpa bunyi — suara aplikasi tidak keluar dari speaker HP. Periksa volume MEDIA dan sambungan Bluetooth/earphone.";
+      }else{
+        st.textContent = "✅ Suara Indonesia berbunyi normal — speaker HP baik-baik saja. Berarti masalahnya khusus di suara Inggris; aplikasi akan memakai suara online untuk frasa Inggris.";
+      }
+    };
+    u.onerror = function(){ if(finished) return; finished = true; st.textContent = "❌ Tes suara Indonesia gagal diputar. Periksa volume media HP."; };
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    try{ window.speechSynthesis.speak(u); }catch(e){ st.textContent = "❌ Suara bawaan tidak bisa dipakai di perangkat ini."; return; }
+    setTimeout(function(){
+      if(!finished && !started){ finished = true; st.textContent = "🔇 Suara Indonesia tidak mulai sama sekali — periksa volume MEDIA dan sambungan Bluetooth/earphone."; }
+    }, 2500);
+  });
+});
+
+/* ---------- Practice Mode ---------- */
+document.getElementById("btnStartPractice").addEventListener("click", function(){
+  state.practiceIdx = 0;
+  document.getElementById("practiceBox").classList.remove("hidden");
+  document.getElementById("practiceDone").classList.add("hidden");
+  showPractice();
+  showView("view-practice");
+});
+function showPractice(){
+  var sit = state.currentSit;
+  var p = sit.phrases[state.practiceIdx];
+  var text = phraseText(p);
+  document.getElementById("pStep").textContent = sit.name + " • Frasa " + (state.practiceIdx+1) + " dari " + sit.phrases.length;
+  document.getElementById("pEmoji").textContent = p.emoji;
+  var whoEl = document.getElementById("pWho");
+  whoEl.textContent = WHO_LABEL[p.who];
+  whoEl.className = "who" + (p.who==="kid" ? " kid" : "");
+  document.getElementById("pEn").textContent = text;
+  document.getElementById("pId").textContent = p.id;
+  var has = state.stars.has(starKey(sit.id, state.practiceIdx));
+  var starBtn = document.getElementById("pStar");
+  starBtn.className = "btn-star" + (has ? " done" : "");
+  starBtn.textContent = has ? "⭐⭐ Hebat! Kamu bisa!" : "⭐ Aku bisa!";
+  document.getElementById("pNext").textContent = state.practiceIdx === sit.phrases.length - 1 ? "Selesai 🎉" : "Berikutnya →";
+  setTimeout(function(){ speak(text, null, null, p.who); }, 350);
+}
+document.getElementById("pListen").addEventListener("click", function(){
+  var p = state.currentSit.phrases[state.practiceIdx];
+  speak(phraseText(p), null, null, p.who);
+});
+document.getElementById("pStar").addEventListener("click", function(){
+  var sit = state.currentSit;
+  var k = starKey(sit.id, state.practiceIdx);
+  if(!state.stars.has(k)){ state.stars.add(k); updateStars(); }
+  showPracticeStarOnly();
+});
+function showPracticeStarOnly(){
+  var sit = state.currentSit;
+  var has = state.stars.has(starKey(sit.id, state.practiceIdx));
+  var starBtn = document.getElementById("pStar");
+  starBtn.className = "btn-star" + (has ? " done" : "");
+  starBtn.textContent = has ? "⭐⭐ Hebat! Kamu bisa!" : "⭐ Aku bisa!";
+}
+document.getElementById("pNext").addEventListener("click", function(){
+  if(state.practiceIdx >= state.currentSit.phrases.length - 1){
+    document.getElementById("practiceBox").classList.add("hidden");
+    document.getElementById("practiceDone").classList.remove("hidden");
+    speak("Great job! You did it!");
+    return;
+  }
+  state.practiceIdx++;
+  showPractice();
+});
+document.getElementById("btnExitPractice").addEventListener("click", function(){
+  stopAll();
+  renderPhrases(); renderDialog();
+  showView("view-detail");
+});
+document.getElementById("btnDoneBack").addEventListener("click", function(){ showView("view-home"); });
+</script>
+</body>
+</html>
