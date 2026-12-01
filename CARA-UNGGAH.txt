@@ -1,24 +1,18 @@
-CARA UNGGAH — Belajar Bahasa Inggris (pakmail.web.id)
+CARA UNGGAH — Perbaruan Beranda pakmail.web.id (v24)
 =====================================================
-Isi paket (3 berkas):
-1. index.html
+Isi paket:
+1. index.html (beranda baru: sambutan + banner gambar tiap kartu + tulisan baru + motto)
    -> unggah ke AKAR repo (ganti index.html beranda yang lama).
-   Isinya sama persis dengan beranda live, hanya DITAMBAH 1 kartu
-   "Belajar Bahasa Inggris" di Portal.
-2. belajar-bahasa-inggris/index.html
-   -> unggah ke folder baru: belajar-bahasa-inggris/
-   (homepage bagian Belajar Bahasa Inggris)
-3. belajar-bahasa-inggris/percakapan-sehari-hari/index.html
-   -> unggah ke folder: belajar-bahasa-inggris/percakapan-sehari-hari/
-   (aplikasi Percakapan Sehari-hari di Rumah, 192 frasa, 30 situasi)
+2. images/berita.png, images/perangkat.png, images/paket-soal.png,
+   images/asesmen.png, images/bahasa-inggris.png
+   -> unggah ke folder baru: images/ (di akar repo).
+   PENTING: nama berkas harus sama persis, karena index.html memanggil
+   images/berita.png dst. Jangan ganti nama.
 
 Langkah (satu per satu, seperti biasa):
 - Buka repo pakmail di GitHub > Add file > Upload files.
 - Unggah index.html dulu (ke akar), Commit changes.
-- Buat folder belajar-bahasa-inggris, unggah index.html-nya, Commit.
-- Masuk folder itu, buat subfolder percakapan-sehari-hari,
-  unggah index.html aplikasi, Commit.
-- Tunggu 1-3 menit, lalu cek:
-  pakmail.web.id (kartu baru di Portal)
-  pakmail.web.id/belajar-bahasa-inggris/
-  pakmail.web.id/belajar-bahasa-inggris/percakapan-sehari-hari/
+- Buat folder images, unggah ke-5 PNG, Commit changes.
+- Tunggu 1-3 menit, lalu cek pakmail.web.id (bersihkan cache bila perlu:
+  tekan Ctrl+Shift+R di laptop / muat ulang di HP).
+- Pastikan tiap kartu menampilkan gambarnya dan tautan menu tetap jalan.
