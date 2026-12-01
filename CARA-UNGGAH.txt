@@ -1,38 +1,36 @@
-CARA UNGGAH — REVISI ZIP v20 (Perbaikan Equation + Gambar: PSAS Matematika Kelas 8)
-================================================================================
-PENTING: Ini REVISI dari ZIP v20 yang sudah live. Hanya 1 berkas yang
-berubah — 3 berkas katalog TIDAK berubah, JANGAN diunggah ulang.
+CARA UNGGAH — ZIP v21 (Paket ASAS IPA Kelas IX)
+====================================================
+Repo: sang-guru-matematika/pakmail (GitHub Pages, pakmail.web.id)
+Isi ZIP ini (4 berkas):
+  1. paket-soal/smp/kelas-9/ipa/index.html
+       -> PAKET BARU: ASAS IPA Kelas IX (SMP Negeri 4 Ungaran)
+          30 soal (15 PG + 5 B/S + 5 MCMA + 5 Uraian), total skor 60,
+          Simulasi 90 menit, 14 gambar PNG.
+  2. paket-soal/smp/kelas-9/index.html
+       -> KATALOG Kelas 9: kartu IPA ditambahkan, Menyusul 7 -> 6.
+  3. paket-soal/smp/index.html
+       -> KATALOG SMP: Kelas 9 "3 paket tersedia" -> "4 paket tersedia".
+  4. paket-soal/index.html
+       -> KATALOG root: badge SMP 9 -> 10 paket tersedia + teks info.
 
-Isi ZIP ini: 4 berkas (3 katalog lama + 1 paket BARU)
-1. paket-soal/index.html (10.217 B) — TIDAK BERUBAH (badge SMP 9)
-2. paket-soal/smp/index.html (10.246 B) — TIDAK BERUBAH (Kelas 8: 6 paket)
-3. paket-soal/smp/kelas-8/index.html (21.967 B) — TIDAK BERUBAH (kartu Matematika)
-4. paket-soal/smp/kelas-8/matematika/index.html (250.620 B) — *** BARU ***
-   Perbaikan: (a) semua pangkat kini tampil sebagai superscript sungguhan
-   (mis. 5^0 menjadi 5⁰, 2^-3 menjadi 2⁻³, (a^-2)^3 menjadi (a⁻²)³);
-   (b) 12 gambar ilustrasi baru (4 di Ringkasan + 8 di soal Latihan)
-   agar konsepnya mudah dipahami. Soal, kunci jawaban, dan skor TIDAK
-   berubah (total tetap 50).
+LANGKAH UNGGAH (satu per satu, konfirmasi tiap langkah):
+  1. Buka repo pakmail di GitHub -> Add file -> Upload files.
+  2. Seret ke-4 berkas di atas SESUAI FOLDER-nya (jangan diubah namanya).
+     - ipa/index.html masuk ke folder paket-soal/smp/kelas-9/ipa/
+     - kelas-9/index.html menimpa berkas lama di paket-soal/smp/kelas-9/
+     - smp/index.html menimpa berkas lama di paket-soal/smp/
+     - index.html menimpa berkas lama di paket-soal/
+  3. Klik "Commit changes". Tunggu 1-3 menit (GitHub Pages).
+  4. Cek live: https://pakmail.web.id/paket-soal/smp/kelas-9/ipa/
+     (gerbang nama muncul, paket terbuka) dan badge SMP jadi 10.
 
-Langkah unggah (repo sang-guru-matematika/pakmail), HANYA 1 berkas:
-1. Buka repo di GitHub, masuk ke folder paket-soal/smp/kelas-8/matematika/
-   Unggah index.html (menimpa yang lama) -> klik "Commit changes"
-   (PENTING: tanpa klik "Commit changes", berkas TIDAK terunggah.)
-   (PENTING: unggah ke repo pakmail, BUKAN ke repo asesmen-sumatif.)
-2. Tunggu 1-3 menit, lalu cek:
-   - https://pakmail.web.id/paket-soal/smp/kelas-8/matematika/
-     -> soal No. 1 tampil "5⁰ + 3⁰ + 7⁰" (pangkat kecil di atas),
-        BUKAN "5^0 + 3^0 + 7^0"
-     -> soal No. 6 ada gambar kubus, soal No. 8 ada gambar contoh 3×3×3×3
-     -> Ringkasan Bab 1 ada gambar tangga pangkat 2
+SETELAH UNGGAH — DEPLOY #15 (Apps Script Daftar Pembeli):
+  Buka Code.gs, sisipkan SATU BARIS ini tepat di bawah baris
+  { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)"},
+  lalu Ctrl+S -> Deploy -> Manage deployments -> pensil -> New version -> Deploy.
+  (URL /exec TIDAK berubah. JANGAN sentuh baris PIN_ADMIN.)
 
-LANGKAH BERIKUTNYA — MAPEL_LIST deploy #14 (SETELAH unggah v20):
-Buka proyek Apps Script Daftar Pembeli -> Code.gs. Sisipkan SATU baris
-baru di bawah baris yang ditunjuk, JANGAN ubah baris lain apa pun —
-terutama baris PIN, biarkan apa adanya. Lalu Ctrl+S -> Deploy ->
-Manage deployments -> pensil -> Version: New version -> Deploy
-(URL /exec tetap sama). Tanpa deploy ini, gerbang nama paket baru
-akan menolak semua nama.
-- Di bawah baris: { id: "smp-kelas-8-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VIII (SMP)" },
-  sisipkan 1 baris ini:
-  { id: "smp-kelas-8-matematika", label: "Matematika Kelas VIII (SMP)" },
+    { id: "smp-kelas-9-ipa", label: "IPA Kelas IX (SMP)"},
+
+  Deploy #10-14 sudah selesai 2026-11-30 22:09, jadi deploy ini adalah #15.
+  Uji alur penuh setelah deploy: daftar nama tes via Admin -> buka paket IPA.
