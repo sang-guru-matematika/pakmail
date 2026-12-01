@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Paket PSAS Bahasa Inggris Kelas VIII</title>
+    <style>
+      :root{
+        --bg:#dcf0fd; --bg2:#eef8ff; --card:#ffffff; --ink:#17384f; --muted:#51708499;
+        --muted2:#47687e; --primary:#0f7bd4; --primary-d:#0a5ea3; --accent:#ffb020;
+        --good:#1d9e62; --good-bg:#e2f7ec; --bad:#df463a; --bad-bg:#fdecea;
+        --warn:#e9a400; --warn-bg:#fff6da; --line:#b9dcf3; --chip:#eaf5fe;
+        --bab1:#f08c00; --bab2:#1d9e62; --bab3:#d6337f; --bab4:#0f7bd4; --bab5:#7c3aed; --bab6:#0891b2; --bab7:#b45309; --bab8:#be185d; --bab9:#0f766e;
+        --shadow:0 4px 14px rgba(23,90,140,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c2233; --bg2:#0f2a3f; --card:#17384f; --ink:#ecf7ff; --muted2:#a9c6d8;
+          --primary:#3aa0ec; --primary-d:#7cc0f5; --accent:#ffb020;
+          --good:#43d68a; --good-bg:#123d2a; --bad:#ff7a6e; --bad-bg:#4a2320;
+          --warn:#ffcf4d; --warn-bg:#4a3a10; --line:#2c5878; --chip:#1d425f;
+          --shadow:0 4px 14px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 320px,var(--bg2));color:var(--ink);
+        font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+      .wrap{max-width:880px;margin:0 auto;padding:0 16px 40px}
+      button{font-family:inherit;cursor:pointer}
+      button,[role="button"],select,input,textarea{font-family:inherit}
+
+      /* ---------- Navigasi ---------- */
+      nav.topnav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:3px solid var(--accent);
+        box-shadow:0 2px 10px rgba(23,90,140,.15)}
+      .topnav .in{max-width:880px;margin:0 auto;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap}
+      .navbtn{flex:1 1 auto;min-height:48px;border:2px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:14px;font-size:16px;font-weight:700;padding:8px 10px}
+      .navbtn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+      .view{display:none}
+      .view.active{display:block}
+
+      /* ---------- Beranda ---------- */
+      .hero{text-align:center;padding:30px 10px 8px}
+      .hero .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;
+        padding:6px 16px;border-radius:999px;font-size:15px;letter-spacing:.3px}
+      .hero h1{font-size:clamp(28px,6vw,42px);margin:14px 0 6px;line-height:1.2;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hero h1{color:#a8d8ff}}
+      .hero p.sub{font-size:clamp(16px,3.6vw,20px);color:var(--muted2);margin:4px 0 10px;font-weight:600}
+      .disclaimer{max-width:620px;margin:14px auto 0;background:var(--warn-bg);border:2px dashed var(--warn);
+        border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px}
+      .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0 8px}
+      .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+      .stat .big{font-size:34px;font-weight:900;color:var(--primary-d);line-height:1.1}
+      @media (prefers-color-scheme: dark){.stat .big{color:#a8d8ff}}
+      .stat .lbl{font-weight:700;color:var(--muted2);margin-top:4px}
+      .babgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+      .babcard{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);border-top:8px solid var(--line)}
+      .babcard h3{margin:0 0 6px;font-size:19px}
+      .babcard p{margin:0;color:var(--muted2);font-size:15.5px}
+      .babcard.b1{border-top-color:var(--bab1)} .babcard.b2{border-top-color:var(--bab2)}
+      .babcard.b3{border-top-color:var(--bab3)} .babcard.b4{border-top-color:var(--bab4)}
+      .babcard.b5{border-top-color:var(--bab5)} .babcard.b6{border-top-color:var(--bab6)}
+      .babcard.b7{border-top-color:var(--bab7)} .babcard.b8{border-top-color:var(--bab8)}
+      .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px}
+      .btn{min-height:52px;border:none;border-radius:16px;font-size:18px;font-weight:800;padding:12px 26px;
+        background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+      .btn:hover{background:var(--primary-d)}
+      .btn.orange{background:#f08c00}.btn.orange:hover{background:#c77400}
+      .btn.ghost{background:var(--card);color:var(--primary-d);border:2px solid var(--primary)}
+      .btn.small{min-height:48px;font-size:16px;padding:10px 18px;border-radius:13px}
+      a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+      .btn:disabled{opacity:.45;cursor:not-allowed}
+      .howto{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:22px;box-shadow:var(--shadow)}
+      .howto h2{margin:0 0 8px;font-size:21px}
+      .howto li{margin:5px 0}
+
+      /* ---------- Ringkasan ---------- */
+      .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 6px}
+      .sec-head h2{margin:0;font-size:clamp(23px,5vw,30px);color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.sec-head h2{color:#a8d8ff}}
+      .babsec{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:18px 0;padding:20px 22px;border-left:10px solid var(--line)}
+      .babsec.b1{border-left-color:var(--bab1)} .babsec.b2{border-left-color:var(--bab2)}
+      .babsec.b3{border-left-color:var(--bab3)} .babsec.b4{border-left-color:var(--bab4)}
+      .babsec.b5{border-left-color:var(--bab5)} .babsec.b6{border-left-color:var(--bab6)}
+      .babsec.b7{border-left-color:var(--bab7)} .babsec.b8{border-left-color:var(--bab8)}
+      .babsec h3{margin:0 0 4px;font-size:23px}
+      .babsec .tema{color:var(--muted2);font-weight:600;margin:0 0 10px}
+      .konsep{margin:0;padding:0;list-style:none}
+      .konsep li{padding:9px 0;border-bottom:1px dashed var(--line)}
+      .konsep li:last-child{border-bottom:none}
+      .konsep b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.konsep b{color:#a8d8ff}}
+      .contoh{display:block;margin-top:3px;background:var(--chip);border-radius:10px;padding:7px 12px;font-size:16px}
+      .contoh::before{content:"Contoh: ";font-weight:800}
+
+      /* ---------- Soal ---------- */
+      .qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+      .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+      .qno{background:var(--primary);color:#fff;font-weight:900;border-radius:10px;padding:3px 12px;font-size:16px}
+      .qtype{font-weight:800;font-size:13.5px;padding:4px 11px;border-radius:999px;background:var(--chip);color:var(--muted2);border:1.5px solid var(--line)}
+      .qtype.pg{background:#e3f0ff;color:#0a5ea3}.qtype.isian{background:#fff0d6;color:#8a5a00}.qtype.uraian{background:#ffe3f0;color:#9c1c58}
+      @media (prefers-color-scheme: dark){.qtype.pg{background:#173a55;color:#a8d8ff}.qtype.isian{background:#4a3a10;color:#ffcf4d}.qtype.uraian{background:#47203a;color:#ff9ec7}}
+      .qskor{margin-left:auto;font-weight:700;color:var(--muted2);font-size:14.5px}
+      .stimulus{background:var(--chip);border-left:6px solid var(--accent);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:17px}
+      .qtext{font-size:18px;font-weight:600;margin:8px 0}
+      .opts{display:grid;gap:9px;margin-top:10px}
+      .opt{min-height:52px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);
+        border-radius:13px;padding:11px 15px;font-size:17px;font-weight:600;width:100%}
+      .opt .huruf{display:inline-block;background:var(--chip);border:1.5px solid var(--line);border-radius:8px;
+        font-weight:900;padding:1px 9px;margin-right:9px}
+      .opt.sel{border-color:var(--primary);background:var(--chip)}
+      .opt.benar{border-color:var(--good);background:var(--good-bg)}
+      .opt.salah{border-color:var(--bad);background:var(--bad-bg)}
+      .opt:disabled{cursor:default;opacity:1}
+      .explain{display:none;margin-top:12px;border-radius:12px;padding:12px 15px;font-size:16px}
+      .explain.show{display:block}
+      .explain.ok{background:var(--good-bg);border:1.5px solid var(--good)}
+      .explain.no{background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .explain.info{background:var(--chip);border:1.5px solid var(--line)}
+      .explain .verdict{font-weight:900}
+      .fillin{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      .fillin input{flex:1 1 220px;min-height:52px;font-size:18px;padding:10px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink)}
+      textarea.essay{width:100%;min-height:110px;font-size:17px;padding:12px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink);resize:vertical;line-height:1.5}
+      .modelans{display:none;margin-top:12px;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 15px;font-size:16px}
+      .modelans.show{display:block}
+      .modelans h4{margin:0 0 6px}
+      .svgbox{text-align:center;margin:10px 0}
+      .svgbox svg{max-width:100%;height:auto}
+      .qimg{text-align:center;margin:10px 0 4px}
+      .qimg img{max-width:480px;width:100%;height:auto;border:2px solid #bfe6fb;border-radius:12px;background:#fff}
+      sup{font-size:.72em;line-height:0}
+      .frac{display:inline-block;vertical-align:middle;text-align:center;line-height:1.12;font-size:.86em;margin:0 .12em}
+      .frac .fnum{display:block;border-bottom:1.5px solid currentColor;padding:0 .3em}
+      .frac .fden{display:block;padding:0 .3em}
+      .sqrt{display:inline-block;white-space:nowrap}
+      .sqrt .srad{font-size:1.08em}
+      .sqrt .sbody{border-top:1.5px solid currentColor;padding:0 .12em}
+      .qcard{scroll-margin-top:150px}
+
+      /* ---------- Kisi-kisi ---------- */
+      .kisi-title{text-align:center;font-weight:900;font-size:clamp(18px,4.4vw,23px);line-height:1.35;margin:6px 0 14px}
+      .kisi-meta{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);margin:0 0 16px}
+      .kisi-meta table{border-collapse:collapse}
+      .kisi-meta td{padding:3.5px 14px 3.5px 0;font-size:16px;vertical-align:top}
+      .kisi-meta td:first-child{font-weight:800;white-space:nowrap}
+      table.kisi{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+      table.kisi th,table.kisi td{border:1.5px solid var(--line);padding:8px 11px;text-align:left;font-size:15.5px;vertical-align:top}
+      table.kisi thead th{background:var(--primary);color:#fff;font-size:15px}
+      table.kisi td.c{text-align:center;white-space:nowrap;font-weight:700}
+      table.kisi tr.kisi-bab td{background:var(--chip);font-weight:900;font-size:16.5px;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){table.kisi tr.kisi-bab td{color:#a8d8ff}}
+      table.kisi tr.kisi-total td{background:var(--warn-bg);font-weight:800}
+      @media (max-width:640px){
+        table.kisi thead{display:none}
+        table.kisi,table.kisi tbody,table.kisi tr,table.kisi td{display:block;width:100%}
+        table.kisi tr{border-bottom:2.5px solid var(--line)}
+        table.kisi td{border:none;padding:4px 13px}
+        table.kisi td.c{text-align:left}
+        table.kisi td[data-l]::before{content:attr(data-l)": ";font-weight:800;color:var(--muted2)}
+        table.kisi tr.kisi-bab td,table.kisi tr.kisi-total td{padding:9px 13px}
+        .kisi-meta td:first-child{white-space:normal}
+      }
+
+      /* ---------- Simulasi ---------- */
+      .simbar{position:sticky;top:70px;z-index:40;background:var(--card);border:2px solid var(--line);border-radius:16px;
+        box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+      .timer{font-size:22px;font-weight:900;background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:4px 14px;font-variant-numeric:tabular-nums}
+      .timer.kritis{color:#fff;background:var(--bad);border-color:var(--bad)}
+      .prog{flex:1 1 140px}
+      .progbar{height:12px;background:var(--chip);border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+      .progbar i{display:block;height:100%;background:var(--primary);width:0%}
+      .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin:14px 0}
+      .pal{min-height:46px;border-radius:11px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:16px;padding:4px}
+      .pal.terjawab{background:var(--good);border-color:var(--good);color:#fff}
+      .pal.ragu{background:var(--warn);border-color:var(--warn);color:#4a2f00}
+      .pal.terjawab.ragu{background:linear-gradient(135deg,var(--good) 55%,var(--warn) 55%)}
+      .pal.kini{outline:3.5px solid var(--primary);outline-offset:1px}
+      .simnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+      .simnav .btn{flex:1 1 auto}
+      .btn.ragu-on{background:var(--warn);color:#4a2f00}
+      .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--muted2);font-weight:600;margin:6px 0}
+      .legenda .kotak{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--line)}
+
+      /* ---------- Hasil ---------- */
+      .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:16px 0}
+      .scorecard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px;text-align:center;box-shadow:var(--shadow)}
+      .scorecard .angka{font-size:30px;font-weight:900;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.scorecard .angka{color:#a8d8ff}}
+      .scorecard .ket{font-weight:700;color:var(--muted2);font-size:15px}
+      .nilai-besar{background:var(--primary);color:#fff;border-radius:20px;text-align:center;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+      .nilai-besar .n{font-size:56px;font-weight:900;line-height:1}
+      .nilai-besar .p{font-size:21px;font-weight:800;margin-top:6px}
+      .selfscore{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+      .selfscore .ss{min-height:48px;min-width:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);
+        color:var(--ink);font-size:18px;font-weight:900}
+      .selfscore .ss.pick{background:var(--primary);border-color:var(--primary);color:#fff}
+      .jawaban-siswa{background:var(--chip);border-radius:10px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;font-size:16px}
+      table.rekap{width:100%;border-collapse:collapse;margin:10px 0;background:var(--card);border-radius:14px;overflow:hidden}
+      table.rekap th,table.rekap td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;font-size:16px}
+      table.rekap th{background:var(--chip)}
+
+      /* ---------- Modal ---------- */
+      .modal{display:none;position:fixed;inset:0;background:rgba(10,35,55,.55);z-index:100;align-items:center;justify-content:center;padding:18px}
+      .modal.show{display:flex}
+      .modal .box{background:var(--card);color:var(--ink);border-radius:20px;max-width:440px;width:100%;padding:24px;box-shadow:var(--shadow)}
+      .modal h3{margin:0 0 8px;font-size:22px}
+      .modal .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+      .modal .row .btn{flex:1}
+
+      @media (max-width:760px){ .simbar{top:128px} }
+      footer{text-align:center;color:var(--muted2);font-weight:700;padding:26px 16px 34px;font-size:15.5px}
+      .hidden{display:none!important}
+
+      /* ---------- Layar Kunci Nama ---------- */
+      .gate{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;align-items:center;justify-content:center;padding:20px 16px;overflow-y:auto}
+      .gate.hidden{display:none!important}
+      .gate-card{background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);max-width:480px;width:100%;padding:28px 24px;text-align:center}
+      .gate-card .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;padding:6px 16px;border-radius:999px;font-size:14px;letter-spacing:.3px}
+      .gate-card h1{font-size:clamp(24px,5.5vw,32px);margin:14px 0 8px;line-height:1.25;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.gate-card h1{color:#a8d8ff}}
+      .gate-card .gate-sub{font-size:17px;font-weight:600;margin:6px 0 4px}
+      .gate-card .gate-note{font-size:15px;color:var(--muted2);font-weight:600;margin:0 0 20px}
+      .gate-field{text-align:left;margin:0 0 6px}
+      .gate-field label{display:block;font-weight:800;font-size:16px;margin-bottom:7px}
+      .gate-field input{width:100%;min-height:54px;font-size:18px;padding:12px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+      .gate-field input:focus{outline:3px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+      #gate-nama,#admin-new-nama,#admin-new-ket{text-transform:uppercase}
+      #gate-nama::placeholder,#admin-new-nama::placeholder,#admin-new-ket::placeholder{text-transform:none}
+      .owner-bar .milik b,.hasil-nama b,.admin-row .info b{text-transform:uppercase}
+      .gate-error{display:none;text-align:left;color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad);border-radius:12px;padding:10px 13px;font-weight:700;font-size:15.5px;margin:10px 0 0}
+      .gate-error.show{display:block}
+      .gate-card .btn{width:100%;margin-top:16px}
+      body.locked{overflow:hidden}
+
+      /* ---------- Bar Pemilik Paket ---------- */
+      .owner-bar{max-width:880px;margin:0 auto;padding:10px 16px 0}
+      .owner-bar .in{background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .owner-bar .milik{font-weight:700;font-size:16px;flex:1 1 180px;min-width:0;overflow-wrap:break-word}
+      .owner-bar .milik b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.owner-bar .milik b{color:#a8d8ff}}
+      .btn-ganti{min-height:44px;border:2px solid var(--primary);background:var(--card);color:var(--primary-d);border-radius:11px;font-size:15px;font-weight:800;padding:8px 16px}
+      .hasil-nama{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700;font-size:17px;margin:14px 0 0;box-shadow:var(--shadow)}
+      .hasil-nama b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hasil-nama b{color:#a8d8ff}}
+      .gate-system-msg{display:none;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 14px;font-weight:700;font-size:15.5px;margin:0 0 14px;text-align:left}
+      .gate-system-msg.show{display:block}
+      .btn-admin-footer{min-height:52px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:999px;font-size:16.5px;font-weight:800;padding:12px 30px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-footer{color:#0c2233}}
+      .btn-admin-footer:hover{opacity:.88}
+      .btn-admin-gate{width:100%;min-height:54px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:16px;font-size:18px;font-weight:800;padding:12px 20px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-gate{color:#0c2233}}
+      .btn-admin-gate:hover{opacity:.88}
+      .gate-admin-note{font-size:14px;color:var(--muted2);font-weight:600;margin:8px 0 0}
+      #modal-admin{z-index:400}
+      .admin-modal .box{max-width:560px;max-height:88vh;overflow-y:auto}
+      .admin-field{margin:12px 0;text-align:left}
+      .admin-field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+      .admin-field input,.admin-field select{width:100%;min-height:50px;font-size:16px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+      .admin-msg{display:none;border-radius:11px;padding:10px 13px;font-weight:700;font-size:15px;margin:12px 0 0;text-align:left}
+      .admin-msg.show{display:block}
+      .admin-msg.err{color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .admin-msg.ok{color:var(--good);background:var(--good-bg);border:1.5px solid var(--good)}
+      .admin-msg.info{background:var(--chip);border:1.5px solid var(--line)}
+      .admin-list{margin:14px 0 0;display:grid;gap:9px}
+      .admin-row{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;text-align:left}
+      .admin-row .info{flex:1;min-width:0;overflow-wrap:break-word}
+      .admin-row .info b{display:block;font-size:16px}
+      .admin-row .info span{display:block;font-size:13.5px;color:var(--muted2);font-weight:600}
+      .btn-hapus{min-height:40px;border:1.5px solid var(--bad);background:var(--card);color:var(--bad);border-radius:10px;font-size:14px;font-weight:800;padding:6px 12px;white-space:nowrap}
+      .admin-empty{font-weight:600;color:var(--muted2);background:var(--chip);border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center}
+      .ringkasan-print-nama{display:none}
+
+      /* ---------- Area Cetak Soal & Kunci (hanya tampil saat print) ---------- */
+      .print-area{display:none}
+      .print-area .p-head{text-align:center;border-bottom:3px double #000;padding-bottom:12px;margin-bottom:14px}
+      .print-area .p-head h1{font-size:20px;margin:0 0 4px;line-height:1.25}
+      .print-area .p-head p{margin:2px 0;font-size:13.5px}
+      .print-area .p-ident{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 18px;font-size:14px;font-weight:700}
+      .print-area .p-ident span{flex:1 1 180px;border-bottom:1.5px dotted #000;padding-bottom:6px;white-space:nowrap}
+      .print-area .p-petunjuk{border:1.5px solid #000;border-radius:8px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+      .print-area .p-bab{font-size:16px;font-weight:900;margin:20px 0 8px;border-bottom:2px solid #000;padding-bottom:4px}
+      .print-area .pq{break-inside:avoid;margin:0 0 16px}
+      .print-area .pq-no{font-weight:900}
+      .print-area .pq-stim{border:1.5px solid #888;border-left:6px solid #888;padding:8px 12px;margin:6px 0;font-size:13.5px;background:#f7f7f7}
+      .print-area .pq-opts{margin:6px 0 0 18px;padding:0;list-style:none}
+      .print-area .pq-opts li{margin:4px 0;font-size:14px}
+      .print-area .pq-blank{border-bottom:1.5px solid #000;height:28px;margin:8px 0 2px}
+      .print-area .pq-lines{margin-top:8px}
+      .print-area .pq-lines i{display:block;height:26px;border-bottom:1.5px solid #999}
+      .print-area .pk-item{break-inside:avoid;border:1.5px solid #888;border-radius:8px;padding:10px 14px;margin:0 0 12px}
+      .print-area .pk-item h4{margin:0 0 6px;font-size:14.5px}
+      .print-area .pk-ans{background:#f2f2f2;border:1px solid #bbb;padding:8px 10px;border-radius:6px;font-weight:700;margin:6px 0}
+      .print-area .pk-exp{font-size:13.5px;margin:4px 0}
+      .print-area .pk-model{white-space:pre-wrap;font-size:13.5px;background:#fafafa;border:1px solid #ddd;padding:8px 10px;border-radius:6px;margin:6px 0}
+
+      @media print{
+        nav.topnav,footer,.no-print,.modal,.gate,.owner-bar{display:none!important}
+        .ringkasan-print-nama{display:block!important;font-size:14px;font-weight:700;border:1.5px solid #000;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+        body{background:#fff!important;color:#000!important;font-size:13.5px}
+        .wrap{max-width:none;padding:0}
+        .babsec{box-shadow:none;border:1.5px solid #888;border-left:8px solid #888;break-inside:avoid;margin:10px 0;padding:12px 16px}
+        .contoh{background:#f2f2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        .print-area .pq-stim,.print-area .pk-ans{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        /* Mode Ringkasan (default) */
+        body:not([data-print]) #view-home,body:not([data-print]) #view-latihan,body:not([data-print]) #view-kisi,body:not([data-print]) #view-simulasi,body:not([data-print]) #view-hasil,
+        body[data-print="ringkasan"] #view-home,body[data-print="ringkasan"] #view-latihan,body[data-print="ringkasan"] #view-kisi,body[data-print="ringkasan"] #view-simulasi,body[data-print="ringkasan"] #view-hasil{display:none!important}
+        body:not([data-print]) #view-ringkasan,body[data-print="ringkasan"] #view-ringkasan{display:block!important}
+        body:not([data-print]) .print-area,body[data-print="ringkasan"] .print-area{display:none!important}
+        /* Mode Soal */
+        body[data-print="soal"] .wrap{display:none!important}
+        body[data-print="soal"] #print-soal{display:block!important}
+        body[data-print="soal"] #print-kunci{display:none!important}
+        /* Mode Kunci */
+        body[data-print="kunci"] .wrap{display:none!important}
+        body[data-print="kunci"] #print-kunci{display:block!important}
+        body[data-print="kunci"] #print-soal{display:none!important}
+        @page{margin:16mm 14mm}
+      }
+      .qtype.mcma{background:#e3f0ff;color:#0a5ea3}.qtype.bs{background:#e2f7ec;color:#0f6b3d}
+      @media (prefers-color-scheme: dark){.qtype.mcma{background:#173a55;color:#a8d8ff}.qtype.bs{background:#123d2a;color:#43d68a}}
+      .babcard.b9{border-top-color:var(--bab9)} .babsec.b9{border-left-color:var(--bab9)}
+      .bs-wrap{display:flex;flex-direction:column;gap:10px}
+      .bs-row{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+      .bs-stmt{font-size:16px;line-height:1.5;margin-bottom:10px}
+      .bs-btns{display:flex;gap:8px;flex-wrap:wrap}
+      .bs-btn{min-width:110px}
+      .bs-jawab{font-size:15px;margin:8px 0}
+      .bs-ex{margin-top:8px}
+    </style>
+  </head>
+  <body class="locked">
+    <!-- ================= LAYAR KUNCI NAMA ================= -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <span class="badge">PAKET BELAJAR PSAS</span>
+        <h1 id="gate-title">Paket PSAS Bahasa Inggris Kelas VIII</h1>
+        <p class="gate-sub">Masukkan nama lengkap Anda untuk membuka paket ini.</p>
+        <p class="gate-note">Hanya nama pembeli yang terdaftar yang dapat membuka paket. Nama ini tercantum di paket dan hasil latihan Anda.</p>
+        <p class="gate-system-msg" id="gate-system-msg" role="alert"></p>
+        <form id="gate-form" novalidate>
+          <div class="gate-field">
+            <label for="gate-nama">Nama Lengkap</label>
+            <input type="text" id="gate-nama" placeholder="Tulis nama lengkap di sini…" autocomplete="name" autocapitalize="characters" maxlength="80">
+          </div>
+          <p class="gate-error" id="gate-error" role="alert"></p>
+          <button type="submit" class="btn" id="btn-buka-paket">🔓 Buka Paket</button>
+        </form>
+        <button type="button" class="btn-admin-gate" id="btn-admin-open-gate">🔐 Admin</button>
+      </div>
+    </div>
+
+    <nav class="topnav no-print">
+      <div class="in">
+        <button class="navbtn active" data-nav="home">🏠 Beranda</button>
+        <button class="navbtn" data-nav="ringkasan">📖 Ringkasan</button>
+        <button class="navbtn" data-nav="kisi">🗂️ Kisi-kisi</button>
+        <button class="navbtn" data-nav="latihan">✏️ Latihan Soal</button>
+        <button class="navbtn" data-nav="simulasi">📝 Simulasi PSAS</button>
+      </div>
+    </nav>
+
+    <div class="owner-bar hidden no-print" id="owner-bar">
+      <div class="in">
+        <span class="milik">👤 Paket milik: <b id="owner-name">—</b></span>
+        <button type="button" class="btn-ganti" id="btn-ganti-nama">Ganti Nama</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ================= BERANDA ================= -->
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <span class="badge">PAKET BELAJAR PSAS</span>
+          <h1>Paket PSAS Bahasa Inggris Kelas VIII</h1>
+          <p class="sub">Kelas VIII (Delapan) SMP • Semester 1 (Ganjil) • Kurikulum Merdeka • 40 Soal</p>
+          <p class="sub" style="font-weight:500">SMP Islam Plus Assalamah</p>
+          <p class="sub" style="font-weight:500">Tahun Ajaran 2026/2027</p>
+          <div class="disclaimer">⚠️ Paket latihan berdasarkan kisi-kisi, bukan soal ujian asli.</div>
+        </div>
+
+        <div class="cards">
+          <div class="stat"><div class="big">5</div><div class="lbl">Topik Ringkasan Materi</div></div>
+          <div class="stat"><div class="big">40</div><div class="lbl">Soal Latihan &amp; Simulasi</div></div>
+          <div class="stat"><div class="big">50</div><div class="lbl">Total Skor Maksimal</div></div>
+          <div class="stat"><div class="big">90</div><div class="lbl">Menit Waktu Simulasi</div></div>
+        </div>
+
+        <div class="babgrid">
+          <div class="babcard b1"><h3>Bab 1 • How to Make Iced Matcha Latte</h3><p>Tujuan teks dan urutan langkah membuat matcha latte.</p></div>
+          <div class="babcard b2"><h3>Bab 2 • How to Make Brown Sugar Syrup</h3><p>Bahan sirup gula merah dan langkah setelah menuangkan sirup.</p></div>
+          <div class="babcard b3"><h3>Bab 3 • How to Make a Strawberry Milkshake</h3><p>Topik teks, urutan langkah, dan kata rujukan "them".</p></div>
+          <div class="babcard b4"><h3>Bab 4 • How to Make Garlic Bread</h3><p>Bahan isian roti dan tujuan mengoleskan campuran bawang putih.</p></div>
+          <div class="babcard b5"><h3>Bab 5 • How to Make Sushi</h3><p>Ide pokok teks, urutan langkah, dan adverb of manner.</p></div>
+          <div class="babcard b6"><h3>Bab 6 • How to Make Banana Lumpia</h3><p>Urutan langkah dan alasan membiarkan lumpia dingin.</p></div>
+          <div class="babcard b7"><h3>Bab 7 • Keeping Clean and Healthy</h3><p>Kebersihan diri dan kebersihan sekolah.</p></div>
+          <div class="babcard b8"><h3>Bab 8 • How to Use an Application</h3><p>Petunjuk aplikasi CapCut dan Canva.</p></div>
+          <div class="babcard b9"><h3>Bab 9 • Language of Procedure Texts</h3><p>Imperative sentence, action verb, sequence connector, adverb of manner.</p></div>
+          <div class="babcard b10"><h3>Bab 10 • How to Cook Instant Noodles</h3><p>Benar/Salah tentang memasak mi instan.</p></div>
+        </div>
+
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Jumlah</th><th>Skor per Soal</th><th>Total Skor</th></tr>
+          <tr><td>Pilihan Ganda (PG)</td><td>35 soal (No. 1–35)</td><td>1</td><td>35</td></tr>
+          <tr><td>Benar/Salah (B/S)</td><td>5 soal × 3 pernyataan (No. 36–40)</td><td>1 per pernyataan</td><td>15</td></tr>
+          <tr><th colspan="3">Nilai Akhir = Total Skor ÷ 50 × 100</th><th>50 → 100</th></tr>
+        </table>
+
+        <div class="cta">
+          <button class="btn" data-go="ringkasan">📖 Mulai Belajar</button>
+          <button class="btn ghost" data-go="kisi">🗂️ Kisi-kisi</button>
+          <button class="btn orange" data-go="simulasi">📝 Simulasi PSAS</button>
+        </div>
+
+        <div class="howto">
+          <h2>Cara Menggunakan Paket Ini</h2>
+          <ol>
+            <li><b>Ringkasan</b> — Baca ringkasan materi 5 topik terlebih dahulu. Ada tombol <b>Cetak Ringkasan</b> bila ingin mencetaknya.</li>
+            <li><b>Kisi-kisi</b> — Lihat kisi-kisi penulisan naskah PSAS selengkapnya, supaya bisa dibandingkan dengan kisi-kisi dari gurumu di sekolah.</li>
+            <li><b>Latihan Soal</b> — Kerjakan 40 soal yang dikelompokkan per bab. Kunci dan pembahasan langsung muncul setelah kamu menjawab. Di bagian ini juga ada tombol <b>Cetak Soal</b> (lembar kerja siswa tanpa kunci) dan <b>Cetak Kunci &amp; Pembahasan</b> (untuk guru/orang tua).</li>
+            <li><b>Simulasi PSAS</b> — Uji kemampuanmu seperti ujian sungguhan: 40 soal, waktu 90 menit, ada palet nomor dan tombol ragu-ragu. Setelah selesai, ada tombol <b>← Pilih Mapel</b> di layar hasil untuk kembali ke pilihan mata pelajaran.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= RINGKASAN ================= -->
+      <section id="view-ringkasan" class="view">
+        <div class="ringkasan-print-nama" id="ringkasan-print-nama">Nama: —</div>
+        <div class="sec-head">
+          <h2>📖 Ringkasan Materi</h2>
+          <button class="btn small no-print" id="btn-print">🖨️ Cetak Ringkasan</button>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Baca baik-baik ya! Satu baris = satu konsep penting, lengkap dengan contohnya.</p>
+
+        <div class="babsec b1">
+          <h3>Topik 1 • Ciri-ciri Teks Prosedur</h3>
+          <p class="tema">Tujuan, bahan/alat, dan langkah-langkah</p>
+          <ul class="konsep">
+            <li><b>Teks prosedur</b> adalah teks yang memberi petunjuk cara melakukan sesuatu langkah demi langkah.</li>
+            <li><b>Tujuan teks (goal)</b> ditulis di awal: menjelaskan apa yang akan dibuat atau dilakukan.<span class="contoh">Goal: "To make a fresh iced matcha latte at home."</span></li>
+            <li><b>Bahan dan alat (ingredients/materials)</b> ditulis setelah tujuan, lengkap dengan jumlahnya.<span class="contoh">Ingredients: 2 teaspoons of matcha powder, 200 ml of cold milk.</span></li>
+            <li><b>Langkah-langkah (steps)</b> ditulis berurutan dengan kata penghubung urutan: First, Next, Then, After that, Finally.</li>
+            <li><b>Ciri bahasa teks prosedur:</b> kalimat perintah (imperative), kata kerja tindakan (action verb), dan kata keterangan cara (adverb of manner).</li>
+          </ul>
+        </div>
+
+        <div class="babsec b2">
+          <h3>Topik 2 • Imperative Sentence &amp; Action Verb</h3>
+          <p class="tema">Kalimat perintah dan kata kerja tindakan</p>
+          <ul class="konsep">
+            <li><b>Imperative sentence (kalimat perintah)</b> dimulai dengan kata kerja dan tanpa subjek.<span class="contoh">"Pour the hot water into a cup carefully." — "Boil some water in a kettle."</span></li>
+            <li><b>Action verb (kata kerja tindakan)</b> adalah kata kerja yang menunjukkan perbuatan: pour, stir, cut, boil, add, mix, wash, blend, bake, fry, spread.<span class="contoh">"Stir the tea slowly." — kata kerja tindakannya adalah "stir".</span></li>
+            <li><b>Bukan action verb:</b> kata sifat (sweet, hot, sharp) dan kata benda (cup, rice, sugar) bukan kata kerja.</li>
+            <li><b>Dalam teks prosedur, hampir semua langkah memakai imperative sentence</b> supaya pembaca tahu apa yang harus dilakukan.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b3">
+          <h3>Topik 3 • Sequence Connector</h3>
+          <p class="tema">Kata penghubung urutan langkah</p>
+          <ul class="konsep">
+            <li><b>Sequence connector</b> menunjukkan urutan langkah: First (pertama), Next (selanjutnya), Then (kemudian), After that (setelah itu), Finally (terakhir).</li>
+            <li><b>First</b> menandai langkah pertama.<span class="contoh">"First, boil some water in a kettle."</span></li>
+            <li><b>Next / Then / After that</b> menandai langkah berikutnya di tengah-tengah.</li>
+            <li><b>Finally</b> menandai langkah terakhir.<span class="contoh">"Finally, wait patiently for two minutes before you drink it."</span></li>
+            <li><b>Tanpa sequence connector, urutan langkah menjadi tidak jelas</b> — pembaca bisa salah langkah.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b4">
+          <h3>Topik 4 • Adverb of Manner</h3>
+          <p class="tema">Kata keterangan cara</p>
+          <ul class="konsep">
+            <li><b>Adverb of manner</b> menjelaskan CARA melakukan suatu tindakan (how?).</li>
+            <li><b>Biasanya dibentuk dari kata sifat + -ly:</b> careful → carefully, slow → slowly, patient → patiently, gentle → gently.<span class="contoh">"Pour the hot water into a cup carefully." — "Stir the tea slowly." — "Wait patiently."</span></li>
+            <li><b>Letaknya</b> biasanya setelah kata kerja atau di akhir kalimat.</li>
+            <li><b>Bukan adverb of manner:</b> yesterday (adverb of time), here (adverb of place), two (bilangan), sweet (kata sifat).</li>
+            <li><b>Contoh lain dari teks paket ini:</b> thinly (spread the rice thinly), tightly (roll the seaweed tightly), evenly (spread the garlic butter evenly).</li>
+          </ul>
+        </div>
+
+        <div class="babsec b5">
+          <h3>Topik 5 • Membaca Teks Prosedur</h3>
+          <p class="tema">Tujuan teks, ide pokok, informasi tersurat dan tersirat, kata rujukan</p>
+          <ul class="konsep">
+            <li><b>Tujuan teks (purpose)</b> adalah alasan teks itu ditulis — biasanya tertulis pada goal di awal teks.</li>
+            <li><b>Ide pokok / topik teks</b> adalah hal utama yang dibahas seluruh teks, biasanya sesuai judulnya.</li>
+            <li><b>Informasi tersurat</b> adalah informasi yang tertulis jelas di dalam teks (bahan, jumlah, waktu, urutan langkah).</li>
+            <li><b>Informasi tersirat (inference)</b> adalah kesimpulan dari isi teks yang tidak tertulis langsung — harus dipahami dari keseluruhan teks.<span class="contoh">Teks kebersihan diri tidak menulis "manfaat hidup bersih", tetapi kita bisa menyimpulkan: tubuh sehat, segar, dan percaya diri.</span></li>
+            <li><b>Kata rujukan (reference)</b> adalah kata ganti (it, they, them) yang merujuk pada kata benda yang disebut sebelumnya.<span class="contoh">"Blend them for one minute." — "them" merujuk pada strawberry pieces, cold milk, and sugar.</span></li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- ================= LATIHAN SOAL ================= -->
+      <section id="view-latihan" class="view">
+        <div class="sec-head">
+          <h2>✏️ Latihan Soal</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <button class="btn small" id="btn-print-soal">🖨️ Cetak Soal</button>
+            <button class="btn small ghost" id="btn-print-kunci">🖨️ Cetak Kunci &amp; Pembahasan</button>
+          </div>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0">40 soal dikelompokkan per bab. Jawab dulu, kunci dan pembahasan akan langsung muncul. Semangat! Tombol <b>Cetak Soal</b> untuk lembar kerja siswa (tanpa kunci), tombol <b>Cetak Kunci &amp; Pembahasan</b> untuk pegangan guru/orang tua.</p>
+        <div id="latihan-list"></div>
+        <div class="cta">
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn orange" data-go="simulasi">📝 Siap? Coba Simulasi PSAS</button>
+        </div>
+      </section>
+
+      <!-- ================= KISI-KISI ================= -->
+      <section id="view-kisi" class="view">
+        <div class="sec-head"><h2>🗂️ Kisi-kisi PSAS</h2></div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 10px">Kisi-kisi di bawah ini ditampilkan apa adanya, agar dapat dibandingkan dengan kisi-kisi yang diberikan guru di sekolah — sama atau tidak.</p>
+        <div class="kisi-title">KISI-KISI SOAL PSAS BAHASA INGGRIS KELAS VIII<br>AKHIR SEMESTER 1</div>
+        <div class="kisi-meta">
+          <table>
+            <tr><td>Mata Pelajaran</td><td>: Bahasa Inggris</td></tr>
+            <tr><td>Kurikulum</td><td>: Kurikulum Merdeka</td></tr>
+            <tr><td>Jumlah Soal</td><td>: 40</td></tr>
+            <tr><td>Bentuk Soal</td><td>: PG, Benar/Salah</td></tr>
+            <tr><td>Kelas</td><td>: VIII (Delapan)</td></tr>
+            <tr><td>Semester</td><td>: 1 (Ganjil)</td></tr>
+            <tr><td>Tahun Ajaran</td><td>: 2026/2027</td></tr>
+            <tr><td>Bank Soal</td><td>: SMP Islam Plus Assalamah</td></tr>
+          </table>
+        </div>
+        <div id="kisi-table"></div>
+        <div class="howto" style="margin-top:18px">
+          <h4>📝 Catatan tentang kisi-kisi ini</h4>
+          <ol>
+            <li><b>Sumber soal paket ini adalah kisi-kisi PSAS Bahasa Inggris Kelas VIII kiriman guru</b> (SMP Islam Plus Assalamah, Tahun Ajaran 2026/2027).</li>
+            <li><b>Soal-soal dalam paket ini disusun mengikuti kisi-kisi:</b> materi, jenis soal, dan urutan topik sama dengan kisi-kisi. Kisi-kisi hanya berisi indikator — semua teks prosedur, soal, pilihan jawaban, dan kunci ditulis baru mengikuti indikator tiap nomor. Teks prosedur ditampilkan lengkap di atas kelompok soalnya.</li>
+            <li><b>Skor memakai pola rumah:</b> Pilihan Ganda 1 poin, Benar/Salah 1 poin per pernyataan benar. Total skor maksimal 50 (35 × 1 + 5 × 3).</li>
+            <li><b>Paket ini disusun untuk SMP Islam Plus Assalamah, Kelas VIII.</b></li>
+          </ol>
+        </div>
+        <div class="cta">
+          <button class="btn" data-go="latihan">✏️ Ke Latihan Soal</button>
+        </div>
+      </section>
+
+      <!-- ================= SIMULASI PSAS ================= -->
+      <section id="view-simulasi" class="view">
+        <div id="sim-start">
+          <div class="sec-head"><h2>📝 Simulasi PSAS</h2></div>
+          <div class="qcard">
+            <h3 style="margin-top:0">Petunjuk Pengerjaan</h3>
+            <ul style="margin:0;padding-left:22px">
+              <li>Jumlah soal <b>40</b>: PG No. 1–35, Benar/Salah No. 36–40.</li>
+              <li>Waktu pengerjaan <b>90 menit</b>. Jika waktu habis, simulasi otomatis selesai.</li>
+              <li>Gunakan <b>palet nomor</b> untuk berpindah soal. Hijau = sudah dijawab, kuning = ragu-ragu.</li>
+              <li>Tombol <b>Ragu-ragu</b> menandai soal yang belum yakin jawabannya.</li>
+              <li>PG dan Benar/Salah dinilai otomatis.</li>
+              <li>Total skor maksimal 50. Nilai = total skor ÷ 50 × 100.</li>
+            </ul>
+            <h3 style="margin:18px 0 4px">Identitas Peserta</h3>
+            <div class="admin-field">
+              <label for="sim-nama">Nama Siswa</label>
+              <input type="text" id="sim-nama" placeholder="Tulis nama lengkap siswa…" autocomplete="off" autocapitalize="characters" maxlength="80">
+            </div>
+            <div class="admin-field">
+              <label for="sim-kelas">Kelas</label>
+              <input type="text" id="sim-kelas" placeholder="Contoh: VIII A" autocomplete="off" maxlength="40">
+            </div>
+            <div class="admin-field">
+              <label for="sim-sekolah">Nama Sekolah</label>
+              <input type="text" id="sim-sekolah" placeholder="Contoh: SMP Islam Plus Assalamah" autocomplete="off" maxlength="80">
+            </div>
+            <div class="cta" style="justify-content:flex-start">
+              <button class="btn" id="btn-start-sim">▶️ Mulai Simulasi</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-quiz" class="hidden">
+          <div class="simbar">
+            <div class="timer" id="sim-timer">⏱️ 90:00</div>
+            <div class="prog">
+              <div style="font-weight:800;font-size:15px;margin-bottom:3px"><span id="sim-prog-text">Soal 1 dari 40</span> • Terjawab: <span id="sim-answered">0</span>/40</div>
+              <div class="progbar"><i id="sim-prog-bar"></i></div>
+            </div>
+            <button class="btn small" id="btn-finish-top" style="background:var(--bad)">✔ Selesai</button>
+          </div>
+          <div class="palette" id="sim-palette"></div>
+          <div class="legenda">
+            <span><span class="kotak" style="background:var(--good)"></span>Sudah dijawab</span>
+            <span><span class="kotak" style="background:var(--warn)"></span>Ragu-ragu</span>
+            <span><span class="kotak" style="background:var(--card)"></span>Belum dijawab</span>
+          </div>
+          <div id="sim-question"></div>
+          <div class="simnav">
+            <button class="btn ghost" id="btn-prev">⬅️ Sebelumnya</button>
+            <button class="btn ghost" id="btn-flag">🚩 Ragu-ragu</button>
+            <button class="btn" id="btn-next">Berikutnya ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HASIL ================= -->
+      <section id="view-hasil" class="view">
+        <div class="sec-head"><h2>🏆 Hasil Simulasi PSAS</h2></div>
+        <div class="hasil-nama" id="hasil-nama">👤 Nama: <b id="hasil-nama-val">—</b></div>
+        <div class="nilai-besar">
+          <div style="font-weight:800;font-size:18px">Nilai Akhir</div>
+          <div class="n" id="hasil-nilai">0</div>
+          <div class="p" id="hasil-predikat">—</div>
+          <div style="font-weight:700;opacity:.92">Total Skor: <span id="hasil-total">0</span> / 50</div>
+        </div>
+        <div class="scoregrid">
+          <div class="scorecard"><div class="angka"><span id="skor-pg">0</span>/35</div><div class="ket">Pilihan Ganda (35 soal × 1)</div></div>
+          <div class="scorecard"><div class="angka"><span id="skor-bs">0</span>/15</div><div class="ket">Benar / Salah (5 soal × 3 pernyataan)</div></div>
+        </div>
+        <div id="uraian-self"></div>
+        <h3 style="margin:24px 0 4px;font-size:22px">📚 Pembahasan Semua Soal</h3>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Pelajari pembahasan tiap soal ya, supaya makin paham!</p>
+        <div id="hasil-review"></div>
+        <h3 style="margin:24px 0 4px;font-size:22px">🧾 Rekap Skor</h3>
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Skor Kamu</th><th>Skor Maksimal</th></tr>
+          <tr><td>Pilihan Ganda (35 soal × 1)</td><td><b id="rekap-pg">0</b></td><td>35</td></tr>
+          <tr><td>Benar/Salah (5 soal × 3 pernyataan)</td><td><b id="rekap-bs">0</b></td><td>15</td></tr>
+          <tr><th>Total Skor</th><th><span id="rekap-total">0</span> / 50</th><th>Nilai: <span id="rekap-nilai">0</span></th></tr>
+        </table>
+        <div class="cta">
+          <button class="btn" id="btn-retry">🔁 Ulangi Simulasi</button>
+          <button class="btn orange" id="btn-unduh-rekap">📥 Unduh Rekap Hari Ini (Excel)</button>
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn ghost" data-go="ringkasan">📖 Baca Ringkasan Lagi</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== AREA CETAK: LEMBAR SOAL (tanpa kunci) ===== -->
+    <div id="print-soal" class="print-area" aria-hidden="true"></div>
+    <!-- ===== AREA CETAK: KUNCI & PEMBAHASAN ===== -->
+    <div id="print-kunci" class="print-area" aria-hidden="true"></div>
+
+    <footer>Dikembangkan oleh Abid Khoirul Ismail, S.Pd<br><button type="button" class="btn-admin-footer" id="btn-admin-open">🔐 Admin</button></footer>
+
+    <!-- Modal Admin -->
+    <div class="modal admin-modal" id="modal-admin" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="box">
+        <h3 id="admin-title">Panel Admin</h3>
+        <p style="margin:0;font-size:15.5px;color:var(--muted2);font-weight:600">Kelola daftar nama pembeli yang dapat membuka paket ini.</p>
+        <p class="admin-msg" id="admin-system-msg" role="alert"></p>
+        <div id="admin-login">
+          <div class="admin-field">
+            <label for="admin-pin">PIN Admin</label>
+            <input type="password" id="admin-pin" placeholder="Masukkan PIN" autocomplete="current-password">
+          </div>
+          <p class="admin-msg" id="admin-login-msg" role="alert"></p>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-close">Tutup</button>
+            <button type="button" class="btn" id="btn-admin-login">Masuk</button>
+          </div>
+        </div>
+        <div id="admin-content" class="hidden">
+          <p class="admin-msg" id="admin-msg" role="alert"></p>
+          <div class="admin-field">
+            <label for="admin-new-nama">Nama pembeli baru</label>
+            <input type="text" id="admin-new-nama" placeholder="Tulis nama lengkap pembeli…" autocomplete="off" autocapitalize="characters" maxlength="80">
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-mapel">Mapel</label>
+            <select id="admin-new-mapel">
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-ket">Keterangan (opsional)</label>
+            <input type="text" id="admin-new-ket" placeholder="Contoh: WA, Kelas IX A, dsb." autocomplete="off" autocapitalize="characters" maxlength="120">
+          </div>
+          <button type="button" class="btn" id="btn-admin-add" style="width:100%">＋ Tambah</button>
+          <h4 style="margin:20px 0 4px;font-size:17px">Daftar Nama Pembeli</h4>
+          <div class="admin-list" id="admin-list"></div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-refresh">↻ Muat Ulang Daftar</button>
+            <button type="button" class="btn ghost" id="btn-admin-done">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal konfirmasi selesai -->
+    <div class="modal" id="modal-finish">
+      <div class="box">
+        <h3>Selesaikan Simulasi?</h3>
+        <p id="modal-finish-text" style="margin:0;font-size:16.5px"></p>
+        <div class="row">
+          <button class="btn ghost" id="btn-modal-back">Kembali Mengerjakan</button>
+          <button class="btn" id="btn-modal-yes" style="background:var(--bad)">Ya, Selesai ✔</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       TEMPEL URL /exec APPS SCRIPT DI SINI
+       Contoh: var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfyc.../exec";
+       Biarkan kosong ("") bila Apps Script belum dipasang —
+       gerbang akan terkunci dan menampilkan pesan hubungi penjual.
+       ============================================================ */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRi3IkD-9nmjKvU_luHZ1QqGcWijJ5NgDYAiBUJTK8Tss_EnQ4oqRYFQGLtDix2XLDGg/exec";
+    /* Identitas mapel paket ini — setiap mapel dibeli terpisah,
+       jadi pemeriksaan nama dan daftar pembeli selalu per mapel. */
+    var MAPEL_ID = "smp-kelas-8-bahasa-inggris";
+    var MAPEL_LABEL = "Bahasa Inggris Kelas VIII (SMP)";
+    var MAPEL_LIST = [
+      { id: "sd-kelas-4-bahasa-indonesia", label: "B. Indonesia Kelas IV (SD)" },
+      { id: "sd-kelas-4-matematika", label: "Matematika Kelas IV (SD)" },
+      { id: "sd-kelas-4-ipas", label: "IPAS Kelas IV (SD)" },
+      { id: "sd-kelas-4-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IV (SD)" },
+      { id: "sd-kelas-4-pai", label: "PAI Kelas IV (SD)" },
+      { id: "sd-kelas-4-btq", label: "BTQ Kelas IV (SD)" },
+      { id: "sd-kelas-4-seni-rupa", label: "Seni Rupa Kelas IV (SD)" },
+      { id: "sd-kelas-4-basa-jawa", label: "Basa Jawa Kelas IV (SD)" },
+      { id: "sd-kelas-4-bahasa-inggris", label: "B. Inggris Kelas IV (SD)" },
+      { id: "sd-kelas-2-bahasa-indonesia", label: "B. Indonesia Kelas II (SD)" },
+      { id: "sd-kelas-2-matematika", label: "Matematika Kelas II (SD)" },
+      { id: "sd-kelas-2-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas II (SD)" },
+      { id: "sd-kelas-2-pai", label: "PAI Kelas II (SD)" },
+      { id: "sd-kelas-2-btq", label: "BTQ Kelas II (SD)" },
+      { id: "sd-kelas-2-basa-jawa", label: "Basa Jawa Kelas II (SD)" },
+      { id: "sd-kelas-2-seni-rupa", label: "Seni Rupa Kelas II (SD)" },
+      { id: "sd-kelas-2-bahasa-inggris", label: "B. Inggris Kelas II (SD)" },
+      { id: "sd-kelas-2-pjok", label: "PJOK Kelas II (SD)" },
+      { id: "sd-kelas-5-bahasa-indonesia", label: "B. Indonesia Kelas V (SD)" },
+      { id: "sd-kelas-5-matematika", label: "Matematika Kelas V (SD)" },
+      { id: "sd-kelas-5-ipas", label: "IPAS Kelas V (SD)" },
+      { id: "sd-kelas-5-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas V (SD)" },
+      { id: "sd-kelas-5-pai", label: "PAI Kelas V (SD)" },
+      { id: "sd-kelas-5-btq", label: "BTQ Kelas V (SD)" },
+      { id: "sd-kelas-5-basa-jawa", label: "Basa Jawa Kelas V (SD)" },
+      { id: "sd-kelas-5-bahasa-inggris", label: "B. Inggris Kelas V (SD)" },
+      { id: "sd-kelas-5-seni-rupa", label: "Seni Rupa Kelas V (SD)" },
+      { id: "sd-kelas-6-bahasa-indonesia", label: "B. Indonesia Kelas VI (SD)" },
+      { id: "sd-kelas-6-matematika", label: "Matematika Kelas VI (SD)" },
+      { id: "sd-kelas-6-ipas", label: "IPAS Kelas VI (SD)" },
+      { id: "sd-kelas-6-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VI (SD)" },
+      { id: "sd-kelas-6-pai", label: "PAI Kelas VI (SD)" },
+      { id: "sd-kelas-6-btq", label: "BTQ Kelas VI (SD)" },
+      { id: "sd-kelas-6-basa-jawa", label: "Basa Jawa Kelas VI (SD)" },
+      { id: "sd-kelas-6-bahasa-inggris", label: "B. Inggris Kelas VI (SD)" },
+      { id: "sd-kelas-6-seni-rupa", label: "Seni Rupa Kelas VI (SD)" },
+      { id: "sd-kelas-3-bahasa-indonesia", label: "B. Indonesia Kelas III (SD)" },
+      { id: "sd-kelas-3-matematika", label: "Matematika Kelas III (SD)" },
+      { id: "sd-kelas-3-ipas", label: "IPAS Kelas III (SD)" },
+      { id: "sd-kelas-3-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas III (SD)" },
+      { id: "sd-kelas-3-pai", label: "PAI Kelas III (SD)" },
+      { id: "sd-kelas-3-btq", label: "BTQ Kelas III (SD)" },
+      { id: "sd-kelas-3-basa-jawa", label: "Basa Jawa Kelas III (SD)" },
+      { id: "sd-kelas-3-bahasa-inggris", label: "B. Inggris Kelas III (SD)" },
+      { id: "sd-kelas-4-pjok", label: "PJOK Kelas IV (SD)" },
+      { id: "sd-kelas-3-pjok", label: "PJOK Kelas III (SD)" },
+      { id: "smp-kelas-8-bahasa-indonesia", label: "Bahasa Indonesia Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pai", label: "PAI Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-bahasa-indonesia", label: "Bahasa Indonesia Kelas IX (SMP)" },
+      { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)" },
+      { id: "smp-kelas-9-ipa", label: "IPA Kelas IX (SMP)" },
+      { id: "smp-kelas-8-informatika", label: "Informatika Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-ips", label: "IPS Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-matematika", label: "Matematika Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-arab", label: "Bahasa Arab Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-ipa", label: "IPA Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-inggris", label: "Bahasa Inggris Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IX (SMP)" },
+      { id: "semua", label: "Semua Mapel" }
+    ];
+    (function(){
+      var sel = document.getElementById("admin-new-mapel");
+      if(!sel) return;
+      MAPEL_LIST.forEach(function(m){
+        var o = document.createElement("option");
+        o.value = m.id; o.textContent = m.label;
+        if(m.id === MAPEL_ID) o.selected = true;
+        sel.appendChild(o);
+      });
+    })();
+
+    /* =============== BANK SOAL (sesuai nomor kisi-kisi) =============== */
+    /* =============== GAMBAR (SVG digambar sendiri) =============== */
+
+    var QUESTIONS = [
+      {"no": 1, "bab": 1, "type": "pg", "stimulus": "How to Make Iced Matcha Latte\nGoal: To make a fresh iced matcha latte at home.\nIngredients: 2 teaspoons of matcha powder, 2 tablespoons of hot water, 1 tablespoon of sugar, 200 ml of cold milk, some ice cubes.\nSteps:\n1. First, put two teaspoons of matcha powder into a small bowl.\n2. Next, add two tablespoons of hot water and one tablespoon of sugar.\n3. Then, whisk the mixture until the matcha and sugar dissolve completely.\n4. After that, put some ice cubes into a tall glass.\n5. Pour the matcha mixture into the glass.\n6. Then, pour 200 ml of cold milk slowly into the glass.\n7. Finally, stir the drink gently and serve it cold.", "q": "What is the purpose of the text?", "options": ["To describe a matcha plant", "To tell how to make iced matcha latte", "To explain the history of matcha", "To advertise a café"], "answer": 1, "explain": "Teks ini memberi petunjuk cara membuat iced matcha latte (goal: \"To make a fresh iced matcha latte at home\"). Teks prosedur bertujuan memberi petunjuk cara melakukan sesuatu."},
+      {"no": 2, "bab": 1, "type": "pg", "stimulus": "How to Make Iced Matcha Latte\nGoal: To make a fresh iced matcha latte at home.\nIngredients: 2 teaspoons of matcha powder, 2 tablespoons of hot water, 1 tablespoon of sugar, 200 ml of cold milk, some ice cubes.\nSteps:\n1. First, put two teaspoons of matcha powder into a small bowl.\n2. Next, add two tablespoons of hot water and one tablespoon of sugar.\n3. Then, whisk the mixture until the matcha and sugar dissolve completely.\n4. After that, put some ice cubes into a tall glass.\n5. Pour the matcha mixture into the glass.\n6. Then, pour 200 ml of cold milk slowly into the glass.\n7. Finally, stir the drink gently and serve it cold.", "q": "What should you do after you add the hot water and the sugar?", "options": ["Put ice cubes into the glass", "Pour the cold milk into the glass", "Whisk the mixture until it dissolves", "Serve the drink"], "answer": 2, "explain": "Langkah 2 menambahkan air hangat dan gula, langkah 3 adalah \"whisk the mixture until the matcha and sugar dissolve completely\" (kocok campuran sampai larut)."},
+      {"no": 3, "bab": 1, "type": "pg", "stimulus": "How to Make Iced Matcha Latte\nGoal: To make a fresh iced matcha latte at home.\nIngredients: 2 teaspoons of matcha powder, 2 tablespoons of hot water, 1 tablespoon of sugar, 200 ml of cold milk, some ice cubes.\nSteps:\n1. First, put two teaspoons of matcha powder into a small bowl.\n2. Next, add two tablespoons of hot water and one tablespoon of sugar.\n3. Then, whisk the mixture until the matcha and sugar dissolve completely.\n4. After that, put some ice cubes into a tall glass.\n5. Pour the matcha mixture into the glass.\n6. Then, pour 200 ml of cold milk slowly into the glass.\n7. Finally, stir the drink gently and serve it cold.", "q": "What is the purpose of whisking the matcha mixture?", "options": ["To make the drink cold", "To melt the ice cubes", "To make the milk thick", "To dissolve the matcha powder and sugar"], "answer": 3, "explain": "Langkah 3: \"whisk the mixture until the matcha and sugar dissolve completely\" — mengocok bertujuan melarutkan bubuk matcha dan gula supaya tidak menggumpal."},
+      {"no": 4, "bab": 2, "type": "pg", "stimulus": "How to Make Brown Sugar Syrup\nGoal: To make sweet brown sugar syrup for drinks.\nIngredients: 200 grams of brown sugar, 100 ml of water, 1 pandan leaf.\nSteps:\n1. First, put 200 grams of brown sugar into a small saucepan.\n2. Next, pour 100 ml of water into the saucepan.\n3. Then, cook the mixture on low heat.\n4. Stir the mixture slowly until the sugar dissolves.\n5. After that, add a pandan leaf for a nice smell.\n6. Cook the syrup for five more minutes until it becomes thick.\n7. Pour the syrup into a clean glass.\n8. Finally, let the syrup cool down and keep it in the fridge.", "q": "What is the purpose of the text?", "options": ["To tell how to make brown sugar syrup", "To describe a sugar factory", "To explain the history of sugar", "To sell brown sugar"], "answer": 0, "explain": "Goal teks: \"To make sweet brown sugar syrup for drinks\" — teks prosedur ini memberi petunjuk cara membuat sirup gula merah."},
+      {"no": 5, "bab": 2, "type": "pg", "stimulus": "How to Make Brown Sugar Syrup\nGoal: To make sweet brown sugar syrup for drinks.\nIngredients: 200 grams of brown sugar, 100 ml of water, 1 pandan leaf.\nSteps:\n1. First, put 200 grams of brown sugar into a small saucepan.\n2. Next, pour 100 ml of water into the saucepan.\n3. Then, cook the mixture on low heat.\n4. Stir the mixture slowly until the sugar dissolves.\n5. After that, add a pandan leaf for a nice smell.\n6. Cook the syrup for five more minutes until it becomes thick.\n7. Pour the syrup into a clean glass.\n8. Finally, let the syrup cool down and keep it in the fridge.", "q": "What is the main ingredient to make brown sugar syrup?", "options": ["200 ml of cold milk", "200 grams of brown sugar", "Two teaspoons of matcha powder", "Some ice cubes"], "answer": 1, "explain": "Bahan utama pada daftar Ingredients adalah 200 grams of brown sugar (dan 100 ml of water). Susu dingin dan matcha adalah bahan teks lain."},
+      {"no": 6, "bab": 2, "type": "pg", "stimulus": "How to Make Brown Sugar Syrup\nGoal: To make sweet brown sugar syrup for drinks.\nIngredients: 200 grams of brown sugar, 100 ml of water, 1 pandan leaf.\nSteps:\n1. First, put 200 grams of brown sugar into a small saucepan.\n2. Next, pour 100 ml of water into the saucepan.\n3. Then, cook the mixture on low heat.\n4. Stir the mixture slowly until the sugar dissolves.\n5. After that, add a pandan leaf for a nice smell.\n6. Cook the syrup for five more minutes until it becomes thick.\n7. Pour the syrup into a clean glass.\n8. Finally, let the syrup cool down and keep it in the fridge.", "q": "What should you do after you pour the syrup into a clean glass?", "options": ["Add a pandan leaf", "Cook the mixture on low heat", "Stir the mixture slowly", "Let the syrup cool down"], "answer": 3, "explain": "Langkah 7 menuangkan sirup ke gelas, langkah 8 (terakhir): \"let the syrup cool down and keep it in the fridge\" (biarkan sirup dingin)."},
+      {"no": 7, "bab": 3, "type": "pg", "stimulus": "How to Make a Strawberry Milkshake\nGoal: To make a fresh strawberry milkshake.\nIngredients: 10 fresh strawberries, 200 ml of cold milk, 2 tablespoons of sugar, some ice cubes.\nSteps:\n1. First, wash the strawberries carefully under running water.\n2. Next, cut the strawberries into small pieces.\n3. Then, put the strawberry pieces, cold milk, and sugar into a blender.\n4. Blend them for one minute until the mixture becomes smooth.\n5. After that, pour the milkshake into a tall glass.\n6. Finally, add some ice cubes and serve it cold.", "q": "What is the topic of the text?", "options": ["How to make a strawberry milkshake", "How to grow strawberries", "How to keep milk fresh", "How to clean a blender"], "answer": 0, "explain": "Judul dan goal teks: \"How to Make a Strawberry Milkshake\" — topiknya cara membuat milkshake stroberi, bukan menanam stroberi atau membersihkan blender."},
+      {"no": 8, "bab": 3, "type": "pg", "stimulus": "How to Make a Strawberry Milkshake\nGoal: To make a fresh strawberry milkshake.\nIngredients: 10 fresh strawberries, 200 ml of cold milk, 2 tablespoons of sugar, some ice cubes.\nSteps:\n1. First, wash the strawberries carefully under running water.\n2. Next, cut the strawberries into small pieces.\n3. Then, put the strawberry pieces, cold milk, and sugar into a blender.\n4. Blend them for one minute until the mixture becomes smooth.\n5. After that, pour the milkshake into a tall glass.\n6. Finally, add some ice cubes and serve it cold.", "q": "What should you do before you cut the strawberries?", "options": ["Blend the strawberries", "Pour the milkshake into a glass", "Wash the strawberries", "Add some ice cubes"], "answer": 2, "explain": "Langkah 1: \"wash the strawberries carefully under running water\", langkah 2 baru memotongnya (\"cut the strawberries into small pieces\")."},
+      {"no": 9, "bab": 3, "type": "pg", "stimulus": "How to Make a Strawberry Milkshake\nGoal: To make a fresh strawberry milkshake.\nIngredients: 10 fresh strawberries, 200 ml of cold milk, 2 tablespoons of sugar, some ice cubes.\nSteps:\n1. First, wash the strawberries carefully under running water.\n2. Next, cut the strawberries into small pieces.\n3. Then, put the strawberry pieces, cold milk, and sugar into a blender.\n4. Blend them for one minute until the mixture becomes smooth.\n5. After that, pour the milkshake into a tall glass.\n6. Finally, add some ice cubes and serve it cold.", "q": "The word \"them\" in step 4 refers to ....", "options": ["the ice cubes", "the tall glasses", "the strawberry pieces, cold milk, and sugar", "the strawberries in the garden"], "answer": 2, "explain": "Langkah 4: \"Blend them for one minute ...\" — \"them\" merujuk pada bahan yang dimasukkan ke blender pada langkah 3: strawberry pieces, cold milk, and sugar."},
+      {"no": 10, "bab": 4, "type": "pg", "stimulus": "How to Make Garlic Bread\nGoal: To make tasty garlic bread at home.\nIngredients: 1 loaf of bread, 3 cloves of garlic, 50 grams of butter, 50 grams of grated cheese, some chopped parsley.\nSteps:\n1. First, cut the loaf of bread into thick slices.\n2. Next, crush the garlic and mix it with the soft butter.\n3. Then, spread the garlic butter evenly on each slice of bread.\n4. After that, sprinkle the grated cheese on top of the bread as the filling.\n5. Then, put the bread slices on a baking tray.\n6. Bake the bread in the oven for ten minutes.\n7. Finally, sprinkle the chopped parsley on top and serve the bread while it is hot.", "q": "What is the purpose of the text?", "options": ["To describe a bread factory", "To explain the history of bread", "To sell bread in a shop", "To tell how to make garlic bread"], "answer": 3, "explain": "Goal teks: \"To make tasty garlic bread at home\" — teks ini memberi petunjuk cara membuat roti bawang putih."},
+      {"no": 11, "bab": 4, "type": "pg", "stimulus": "How to Make Garlic Bread\nGoal: To make tasty garlic bread at home.\nIngredients: 1 loaf of bread, 3 cloves of garlic, 50 grams of butter, 50 grams of grated cheese, some chopped parsley.\nSteps:\n1. First, cut the loaf of bread into thick slices.\n2. Next, crush the garlic and mix it with the soft butter.\n3. Then, spread the garlic butter evenly on each slice of bread.\n4. After that, sprinkle the grated cheese on top of the bread as the filling.\n5. Then, put the bread slices on a baking tray.\n6. Bake the bread in the oven for ten minutes.\n7. Finally, sprinkle the chopped parsley on top and serve the bread while it is hot.", "q": "What is used as the filling of the bread?", "options": ["Grated cheese", "Chopped parsley", "Soft butter", "A loaf of bread"], "answer": 0, "explain": "Langkah 4: \"sprinkle the grated cheese on top of the bread as the filling\" — keju parut dipakai sebagai isian roti."},
+      {"no": 12, "bab": 4, "type": "pg", "stimulus": "How to Make Garlic Bread\nGoal: To make tasty garlic bread at home.\nIngredients: 1 loaf of bread, 3 cloves of garlic, 50 grams of butter, 50 grams of grated cheese, some chopped parsley.\nSteps:\n1. First, cut the loaf of bread into thick slices.\n2. Next, crush the garlic and mix it with the soft butter.\n3. Then, spread the garlic butter evenly on each slice of bread.\n4. After that, sprinkle the grated cheese on top of the bread as the filling.\n5. Then, put the bread slices on a baking tray.\n6. Bake the bread in the oven for ten minutes.\n7. Finally, sprinkle the chopped parsley on top and serve the bread while it is hot.", "q": "What is the purpose of spreading the garlic butter on the bread?", "options": ["To make the bread soft and dry", "To give the bread a delicious garlic flavour", "To make the bread cold", "To keep the bread fresh for a week"], "answer": 1, "explain": "Garlic butter (bawang putih + mentega) dioleskan supaya roti berasa bawang putih yang lezat (\"delicious garlic flavour\"). Bukan untuk mendinginkan atau mengawetkan roti."},
+      {"no": 13, "bab": 5, "type": "pg", "stimulus": "How to Make Sushi\nGoal: To make simple sushi rolls at home.\nIngredients: 2 cups of cooked rice, 4 sheets of seaweed (nori), 1 cucumber, 100 grams of smoked salmon, some soy sauce.\nSteps:\n1. First, put a sheet of seaweed on a bamboo mat.\n2. Next, spread the cooked rice thinly on the seaweed.\n3. Then, put some cucumber and smoked salmon on the rice.\n4. After that, roll the seaweed tightly with the bamboo mat.\n5. Cut the roll into small pieces with a sharp knife.\n6. Finally, serve the sushi with soy sauce.", "q": "What is the main idea of the text?", "options": ["How to catch fish", "How to grow rice", "How to make sushi rolls", "How to make soy sauce"], "answer": 2, "explain": "Judul dan goal teks: \"How to Make Sushi\" — ide pokoknya cara membuat sushi rolls (gulungan sushi), bukan menangkap ikan atau membuat kecap."},
+      {"no": 14, "bab": 5, "type": "pg", "stimulus": "How to Make Sushi\nGoal: To make simple sushi rolls at home.\nIngredients: 2 cups of cooked rice, 4 sheets of seaweed (nori), 1 cucumber, 100 grams of smoked salmon, some soy sauce.\nSteps:\n1. First, put a sheet of seaweed on a bamboo mat.\n2. Next, spread the cooked rice thinly on the seaweed.\n3. Then, put some cucumber and smoked salmon on the rice.\n4. After that, roll the seaweed tightly with the bamboo mat.\n5. Cut the roll into small pieces with a sharp knife.\n6. Finally, serve the sushi with soy sauce.", "q": "What should you do after you spread the cooked rice on the seaweed?", "options": ["Cut the roll into small pieces", "Serve the sushi with soy sauce", "Put a sheet of seaweed on a bamboo mat", "Put some cucumber and smoked salmon on the rice"], "answer": 3, "explain": "Langkah 2 mengoleskan nasi di atas rumput laut, langkah 3: \"put some cucumber and smoked salmon on the rice\" (letakkan mentimun dan salmon di atas nasi)."},
+      {"no": 15, "bab": 5, "type": "pg", "stimulus": "How to Make Sushi\nGoal: To make simple sushi rolls at home.\nIngredients: 2 cups of cooked rice, 4 sheets of seaweed (nori), 1 cucumber, 100 grams of smoked salmon, some soy sauce.\nSteps:\n1. First, put a sheet of seaweed on a bamboo mat.\n2. Next, spread the cooked rice thinly on the seaweed.\n3. Then, put some cucumber and smoked salmon on the rice.\n4. After that, roll the seaweed tightly with the bamboo mat.\n5. Cut the roll into small pieces with a sharp knife.\n6. Finally, serve the sushi with soy sauce.", "q": "Which word is an adverb of manner in the text?", "options": ["thinly", "yesterday", "rice", "sharp"], "answer": 0, "explain": "\"Thinly\" (pada \"spread the cooked rice thinly\") adalah adverb of manner — menjelaskan cara mengoleskan nasi. \"Yesterday\" adalah adverb of time, \"rice\" kata benda, \"sharp\" kata sifat."},
+      {"no": 16, "bab": 6, "type": "pg", "stimulus": "How to Make Banana Lumpia\nGoal: To make crispy banana lumpia.\nIngredients: 4 ripe bananas, 8 spring roll skins, 4 tablespoons of chocolate sprinkles, 1 tablespoon of flour mixed with water, some cooking oil.\nSteps:\n1. First, peel the bananas and cut each banana into two pieces.\n2. Next, put a banana piece on a spring roll skin.\n3. Then, sprinkle some chocolate sprinkles on the banana.\n4. After that, fold the skin and roll it up tightly.\n5. Seal the edge of the skin with the flour mixture.\n6. Then, fry the lumpia in hot oil until it turns golden brown.\n7. Finally, let the lumpia cool down for a few minutes before you serve it.", "q": "What is the purpose of the text?", "options": ["To describe a banana tree", "To tell how to make banana lumpia", "To explain how to grow bananas", "To sell spring roll skins"], "answer": 1, "explain": "Goal teks: \"To make crispy banana lumpia\" — teks ini memberi petunjuk cara membuat lumpia pisang."},
+      {"no": 17, "bab": 6, "type": "pg", "stimulus": "How to Make Banana Lumpia\nGoal: To make crispy banana lumpia.\nIngredients: 4 ripe bananas, 8 spring roll skins, 4 tablespoons of chocolate sprinkles, 1 tablespoon of flour mixed with water, some cooking oil.\nSteps:\n1. First, peel the bananas and cut each banana into two pieces.\n2. Next, put a banana piece on a spring roll skin.\n3. Then, sprinkle some chocolate sprinkles on the banana.\n4. After that, fold the skin and roll it up tightly.\n5. Seal the edge of the skin with the flour mixture.\n6. Then, fry the lumpia in hot oil until it turns golden brown.\n7. Finally, let the lumpia cool down for a few minutes before you serve it.", "q": "What should you do before you put a banana piece on a spring roll skin?", "options": ["Sprinkle chocolate sprinkles on the banana", "Fry the lumpia in hot oil", "Peel the bananas and cut each banana into two pieces", "Let the lumpia cool down"], "answer": 2, "explain": "Langkah 1: \"peel the bananas and cut each banana into two pieces\", langkah 2 baru meletakkan potongan pisang di atas kulit lumpia."},
+      {"no": 18, "bab": 6, "type": "pg", "stimulus": "How to Make Banana Lumpia\nGoal: To make crispy banana lumpia.\nIngredients: 4 ripe bananas, 8 spring roll skins, 4 tablespoons of chocolate sprinkles, 1 tablespoon of flour mixed with water, some cooking oil.\nSteps:\n1. First, peel the bananas and cut each banana into two pieces.\n2. Next, put a banana piece on a spring roll skin.\n3. Then, sprinkle some chocolate sprinkles on the banana.\n4. After that, fold the skin and roll it up tightly.\n5. Seal the edge of the skin with the flour mixture.\n6. Then, fry the lumpia in hot oil until it turns golden brown.\n7. Finally, let the lumpia cool down for a few minutes before you serve it.", "q": "Why should you let the lumpia cool down before you serve it?", "options": ["So the lumpia becomes soft", "So the hot filling does not burn your tongue", "So the lumpia becomes cold like ice", "So the oil dries faster"], "answer": 1, "explain": "Lumpia baru digoreng berisi cokelat panas; membiarkannya dingin beberapa menit supaya isian panasnya tidak membakar lidah saat dimakan."},
+      {"no": 19, "bab": 7, "type": "pg", "stimulus": "How to Keep Yourself Clean\nKeeping our body clean is very important. We must take a bath twice a day, in the morning and in the evening. We must brush our teeth after breakfast and before we go to bed at night. We must also wash our hands with soap before we eat and after we go to the toilet. We must wear clean clothes every day and cut our nails once a week. A clean body keeps us healthy and makes us feel fresh. Clean people also feel more confident when they meet other people.", "q": "What is the purpose of the text?", "options": ["To describe a hospital", "To explain how to cook healthy food", "To tell a story about a doctor", "To tell how to keep our body clean"], "answer": 3, "explain": "Judul teks: \"How to Keep Yourself Clean\" — teks ini menjelaskan cara menjaga kebersihan tubuh (mandi, menyikat gigi, mencuci tangan, memakai pakaian bersih)."},
+      {"no": 20, "bab": 7, "type": "pg", "stimulus": "How to Keep Yourself Clean\nKeeping our body clean is very important. We must take a bath twice a day, in the morning and in the evening. We must brush our teeth after breakfast and before we go to bed at night. We must also wash our hands with soap before we eat and after we go to the toilet. We must wear clean clothes every day and cut our nails once a week. A clean body keeps us healthy and makes us feel fresh. Clean people also feel more confident when they meet other people.", "q": "When should we brush our teeth?", "options": ["After breakfast and before we go to bed", "Only in the morning", "After lunch and dinner", "Once a week"], "answer": 0, "explain": "Teks: \"We must brush our teeth after breakfast and before we go to bed at night.\" — sesudah sarapan dan sebelum tidur malam."},
+      {"no": 21, "bab": 7, "type": "pg", "stimulus": "How to Keep Yourself Clean\nKeeping our body clean is very important. We must take a bath twice a day, in the morning and in the evening. We must brush our teeth after breakfast and before we go to bed at night. We must also wash our hands with soap before we eat and after we go to the toilet. We must wear clean clothes every day and cut our nails once a week. A clean body keeps us healthy and makes us feel fresh. Clean people also feel more confident when they meet other people.", "q": "What can we conclude about the benefits of a clean lifestyle?", "options": ["We will never need to see a doctor", "We will become taller", "We will feel fresh, healthy, and confident", "We will have more money"], "answer": 2, "explain": "Teks: \"A clean body keeps us healthy and makes us feel fresh. Clean people also feel more confident.\" — hidup bersih membuat kita sehat, segar, dan percaya diri."},
+      {"no": 22, "bab": 7, "type": "pg", "stimulus": "How to Keep Our School Clean\nOur school must always be clean. A clean school makes us comfortable when we study. We must throw rubbish into the rubbish bin, not on the floor. We must clean our classroom every day before we go home. We must also water the plants in the school garden. We must not write on the desks or on the walls. We must not leave food in the classroom because it can attract ants and flies. Keeping our school clean is the duty of all students, not only the cleaners.", "q": "Why should we keep our school clean?", "options": ["So the school looks expensive", "So we feel comfortable when we study", "So the teachers do not come to school", "So the students can play all day"], "answer": 1, "explain": "Teks: \"A clean school makes us comfortable when we study.\" — sekolah yang bersih membuat kita nyaman belajar."},
+      {"no": 23, "bab": 7, "type": "pg", "stimulus": "How to Keep Our School Clean\nOur school must always be clean. A clean school makes us comfortable when we study. We must throw rubbish into the rubbish bin, not on the floor. We must clean our classroom every day before we go home. We must also water the plants in the school garden. We must not write on the desks or on the walls. We must not leave food in the classroom because it can attract ants and flies. Keeping our school clean is the duty of all students, not only the cleaners.", "q": "What should we do after we study?", "options": ["Leave the rubbish on the floor", "Water the plants at midnight", "Clean the classroom before we go home", "Write on the desks"], "answer": 2, "explain": "Teks: \"We must clean our classroom every day before we go home.\" — setelah belajar, bersihkan kelas sebelum pulang."},
+      {"no": 24, "bab": 7, "type": "pg", "stimulus": "How to Keep Our School Clean\nOur school must always be clean. A clean school makes us comfortable when we study. We must throw rubbish into the rubbish bin, not on the floor. We must clean our classroom every day before we go home. We must also water the plants in the school garden. We must not write on the desks or on the walls. We must not leave food in the classroom because it can attract ants and flies. Keeping our school clean is the duty of all students, not only the cleaners.", "q": "Which action is NOT recommended in keeping our school clean?", "options": ["Throwing rubbish into the rubbish bin", "Watering the plants", "Cleaning the classroom", "Writing on the desks and walls"], "answer": 3, "explain": "Teks: \"We must not write on the desks or on the walls.\" — menulis di meja/dinding dilarang; membuang sampah ke tempatnya, menyiram tanaman, dan membersihkan kelas justru dianjurkan."},
+      {"no": 25, "bab": 8, "type": "pg", "stimulus": "How to Edit a Video with CapCut\nGoal: To explain how to edit a video with the CapCut application.\nSteps:\n1. First, open the CapCut application on your phone.\n2. Next, tap \"New Project\" and choose a video or a photo from your gallery.\n3. Then, tap \"Add\" to put the video on the timeline.\n4. After that, you can cut, add music, or add text to your video.\n5. Then, tap the \"Export\" button to save your video.\n6. Finally, wait until the export process finishes and share your video with your friends.", "q": "What is the social function of the text?", "options": ["To tell how to edit a video with an application", "To describe a famous actor", "To tell a funny story", "To advertise a new phone"], "answer": 0, "explain": "Teks ini adalah teks prosedur (petunjuk penggunaan aplikasi): fungsi sosialnya memberi petunjuk cara mengedit video dengan aplikasi CapCut."},
+      {"no": 26, "bab": 8, "type": "pg", "stimulus": "How to Edit a Video with CapCut\nGoal: To explain how to edit a video with the CapCut application.\nSteps:\n1. First, open the CapCut application on your phone.\n2. Next, tap \"New Project\" and choose a video or a photo from your gallery.\n3. Then, tap \"Add\" to put the video on the timeline.\n4. After that, you can cut, add music, or add text to your video.\n5. Then, tap the \"Export\" button to save your video.\n6. Finally, wait until the export process finishes and share your video with your friends.", "q": "Which button should you tap after you choose a video or a photo?", "options": ["Export", "Add", "Delete", "Share"], "answer": 1, "explain": "Langkah 2 memilih video/foto dari galeri, langkah 3: \"tap 'Add' to put the video on the timeline\" — tombol yang ditekan adalah Add."},
+      {"no": 27, "bab": 8, "type": "pg", "stimulus": "How to Edit a Video with CapCut\nGoal: To explain how to edit a video with the CapCut application.\nSteps:\n1. First, open the CapCut application on your phone.\n2. Next, tap \"New Project\" and choose a video or a photo from your gallery.\n3. Then, tap \"Add\" to put the video on the timeline.\n4. After that, you can cut, add music, or add text to your video.\n5. Then, tap the \"Export\" button to save your video.\n6. Finally, wait until the export process finishes and share your video with your friends.", "q": "What is the function of the Export feature?", "options": ["To delete the video", "To take a photo", "To save the video to your phone", "To record a new video"], "answer": 2, "explain": "Langkah 5: \"tap the 'Export' button to save your video\" — fitur Export berfungsi menyimpan video ke ponsel."},
+      {"no": 28, "bab": 8, "type": "pg", "stimulus": "How to Make a Poster on Canva\nGoal: To explain how to make a poster with the Canva application.\nSteps:\n1. First, open the Canva application on your phone or computer.\n2. Next, choose the type of design you want to make, for example, a poster.\n3. Then, choose a template that you like.\n4. After that, change the words and pictures on the template.\n5. Then, download your design to save it on your device.\n6. Finally, print your poster or share it on social media.", "q": "What can you make using Canva?", "options": ["A video game", "A motorcycle", "A new phone", "A poster"], "answer": 3, "explain": "Teks: \"choose the type of design you want to make, for example, a poster\" — dengan Canva kita bisa membuat poster (dan desain lainnya)."},
+      {"no": 29, "bab": 8, "type": "pg", "stimulus": "How to Make a Poster on Canva\nGoal: To explain how to make a poster with the Canva application.\nSteps:\n1. First, open the Canva application on your phone or computer.\n2. Next, choose the type of design you want to make, for example, a poster.\n3. Then, choose a template that you like.\n4. After that, change the words and pictures on the template.\n5. Then, download your design to save it on your device.\n6. Finally, print your poster or share it on social media.", "q": "What should you do after you choose the type of design?", "options": ["Choose a template", "Print the poster", "Download the design", "Open the Canva application"], "answer": 0, "explain": "Langkah 2 memilih jenis desain (misalnya poster), langkah 3: \"choose a template that you like\" — pilih template yang disukai."},
+      {"no": 30, "bab": 8, "type": "pg", "stimulus": "How to Make a Poster on Canva\nGoal: To explain how to make a poster with the Canva application.\nSteps:\n1. First, open the Canva application on your phone or computer.\n2. Next, choose the type of design you want to make, for example, a poster.\n3. Then, choose a template that you like.\n4. After that, change the words and pictures on the template.\n5. Then, download your design to save it on your device.\n6. Finally, print your poster or share it on social media.", "q": "What does the word \"download\" mean?", "options": ["To delete a file", "To save a file from the internet to your device", "To print a file", "To send a letter"], "answer": 1, "explain": "Langkah 5: \"download your design to save it on your device\" — download berarti menyimpan berkas dari internet ke perangkatmu."},
+      {"no": 31, "bab": 9, "type": "pg", "stimulus": "How to Make a Cup of Sweet Tea\nGoal: To make a cup of sweet tea.\nIngredients: 1 tea bag, 2 spoons of sugar, some hot water.\nSteps:\n1. First, boil some water in a kettle.\n2. Next, pour the hot water into a cup carefully.\n3. Then, add a tea bag and two spoons of sugar.\n4. Stir the tea slowly.\n5. Finally, wait patiently for two minutes before you drink it.", "q": "Which sentence is an imperative sentence?", "options": ["\"The tea is very sweet.\"", "\"I like sweet tea.\"", "\"Pour the hot water into a cup carefully.\"", "\"The water is hot.\""], "answer": 2, "explain": "Kalimat perintah (imperative sentence) dimulai dengan kata kerja dan tanpa subjek: \"Pour the hot water into a cup carefully.\" Kalimat lain adalah pernyataan biasa."},
+      {"no": 32, "bab": 9, "type": "pg", "stimulus": "How to Make a Cup of Sweet Tea\nGoal: To make a cup of sweet tea.\nIngredients: 1 tea bag, 2 spoons of sugar, some hot water.\nSteps:\n1. First, boil some water in a kettle.\n2. Next, pour the hot water into a cup carefully.\n3. Then, add a tea bag and two spoons of sugar.\n4. Stir the tea slowly.\n5. Finally, wait patiently for two minutes before you drink it.", "q": "Which word is an action verb in the text?", "options": ["sweet", "hot", "cup", "pour"], "answer": 3, "explain": "\"Pour\" (pada \"Pour the hot water ...\") adalah action verb — kata kerja tindakan. \"Sweet\" dan \"hot\" adalah kata sifat, \"cup\" kata benda."},
+      {"no": 33, "bab": 9, "type": "pg", "stimulus": "How to Make a Cup of Sweet Tea\nGoal: To make a cup of sweet tea.\nIngredients: 1 tea bag, 2 spoons of sugar, some hot water.\nSteps:\n1. First, boil some water in a kettle.\n2. Next, pour the hot water into a cup carefully.\n3. Then, add a tea bag and two spoons of sugar.\n4. Stir the tea slowly.\n5. Finally, wait patiently for two minutes before you drink it.", "q": "What is the function of the word \"Finally\" in the text?", "options": ["To show the first step", "To show the last step", "To show the ingredients", "To show the time"], "answer": 1, "explain": "\"Finally\" adalah sequence connector yang menandai langkah terakhir: \"Finally, wait patiently for two minutes before you drink it.\""},
+      {"no": 34, "bab": 9, "type": "pg", "stimulus": "How to Make a Cup of Sweet Tea\nGoal: To make a cup of sweet tea.\nIngredients: 1 tea bag, 2 spoons of sugar, some hot water.\nSteps:\n1. First, boil some water in a kettle.\n2. Next, pour the hot water into a cup carefully.\n3. Then, add a tea bag and two spoons of sugar.\n4. Stir the tea slowly.\n5. Finally, wait patiently for two minutes before you drink it.", "q": "Which word is an adverb of manner in the text?", "options": ["yesterday", "two", "carefully", "sweet"], "answer": 2, "explain": "\"Carefully\" (pada \"pour the hot water into a cup carefully\") adalah adverb of manner — menjelaskan cara menuangkan air. \"Yesterday\" adverb of time, \"two\" bilangan, \"sweet\" kata sifat."},
+      {"no": 35, "bab": 9, "type": "pg", "stimulus": "How to Make a Cup of Sweet Tea\nGoal: To make a cup of sweet tea.\nIngredients: 1 tea bag, 2 spoons of sugar, some hot water.\nSteps:\n1. First, boil some water in a kettle.\n2. Next, pour the hot water into a cup carefully.\n3. Then, add a tea bag and two spoons of sugar.\n4. Stir the tea slowly.\n5. Finally, wait patiently for two minutes before you drink it.", "q": "In the sentence \"Wait patiently for two minutes\", what are the functions of the words \"Wait\" and \"patiently\"?", "options": ["\"Wait\" is an action verb and \"patiently\" is an adverb of manner", "\"Wait\" is an adjective and \"patiently\" is a noun", "\"Wait\" is a noun and \"patiently\" is an adverb of time", "\"Wait\" is an adverb and \"patiently\" is a verb"], "answer": 0, "explain": "\"Wait\" adalah action verb dalam bentuk kalimat perintah, sedangkan \"patiently\" (wait + -ly dari patient) adalah adverb of manner yang menjelaskan cara menunggu: dengan sabar."},
+      {"no": 36, "bab": 10, "type": "bs", "stimulus": "How to Cook Instant Noodles\nGoal: To cook delicious instant noodles.\nIngredients: 1 pack of instant noodles, 400 ml of water, some vegetables, 1 pack of seasoning, some fried shallots.\nSteps:\n1. First, boil 400 ml of water in a pan.\n2. Next, put the noodles into the boiling water.\n3. Cook the noodles for three minutes.\n4. Then, add the vegetables in the last minute of cooking.\n5. After that, pour the seasoning into a bowl.\n6. Put the noodles into the bowl and stir them well with the seasoning.\n7. Finally, add some fried shallots on top and serve the noodles while they are hot.", "q": "Read the text about cooking instant noodles. Decide whether each statement is True (Benar) or False (Salah) about the amount of water needed!", "statements": ["We need 400 ml of water to cook the noodles.", "We need 800 ml of water to cook the noodles.", "We need 400 ml of water for one pack of noodles."], "answer": [true, false, true], "explains": ["Benar. Langkah 1: \"boil 400 ml of water in a pan\".", "Salah. Air yang dibutuhkan 400 ml, bukan 800 ml.", "Benar. Teks memakai 400 ml air untuk 1 bungkus mi."], "explain": "Jumlah air yang dibutuhkan: 400 ml (langkah 1)."},
+      {"no": 37, "bab": 10, "type": "bs", "stimulus": "How to Cook Instant Noodles\nGoal: To cook delicious instant noodles.\nIngredients: 1 pack of instant noodles, 400 ml of water, some vegetables, 1 pack of seasoning, some fried shallots.\nSteps:\n1. First, boil 400 ml of water in a pan.\n2. Next, put the noodles into the boiling water.\n3. Cook the noodles for three minutes.\n4. Then, add the vegetables in the last minute of cooking.\n5. After that, pour the seasoning into a bowl.\n6. Put the noodles into the bowl and stir them well with the seasoning.\n7. Finally, add some fried shallots on top and serve the noodles while they are hot.", "q": "Read the text about cooking instant noodles. Decide whether each statement is True (Benar) or False (Salah) about the cooking time!", "statements": ["We cook the noodles for five minutes.", "We cook the noodles for three minutes.", "The noodles are ready after three minutes of cooking."], "answer": [false, true, true], "explains": ["Salah. Mi dimasak tiga menit, bukan lima menit.", "Benar. Langkah 3: \"Cook the noodles for three minutes.\"", "Benar. Setelah tiga menit, mi sudah matang dan siap dicampur bumbu."], "explain": "Lama memasak mi: tiga menit (langkah 3)."},
+      {"no": 38, "bab": 10, "type": "bs", "stimulus": "How to Cook Instant Noodles\nGoal: To cook delicious instant noodles.\nIngredients: 1 pack of instant noodles, 400 ml of water, some vegetables, 1 pack of seasoning, some fried shallots.\nSteps:\n1. First, boil 400 ml of water in a pan.\n2. Next, put the noodles into the boiling water.\n3. Cook the noodles for three minutes.\n4. Then, add the vegetables in the last minute of cooking.\n5. After that, pour the seasoning into a bowl.\n6. Put the noodles into the bowl and stir them well with the seasoning.\n7. Finally, add some fried shallots on top and serve the noodles while they are hot.", "q": "Read the text about cooking instant noodles. Decide whether each statement is True (Benar) or False (Salah) about when to add the vegetables!", "statements": ["We add the vegetables in the last minute of cooking.", "We add the vegetables before we boil the water.", "We add the vegetables together with the noodles at the start."], "answer": [true, false, false], "explains": ["Benar. Langkah 4: \"add the vegetables in the last minute of cooking\".", "Salah. Sayuran ditambahkan saat mi hampir matang, bukan sebelum air mendidih.", "Salah. Sayuran ditambahkan pada menit terakhir, bukan bersamaan dengan mi di awal."], "explain": "Sayuran ditambahkan pada menit terakhir memasak (langkah 4)."},
+      {"no": 39, "bab": 10, "type": "bs", "stimulus": "How to Cook Instant Noodles\nGoal: To cook delicious instant noodles.\nIngredients: 1 pack of instant noodles, 400 ml of water, some vegetables, 1 pack of seasoning, some fried shallots.\nSteps:\n1. First, boil 400 ml of water in a pan.\n2. Next, put the noodles into the boiling water.\n3. Cook the noodles for three minutes.\n4. Then, add the vegetables in the last minute of cooking.\n5. After that, pour the seasoning into a bowl.\n6. Put the noodles into the bowl and stir them well with the seasoning.\n7. Finally, add some fried shallots on top and serve the noodles while they are hot.", "q": "Read the text about cooking instant noodles. Decide whether each statement is True (Benar) or False (Salah) about how to use the seasoning!", "statements": ["We pour the seasoning into a bowl.", "We stir the noodles well with the seasoning.", "We pour the seasoning into the boiling water."], "answer": [true, true, false], "explains": ["Benar. Langkah 5: \"pour the seasoning into a bowl\".", "Benar. Langkah 6: \"stir them well with the seasoning\".", "Salah. Bumbu dituangkan ke mangkuk, bukan ke air mendidih."], "explain": "Bumbu dituangkan ke mangkuk, lalu mi diaduk bersama bumbu di mangkuk (langkah 5–6)."},
+      {"no": 40, "bab": 10, "type": "bs", "stimulus": "How to Cook Instant Noodles\nGoal: To cook delicious instant noodles.\nIngredients: 1 pack of instant noodles, 400 ml of water, some vegetables, 1 pack of seasoning, some fried shallots.\nSteps:\n1. First, boil 400 ml of water in a pan.\n2. Next, put the noodles into the boiling water.\n3. Cook the noodles for three minutes.\n4. Then, add the vegetables in the last minute of cooking.\n5. After that, pour the seasoning into a bowl.\n6. Put the noodles into the bowl and stir them well with the seasoning.\n7. Finally, add some fried shallots on top and serve the noodles while they are hot.", "q": "Read the text about cooking instant noodles. Decide whether each statement is True (Benar) or False (Salah) about the last step before serving!", "statements": ["We add the fried shallots after we serve the noodles.", "The last step before serving is adding fried shallots on top.", "We serve the noodles cold."], "answer": [false, true, false], "explains": ["Salah. Bawang goreng ditambahkan sebelum disajikan, bukan sesudahnya.", "Benar. Langkah 7: \"add some fried shallots on top and serve the noodles while they are hot\".", "Salah. Mi disajikan selagi panas (\"while they are hot\"), bukan dingin."], "explain": "Langkah terakhir sebelum penyajian: menambahkan bawang goreng di atas mi, lalu sajikan selagi panas (langkah 7)."}
+    ];
+    var BAB_NAMES = {"1": "Bab 1 • How to Make Iced Matcha Latte", "2": "Bab 2 • How to Make Brown Sugar Syrup", "3": "Bab 3 • How to Make a Strawberry Milkshake", "4": "Bab 4 • How to Make Garlic Bread", "5": "Bab 5 • How to Make Sushi", "6": "Bab 6 • How to Make Banana Lumpia", "7": "Bab 7 • Keeping Clean and Healthy", "8": "Bab 8 • How to Use an Application", "9": "Bab 9 • Language of Procedure Texts", "10": "Bab 10 • How to Cook Instant Noodles"};
+    var TYPE_NAMES = {pg:"Pilihan Ganda",bs:"Benar / Salah"};
+    var TYPE_SCORE = {pg:1,bs:3};
+    var TOTAL_SKOR_MAKS = 50;
+    function byNo(n){ for(var i=0;i<QUESTIONS.length;i++){ if(QUESTIONS[i].no===n) return QUESTIONS[i]; } return null; }
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function nl2br(s){ return esc(s).replace(/\n/g,"<br>"); }
+    /* Penanda tebal/miring dari sumber diubah menjadi <b>/<i> SETELAH esc(),
+       jadi tidak ada tag mentah di dalam string soal. */
+    function supParen(s){ var o="",i=0; while(i<s.length){ if(s[i]==="^"&&s[i+1]==="("){ var d=0,j=i+1; while(j<s.length){ if(s[j]==="(")d++; else if(s[j]===")"){ d--; if(d===0)break; } j++; } if(d===0){ o+="<sup>"+s.slice(i+2,j)+"</sup>"; i=j+1; continue; } } o+=s[i]; i++; } return o; }
+    function fmt(s){ return supParen(esc(s)).replace(/\[\[b\]\]/g,"<b>").replace(/\[\[\/b\]\]/g,"</b>").replace(/\[\[i\]\]/g,"<i>").replace(/\[\[\/i\]\]/g,"</i>").replace(/\^\[\[(frac:[^\]]+|sqrt:[^\]]+)\]\]/g,"<sup>[[$1]]</sup>").replace(/\^([−\-]?[0-9]+)/g,"<sup>$1</sup>").replace(/\^([−\-]?[a-zA-Z])/g,"<sup>$1</sup>").replace(/\[\[frac:([^\]:]+):([^\]]+)\]\]/g,"<span class=\"frac\"><span class=\"fnum\">$1</span><span class=\"fden\">$2</span></span>").replace(/\[\[sqrt:([^\]]+)\]\]/g,"<span class=\"sqrt\"><span class=\"srad\">√</span><span class=\"sbody\">$1</span></span>"); }
+    function qImg(q){ return (q && q.img) ? '<div class="qimg"><img src="'+q.img+'" alt="Diagram soal nomor '+q.no+'"></div>' : ''; }
+    function fmtBr(s){ return fmt(s).replace(/\n/g,"<br>"); }
+    function optText(q,op){ return q.optionsHtml ? op : fmt(op); }
+    function norm(s){ return String(s==null?"":s).toLowerCase().trim().replace(/\s+/g," ").replace(/[.?!]+$/,""); }
+
+    /* =============== NAMA PEMILIK PAKET (gerbang akses) =============== */
+    var OWNER_KEY = "paket-asas-ing8-nama";
+    var ownerName = "";
+    try{ ownerName = String(sessionStorage.getItem(OWNER_KEY) || "").trim().replace(/\s+/g, " ").toUpperCase(); }catch(e){ ownerName = ""; }
+    function saveOwnerName(n){ ownerName = String(n == null ? "" : n).trim().replace(/\s+/g, " ").toUpperCase(); try{ sessionStorage.setItem(OWNER_KEY, ownerName); }catch(e){} }
+    function forceUpperInput(el){
+      if(!el) return;
+      var applyUpper = function(){
+        var v = el.value, u = String(v == null ? "" : v).toUpperCase();
+        if(v !== u){
+          var s = el.selectionStart, en = el.selectionEnd;
+          el.value = u;
+          try{ if(s != null && en != null) el.setSelectionRange(s, en); }catch(e){}
+        }
+      };
+      el.addEventListener("input", applyUpper);
+      el.addEventListener("change", applyUpper);
+      el.addEventListener("blur", applyUpper);
+    }
+    function refreshOwnerUI(){
+      var on = document.getElementById("owner-name"); if(on) on.textContent = ownerName || "—";
+      var hv = document.getElementById("hasil-nama-val"); if(hv) hv.textContent = ownerName || "—";
+      var rp = document.getElementById("ringkasan-print-nama"); if(rp) rp.textContent = "Nama: " + (ownerName || "—") + "  •  Paket PSAS Bahasa Inggris Kelas VIII — Ringkasan Materi";
+    }
+    function isianBenar(q,val){ var v=norm(val); if(!v) return false; for(var i=0;i<q.accept.length;i++){ if(norm(q.accept[i])===v) return true; } return false; }
+    function sameSet(a,b){ if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length) return false; var x=a.slice().sort(), y=b.slice().sort(); for(var i=0;i<x.length;i++){ if(x[i]!==y[i]) return false; } return true; }
+    function isAnswered(q){
+      var a=sim.answers[q.no];
+      if(q.type==="pg") return typeof a==="number";
+      if(q.type==="mcma") return Array.isArray(a)&&a.length>0;
+      if(q.type==="bs") return Array.isArray(a)&&a.length===3&&a[0]!==null&&a[0]!==undefined&&a[1]!==null&&a[1]!==undefined&&a[2]!==null&&a[2]!==undefined;
+      if(q.type==="uraian") return typeof a==="string"&&a.trim()!=="";
+      if(q.type==="isian") return typeof a==="string"&&a.trim()!=="";
+      return a!==undefined&&a!==null&&String(a).trim()!=="";
+    }
+
+    /* =============== NAVIGASI =============== */
+    var VIEWS = ["home","ringkasan","kisi","latihan","simulasi","hasil"];
+    function showView(name){
+      for(var i=0;i<VIEWS.length;i++){
+        document.getElementById("view-"+VIEWS[i]).classList.toggle("active", VIEWS[i]===name);
+      }
+      var btns = document.querySelectorAll(".navbtn");
+      for(var j=0;j<btns.length;j++){ btns[j].classList.toggle("active", btns[j].getAttribute("data-nav")===name); }
+      window.scrollTo(0,0);
+    }
+    var navBtns = document.querySelectorAll("[data-nav]");
+    for(var nb=0; nb<navBtns.length; nb++){ navBtns[nb].addEventListener("click", function(){ showView(this.getAttribute("data-nav")); }); }
+    var goBtns = document.querySelectorAll("[data-go]");
+    for(var gb=0; gb<goBtns.length; gb++){ goBtns[gb].addEventListener("click", function(){ showView(this.getAttribute("data-go")); }); }
+    function printWithMode(mode){
+      if(typeof renderPrintAreas === "function"){ renderPrintAreas(); }
+      refreshOwnerUI();
+      document.body.setAttribute("data-print", mode);
+      setTimeout(function(){ window.print(); }, 60);
+    }
+    window.addEventListener("afterprint", function(){ document.body.removeAttribute("data-print"); });
+    document.getElementById("btn-print").addEventListener("click", function(){ printWithMode("ringkasan"); });
+
+    function renderPrintAreas(){
+      /* --- Lembar Soal (tanpa kunci & tanpa pembahasan) --- */
+      var sh = '<div class="p-head"><h1>Paket PSAS Bahasa Inggris Kelas VIII — Latihan Soal</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Jumlah soal: 40 (PG No. 1–35 • Benar/Salah No. 36–40) • Skor maksimal: 50</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>'
+        + '<div class="p-petunjuk"><b>Petunjuk:</b> Bacalah setiap soal dengan teliti. Untuk Pilihan Ganda, beri tanda silang (×) pada huruf jawaban yang paling tepat. Untuk Benar/Salah, lingkari B atau S pada tiap pernyataan.</div>';
+      var lastBabS = 0;
+      var sortedS = QUESTIONS.slice().sort(function(a,b){ return a.no-b.no; });
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabS){ lastBabS=q.bab; sh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        sh += '<div class="pq">';
+        if(q.stimulus){ sh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        sh += qImg(q)+'<span class="pq-no">'+q.no+'. </span><span style="font-weight:600">'+fmt(q.q)+'</span>';
+        if(q.type==="pg"){
+          sh += '<ul class="pq-opts">';
+          q.options.forEach(function(op,i){ sh += '<li><b>'+"ABCD"[i]+'.</b> '+optText(q,op)+'</li>'; });
+          sh += '</ul>';        } else if(q.type==="mcma"){
+          sh += '<ul class="pq-opts">';
+          q.options.forEach(function(op,i){ sh += '<li><b>'+"ABCDE"[i]+'.</b> '+optText(q,op)+'</li>'; });
+          sh += '</ul>';
+        } else if(q.type==="bs"){
+          q.statements.forEach(function(st,i){
+            sh += '<div style="margin:4px 0">'+(i+1)+'. '+fmt(st)+' &nbsp; ☐ Benar &nbsp; ☐ Salah</div>';
+          });
+        } else if(q.type==="isian"){
+          sh += '<div class="pq-blank"></div>';
+        } else {
+          sh += '<div class="pq-lines"><i></i><i></i><i></i><i></i><i></i></div>';
+        }
+        sh += '</div>';
+      });
+      sh += '<p style="text-align:center;font-weight:700;margin-top:20px">— Selamat mengerjakan, semoga berhasil! —</p>';
+      document.getElementById("print-soal").innerHTML = sh;
+
+      /* --- Kunci & Pembahasan (untuk guru / orang tua) --- */
+      var kh = '<div class="p-head"><h1>Paket PSAS Bahasa Inggris Kelas VIII — Kunci &amp; Pembahasan</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Pegangan guru / orang tua — kunci jawaban dan pembahasan 40 soal latihan</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>';
+      var lastBabK = 0;
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabK){ lastBabK=q.bab; kh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        kh += '<div class="pk-item"><h4>No. '+q.no+' • '+TYPE_NAMES[q.type]+' • Skor '+TYPE_SCORE[q.type]+'</h4>';
+        if(q.stimulus){ kh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        kh += qImg(q)+'<div style="font-weight:600">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+"ABCD"[q.answer]+'. '+optText(q,q.options[q.answer])+'</div>';        } else if(q.type==="mcma"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+q.answer.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ")+' (2 poin bila semua pilihan benar)</div>';
+        } else if(q.type==="bs"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+q.answer.map(function(v,i){ return (i+1)+". "+(v?"Benar":"Salah"); }).join("; ")+' (1 poin per pernyataan benar)</div>';
+          q.explains.forEach(function(ex,i){
+            kh += '<p class="pk-exp"><b>Pernyataan '+(i+1)+':</b> '+fmt(ex)+'</p>';
+          });
+        } else if(q.type==="isian"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+fmt(q.model)+'</div>';
+        } else {
+          kh += '<div class="pk-ans">Jawaban Model:</div><div class="pk-model">'+fmt(q.model)+'</div>'
+            + '<p class="pk-exp"><b>Aturan Skor:</b> '+fmt(q.rubrik||"")+'</p>';
+        }
+        kh += '<p class="pk-exp"><b>Pembahasan:</b> '+fmt(q.explain)+'</p></div>';
+      });
+      document.getElementById("print-kunci").innerHTML = kh;
+    }
+    renderPrintAreas();
+
+    /* =============== GERBANG NAMA TERVERIFIKASI =============== */
+    function isBackendReady(){ return !!(APPS_SCRIPT_URL && String(APPS_SCRIPT_URL).trim() !== ""); }
+    function normalizeName(s){ return String(s == null ? "" : s).toLowerCase().trim().replace(/\s+/g, " "); }
+    function showGateError(msg){
+      var err = document.getElementById("gate-error");
+      err.textContent = msg; err.classList.add("show");
+    }
+    function hideGateError(){ document.getElementById("gate-error").classList.remove("show"); }
+    function refreshGateSystemMsg(){
+      var el = document.getElementById("gate-system-msg");
+      var btn = document.getElementById("btn-buka-paket");
+      if(!isBackendReady()){
+        el.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        el.classList.add("show");
+        if(btn){ btn.disabled = true; }
+      } else {
+        el.textContent = ""; el.classList.remove("show");
+        if(btn){ btn.disabled = false; }
+      }
+    }
+    function unlockPackage(){
+      document.getElementById("gate").classList.add("hidden");
+      document.body.classList.remove("locked");
+      document.getElementById("owner-bar").classList.remove("hidden");
+      refreshOwnerUI();
+      renderPrintAreas();
+    }
+    function lockPackage(){
+      var inp = document.getElementById("gate-nama");
+      inp.value = ownerName || "";
+      hideGateError();
+      refreshGateSystemMsg();
+      document.getElementById("gate").classList.remove("hidden");
+      document.body.classList.add("locked");
+      setTimeout(function(){ inp.focus(); inp.select(); }, 60);
+      window.scrollTo(0,0);
+    }
+    document.getElementById("gate-form").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var raw = document.getElementById("gate-nama").value;
+      var displayName = String(raw || "").trim().replace(/\s+/g, " ").toUpperCase();
+      document.getElementById("gate-nama").value = displayName;
+      if(!isBackendReady()){
+        showGateError("Sistem pemeriksaan nama belum dipasang. Hubungi penjual.");
+        var sm = document.getElementById("gate-system-msg");
+        sm.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual."; sm.classList.add("show");
+        return;
+      }
+      if(!displayName){
+        showGateError("Nama lengkap wajib diisi.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      if(displayName.length < 3){
+        showGateError("Nama lengkap minimal 3 huruf.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      hideGateError();
+      var btn = document.getElementById("btn-buka-paket");
+      var labelAsli = btn.textContent;
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa nama…";
+      var namaNorm = normalizeName(displayName);
+      var url = APPS_SCRIPT_URL + "?action=check&nama=" + encodeURIComponent(namaNorm) + "&mapel=" + encodeURIComponent(MAPEL_ID);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = labelAsli;
+          if(data && data.allowed){
+            saveOwnerName(displayName);
+            unlockPackage();
+          } else {
+            showGateError("Nama belum terdaftar. Silakan hubungi penjual.");
+            document.getElementById("gate-nama").focus();
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = labelAsli;
+          showGateError("Tidak bisa memeriksa nama. Periksa internet Anda lalu coba lagi.");
+        });
+    });
+    forceUpperInput(document.getElementById("gate-nama"));
+    forceUpperInput(document.getElementById("admin-new-nama"));
+    forceUpperInput(document.getElementById("admin-new-ket"));
+    forceUpperInput(document.getElementById("sim-nama"));
+    document.getElementById("gate-nama").addEventListener("input", function(){
+      hideGateError();
+    });
+    document.getElementById("btn-ganti-nama").addEventListener("click", lockPackage);
+    refreshGateSystemMsg();
+    if(isBackendReady() && ownerName && ownerName.length >= 3){ unlockPackage(); } else { refreshOwnerUI(); if(!isBackendReady()){ refreshGateSystemMsg(); } }
+
+    /* =============== PANEL ADMIN =============== */
+    var adminPin = "";
+    function setAdminMsg(id, msg, kind){
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(!msg){ el.textContent = ""; el.className = "admin-msg"; return; }
+      el.textContent = msg; el.className = "admin-msg show " + (kind || "info");
+    }
+    function renderAdminList(rows){
+      var host = document.getElementById("admin-list");
+      if(!rows || rows.length === 0){
+        host.innerHTML = '<div class="admin-empty">Belum ada nama pembeli terdaftar.</div>';
+        return;
+      }
+      var html = "";
+      rows.forEach(function(r){
+        var meta = [];
+        if(r.mapel) meta.push("Mapel: " + (r.mapel === "semua" ? "Semua Mapel" : (r.mapel === MAPEL_ID ? MAPEL_LABEL : esc(r.mapel))));
+        if(r.tanggal) meta.push(esc(r.tanggal));
+        if(r.ket) meta.push(esc(r.ket));
+        html += '<div class="admin-row"><div class="info"><b>' + esc(String(r.nama || "").toUpperCase()) + '</b>'
+          + (meta.length ? '<span>' + meta.join(" • ") + '</span>' : '')
+          + '</div><button type="button" class="btn-hapus" data-admin-remove="' + esc(String(r.row)) + '">Hapus</button></div>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-admin-remove]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var row = b.getAttribute("data-admin-remove");
+          removeBuyer(row, b);
+        });
+      });
+    }
+    function loadAdminList(){
+      if(!isBackendReady()){ setAdminMsg("admin-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return Promise.resolve(); }
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(adminPin);
+      return fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(!data || !data.ok){ throw new Error("pin"); }
+          renderAdminList(data.rows || []);
+        });
+    }
+    function postAdmin(payload){
+      return fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json(); });
+    }
+    function addBuyer(){
+      var namaEl = document.getElementById("admin-new-nama");
+      var ketEl = document.getElementById("admin-new-ket");
+      var mapelEl = document.getElementById("admin-new-mapel");
+      var nama = namaEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      var ket = ketEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      namaEl.value = nama; ketEl.value = ket;
+      var mapel = mapelEl ? mapelEl.value : MAPEL_ID;
+      if(!nama){ setAdminMsg("admin-msg", "Nama pembeli baru wajib diisi.", "err"); namaEl.focus(); return; }
+      var btn = document.getElementById("btn-admin-add");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan…";
+      postAdmin({ action: "add", pin: adminPin, nama: nama, ket: ket, mapel: mapel })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil ditambahkan.", "ok");
+            namaEl.value = ""; ketEl.value = "";
+            if(mapelEl) mapelEl.value = MAPEL_ID;
+            return loadAdminList();
+          } else {
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menambahkan nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function removeBuyer(row, btnEl){
+      if(btnEl){ btnEl.disabled = true; btnEl.textContent = "…"; }
+      postAdmin({ action: "remove", pin: adminPin, row: isNaN(+row) ? row : +row })
+        .then(function(data){
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil dihapus.", "ok");
+            return loadAdminList();
+          } else {
+            if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menghapus nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function openAdmin(){
+      var modal = document.getElementById("modal-admin");
+      modal.classList.add("show");
+      setAdminMsg("admin-login-msg", "", "");
+      setAdminMsg("admin-msg", "", "");
+      var sys = document.getElementById("admin-system-msg");
+      if(!isBackendReady()){
+        sys.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        sys.className = "admin-msg show err";
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        return;
+      }
+      sys.textContent = ""; sys.className = "admin-msg";
+      if(adminPin){
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.remove("hidden");
+        loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+      } else {
+        document.getElementById("admin-login").classList.remove("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        setTimeout(function(){ document.getElementById("admin-pin").focus(); }, 60);
+      }
+    }
+    function closeAdmin(){ document.getElementById("modal-admin").classList.remove("show"); }
+    document.getElementById("btn-admin-open").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-open-gate").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-close").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-done").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-login").addEventListener("click", function(){
+      var pin = document.getElementById("admin-pin").value;
+      if(!isBackendReady()){ setAdminMsg("admin-login-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return; }
+      if(!pin){ setAdminMsg("admin-login-msg", "PIN wajib diisi.", "err"); return; }
+      var btn = document.getElementById("btn-admin-login");
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa…";
+      setAdminMsg("admin-login-msg", "", "");
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(pin);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "Masuk";
+          if(data && data.ok){
+            adminPin = pin;
+            document.getElementById("admin-pin").value = "";
+            document.getElementById("admin-login").classList.add("hidden");
+            document.getElementById("admin-content").classList.remove("hidden");
+            setAdminMsg("admin-msg", "", "");
+            renderAdminList(data.rows || []);
+          } else {
+            setAdminMsg("admin-login-msg", "PIN salah.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "Masuk";
+          setAdminMsg("admin-login-msg", "Tidak bisa memeriksa PIN. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    });
+    document.getElementById("admin-pin").addEventListener("keydown", function(ev){
+      if(ev.key === "Enter"){ ev.preventDefault(); document.getElementById("btn-admin-login").click(); }
+    });
+    document.getElementById("btn-admin-add").addEventListener("click", addBuyer);
+    document.getElementById("btn-admin-refresh").addEventListener("click", function(){
+      setAdminMsg("admin-msg", "", "");
+      loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+    });
+
+    var btnPS = document.getElementById("btn-print-soal");
+    if(btnPS){ btnPS.addEventListener("click", function(){ printWithMode("soal"); }); }
+    var btnPK = document.getElementById("btn-print-kunci");
+    if(btnPK){ btnPK.addEventListener("click", function(){ printWithMode("kunci"); }); }
+
+    function qHeadHtml(q){
+      return '<div class="qhead"><span class="qno">No. '+q.no+'</span>'
+        +'<span class="qtype '+q.type+'">'+TYPE_NAMES[q.type]+'</span>'
+        +'<span class="qtype">'+BAB_NAMES[q.bab]+'</span>'
+        +'<span class="qskor">Skor: '+TYPE_SCORE[q.type]+'</span></div>';
+    }
+
+    /* =============== LATIHAN SOAL =============== */
+    function renderLatihan(){
+      var host = document.getElementById("latihan-list");
+      var html = "", lastBab = 0;
+      var order = [];
+      QUESTIONS.forEach(function(q){ order.push(q); });
+      order.sort(function(a,b){ if(a.bab!==b.bab) return a.bab-b.bab; return a.no-b.no; });
+      order.forEach(function(q){
+        if(q.bab!==lastBab){ lastBab=q.bab; html += '<h3 style="margin:26px 0 4px;font-size:22px">'+BAB_NAMES[q.bab]+'</h3>'; }
+        html += '<div class="qcard" id="lat-'+q.no+'">'+qHeadHtml(q);
+        if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        html += qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          html += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            html += '<button class="opt" data-lat-pg="'+q.no+'" data-idx="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+          });
+          html += '</div><div class="explain" id="lat-ex-'+q.no+'"></div>';        } else if(q.type==="mcma"){
+          html += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            html += '<button class="opt" data-lat-mcma="'+q.no+'" data-idx="'+i+'"><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+'</button>';
+          });
+          html += '</div><p style="color:var(--muted2);font-weight:600;margin:8px 0 0">Pilih semua jawaban yang benar, lalu tekan Periksa.</p>'
+            +'<div style="margin-top:10px"><button class="btn small" data-lat-mcma-check="'+q.no+'">✔ Periksa</button></div>'
+            +'<div class="explain" id="lat-ex-'+q.no+'"></div>';
+        } else if(q.type==="bs"){
+          html += '<div class="bs-wrap">';
+          q.statements.forEach(function(st,i){
+            html += '<div class="bs-row" data-bs-row="'+q.no+'-'+i+'"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+              +'<div class="bs-btns"><button class="opt bs-btn" data-lat-bs="'+q.no+'" data-idx="'+i+'" data-val="true">✔ Benar</button>'
+              +'<button class="opt bs-btn" data-lat-bs="'+q.no+'" data-idx="'+i+'" data-val="false">✖ Salah</button></div>'
+              +'<div class="explain bs-ex" id="lat-bs-ex-'+q.no+'-'+i+'"></div></div>';
+          });
+          html += '</div>';
+        } else if(q.type==="isian"){
+          html += '<div class="fillin"><input type="text" id="lat-in-'+q.no+'" placeholder="Tulis jawabanmu di sini…" autocomplete="off">'
+            +'<button class="btn small" data-lat-check="'+q.no+'">✔ Periksa</button></div>'
+            +'<div class="explain" id="lat-ex-'+q.no+'"></div>';
+        } else {
+          html += '<textarea class="essay" placeholder="Tulis jawabanmu di sini…"></textarea>'
+            +'<div style="margin-top:10px"><button class="btn small ghost" data-lat-model="'+q.no+'">👀 Lihat Contoh Jawaban</button></div>'
+            +'<div class="modelans" id="lat-model-'+q.no+'"><h4>Contoh Jawaban:</h4>'+fmtBr(q.model)
+            +'<h4 style="margin-top:10px">Aturan Skor:</h4>'+fmt(q.rubrik)
+            +'<h4 style="margin-top:10px">Pembahasan:</h4>'+fmt(q.explain)+'</div>';
+        }
+        html += '</div>';
+      });
+      host.innerHTML = html;
+
+      var pgBtns = host.querySelectorAll("[data-lat-pg]");
+      pgBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-pg"), idx = +btn.getAttribute("data-idx"), q = byNo(no);
+          var card = document.getElementById("lat-"+no);
+          var opts = card.querySelectorAll(".opt");
+          opts.forEach(function(o,i){ o.disabled = true; o.classList.toggle("benar", i===q.answer); o.classList.remove("sel"); });
+          if(idx!==q.answer){ btn.classList.add("salah"); }
+          var ex = document.getElementById("lat-ex-"+no);
+          ex.className = "explain show " + (idx===q.answer ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(idx===q.answer ? "🎉 Benar! Kerja bagus." : "Belum tepat. Jawaban yang benar: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      host.querySelectorAll("[data-lat-mcma]").forEach(function(btn){
+        btn.addEventListener("click", function(){ btn.classList.toggle("sel"); });
+      });
+      host.querySelectorAll("[data-lat-mcma-check]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-mcma-check"), q = byNo(no);
+          var card = document.getElementById("lat-"+no);
+          var picked = [];
+          card.querySelectorAll("[data-lat-mcma]").forEach(function(o){ if(o.classList.contains("sel")) picked.push(+o.getAttribute("data-idx")); });
+          var ok = sameSet(picked, q.answer);
+          card.querySelectorAll("[data-lat-mcma]").forEach(function(o){
+            var i = +o.getAttribute("data-idx");
+            o.disabled = true;
+            if(q.answer.indexOf(i)>=0) o.classList.add("benar");
+            else if(o.classList.contains("sel")) o.classList.add("salah");
+            o.classList.remove("sel");
+          });
+          btn.disabled = true;
+          var ex = document.getElementById("lat-ex-"+no);
+          ex.className = "explain show " + (ok ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(ok ? "🎉 Benar! Semua jawaban tepat." : "Belum tepat. Jawaban yang benar: "+q.answer.map(function(i){ return "ABCDE"[i]; }).join(", ")+".")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      host.querySelectorAll("[data-lat-bs]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-bs"), i = +btn.getAttribute("data-idx"), q = byNo(no);
+          var val = btn.getAttribute("data-val")==="true";
+          var card = document.getElementById("lat-"+no);
+          var row = card.querySelector('[data-bs-row="'+no+'-'+i+'"]');
+          row.querySelectorAll("[data-lat-bs]").forEach(function(o){ o.disabled = true; });
+          var benar = val===q.answer[i];
+          if(benar) btn.classList.add("benar"); else btn.classList.add("salah");
+          var ex = document.getElementById("lat-bs-ex-"+no+"-"+i);
+          ex.className = "explain bs-ex show " + (benar ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(benar ? "🎉 Benar!" : "Belum tepat. Jawaban yang benar: "+(q.answer[i]?"Benar":"Salah")+".")+'</span><br>'+fmt(q.explains[i]);
+        });
+      });
+      var chkBtns = host.querySelectorAll("[data-lat-check]");
+      chkBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-check"), q = byNo(no);
+          var val = document.getElementById("lat-in-"+no).value;
+          var ex = document.getElementById("lat-ex-"+no);
+          if(!norm(val)){ ex.className="explain show info"; ex.innerHTML='<span class="verdict">Isi dulu jawabanmu ya!</span>'; return; }
+          var ok = isianBenar(q,val);
+          ex.className = "explain show " + (ok ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(ok ? "🎉 Benar! Hebat." : "Belum tepat. Jawaban yang benar: <b>"+fmt(q.model)+"</b>.")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      var mdlBtns = host.querySelectorAll("[data-lat-model]");
+      mdlBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-model");
+          var box = document.getElementById("lat-model-"+no);
+          var show = box.classList.toggle("show");
+          btn.textContent = show ? "🙈 Sembunyikan Contoh Jawaban" : "👀 Lihat Contoh Jawaban";
+        });
+      });
+    }
+    renderLatihan();
+
+    /* =============== KISI-KISI (sesuai berkas kisi-kisi PSAS) =============== */
+    var KISI = [{"bab": 1, "rows": [["Peserta didik dapat menentukan tujuan teks prosedur (minuman matcha).", "PG", 1, 1], ["Peserta didik dapat menentukan langkah yang dilakukan setelah menambahkan air hangat dan gula.", "PG", 2, 1], ["Peserta didik dapat menjelaskan tujuan mengaduk campuran matcha.", "PG", 3, 1]]}, {"bab": 2, "rows": [["Peserta didik dapat menentukan tujuan utama teks (sirup gula merah).", "PG", 4, 1], ["Peserta didik dapat mengidentifikasi bahan untuk membuat sirup gula merah.", "PG", 5, 1], ["Peserta didik dapat menentukan langkah setelah menuangkan sirup ke gelas.", "PG", 6, 1]]}, {"bab": 3, "rows": [["Peserta didik dapat menentukan topik teks prosedur (stroberi).", "PG", 7, 1], ["Peserta didik dapat menentukan kegiatan yang dilakukan sebelum memotong stroberi.", "PG", 8, 1], ["Peserta didik dapat menentukan rujukan kata ganti \"them\" dalam teks.", "PG", 9, 1]]}, {"bab": 4, "rows": [["Peserta didik dapat menentukan tujuan teks prosedur (roti).", "PG", 10, 1], ["Peserta didik dapat mengidentifikasi bahan yang digunakan sebagai isian roti.", "PG", 11, 1], ["Peserta didik dapat menjelaskan tujuan mengoleskan campuran bawang putih pada roti.", "PG", 12, 1]]}, {"bab": 5, "rows": [["Peserta didik dapat menentukan pokok bahasan teks (sushi).", "PG", 13, 1], ["Peserta didik dapat menentukan langkah setelah mengoleskan nasi di atas rumput laut.", "PG", 14, 1], ["Peserta didik dapat mengidentifikasi keterangan cara (adverb of manner) dalam teks.", "PG", 15, 1]]}, {"bab": 6, "rows": [["Peserta didik dapat menentukan tujuan teks prosedur (lumpia pisang).", "PG", 16, 1], ["Peserta didik dapat menentukan langkah sebelum meletakkan pisang di atas kulit lumpia.", "PG", 17, 1], ["Peserta didik dapat menjelaskan alasan membiarkan lumpia dingin sebelum disajikan.", "PG", 18, 1]]}, {"bab": 7, "rows": [["Peserta didik dapat menentukan tujuan teks tentang menjaga kebersihan diri.", "PG", 19, 1], ["Peserta didik dapat menemukan informasi tentang waktu menyikat gigi.", "PG", 20, 1], ["Peserta didik dapat menyimpulkan manfaat kebiasaan hidup bersih berdasarkan teks.", "PG", 21, 1], ["Peserta didik dapat menentukan alasan menjaga kebersihan sekolah.", "PG", 22, 1], ["Peserta didik dapat menentukan tindakan yang harus dilakukan setelah belajar.", "PG", 23, 1], ["Peserta didik dapat mengidentifikasi tindakan yang tidak dianjurkan dalam menjaga kebersihan sekolah.", "PG", 24, 1]]}, {"bab": 8, "rows": [["Peserta didik dapat menentukan fungsi sosial teks petunjuk penggunaan aplikasi.", "PG", 25, 1], ["Peserta didik dapat menentukan tombol yang harus ditekan setelah memilih video atau foto.", "PG", 26, 1], ["Peserta didik dapat menjelaskan fungsi fitur Export.", "PG", 27, 1], ["Peserta didik dapat mengidentifikasi hasil karya yang dapat dibuat menggunakan Canva.", "PG", 28, 1], ["Peserta didik dapat menentukan langkah setelah memilih jenis desain.", "PG", 29, 1], ["Peserta didik dapat menentukan arti kata \"download\" berdasarkan konteks.", "PG", 30, 1]]}, {"bab": 9, "rows": [["Peserta didik dapat mengidentifikasi kalimat perintah (imperative sentence) dalam teks prosedur.", "PG", 31, 1], ["Peserta didik dapat mengidentifikasi kata kerja tindakan (action verb) dalam kalimat.", "PG", 32, 1], ["Peserta didik dapat menentukan fungsi kata \"Finally\" dalam teks.", "PG", 33, 1], ["Peserta didik dapat mengidentifikasi kata keterangan cara (adverb of manner) dalam teks.", "PG", 34, 1], ["Peserta didik dapat menganalisis fungsi kata \"Wait\" dan \"patiently\" dalam kalimat.", "PG", 35, 1]]}, {"bab": 10, "rows": [["Peserta didik dapat menentukan benar atau salah informasi tentang jumlah air yang dibutuhkan.", "B/S", 36, 3], ["Peserta didik dapat menentukan benar atau salah informasi tentang lama waktu memasak mi.", "B/S", 37, 3], ["Peserta didik dapat menentukan benar atau salah informasi tentang waktu menambahkan sayuran.", "B/S", 38, 3], ["Peserta didik dapat menentukan benar atau salah informasi tentang cara menggunakan bumbu.", "B/S", 39, 3], ["Peserta didik dapat menentukan benar atau salah informasi tentang langkah terakhir sebelum penyajian.", "B/S", 40, 3]]}];
+    function renderKisi(){
+      var html = '<table class="kisi"><thead><tr><th>Bab</th><th>Uraian Materi</th><th>Bentuk Soal</th><th>No. Soal</th><th>Skor</th></tr></thead><tbody>';
+      KISI.forEach(function(g){
+        html += '<tr class="kisi-bab"><td colspan="5">'+esc(BAB_NAMES[g.bab])+'</td></tr>';
+        g.rows.forEach(function(r){
+          html += '<tr><td data-l="Bab">'+esc(BAB_NAMES[g.bab].split("•")[1].trim())+'</td>'
+            + '<td data-l="Uraian Materi">'+fmt(r[0])+'</td>'
+            + '<td class="c" data-l="Bentuk Soal">'+esc(r[1])+'</td>'
+            + '<td class="c" data-l="No. Soal">'+r[2]+'</td>'
+            + '<td class="c" data-l="Skor">'+r[3]+'</td></tr>';
+        });
+      });
+      html += '<tr class="kisi-total"><td colspan="2">Total Skor: PG 35 × 1 + B/S 5 × 3</td><td class="c" colspan="2">40 soal</td><td class="c">50</td></tr>';
+      html += '</tbody></table>';
+      document.getElementById("kisi-table").innerHTML = html;
+    }
+    renderKisi();
+
+    /* =============== SIMULASI PSAS =============== */
+    var sim = { aktif:false, idx:0, answers:{}, flags:{}, sisa:90*60, timerId:null, selesai:false, selfScore:{} };
+    var simIdent = { nama:"", kelas:"", sekolah:"" };
+
+    function renderPalette(){
+      var host = document.getElementById("sim-palette");
+      var html = "";
+      QUESTIONS.forEach(function(q,i){
+        var cls = "pal";
+        if(isAnswered(q)) cls += " terjawab";
+        if(sim.flags[q.no]) cls += " ragu";
+        if(i===sim.idx) cls += " kini";
+        html += '<button class="'+cls+'" data-pal="'+i+'">'+q.no+'</button>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-pal]").forEach(function(b){
+        b.addEventListener("click", function(){ sim.idx = +b.getAttribute("data-pal"); renderSimQuestion(); });
+      });
+      var terjawab = 0;
+      QUESTIONS.forEach(function(q){ if(isAnswered(q)) terjawab++; });
+      document.getElementById("sim-answered").textContent = terjawab;
+      document.getElementById("sim-prog-bar").style.width = (terjawab/QUESTIONS.length*100)+"%";
+    }
+
+    function renderSimQuestion(){
+      var q = QUESTIONS[sim.idx];
+      document.getElementById("sim-prog-text").textContent = "Soal "+(sim.idx+1)+" dari "+QUESTIONS.length;
+      var host = document.getElementById("sim-question");
+      var html = '<div class="qcard">'+qHeadHtml(q);
+      if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+      html += qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>';
+      if(q.type==="pg"){
+        html += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          var sel = sim.answers[q.no]===i ? " sel" : "";
+          html += '<button class="opt'+sel+'" data-sim-pg="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+        });
+        html += '</div>';      } else if(q.type==="mcma"){
+        if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[];
+        html += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          var sel = sim.answers[q.no].indexOf(i)>=0 ? " sel" : "";
+          html += '<button class="opt'+sel+'" data-sim-mcma="'+i+'"><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+'</button>';
+        });
+        html += '</div><p style="color:var(--muted2);font-weight:600;margin:8px 0 0">Pilih semua jawaban yang benar (bisa lebih dari satu).</p>';
+      } else if(q.type==="bs"){
+        if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[null,null,null];
+        html += '<div class="bs-wrap">';
+        q.statements.forEach(function(st,i){
+          var a = sim.answers[q.no][i];
+          html += '<div class="bs-row" data-bs-row="'+q.no+'-'+i+'"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+            +'<div class="bs-btns"><button class="opt bs-btn'+(a===true?" sel":"")+'" data-sim-bs="'+i+'" data-val="true">✔ Benar</button>'
+            +'<button class="opt bs-btn'+(a===false?" sel":"")+'" data-sim-bs="'+i+'" data-val="false">✖ Salah</button></div></div>';
+        });
+        html += '</div>';
+      } else if(q.type==="isian"){
+        html += '<div class="fillin"><input type="text" id="sim-in" placeholder="Tulis jawabanmu di sini…" autocomplete="off" value="'+esc(sim.answers[q.no]||"")+'"></div>';
+      } else {
+        html += '<textarea class="essay" id="sim-in" placeholder="Tulis jawabanmu dengan lengkap di sini…">'+esc(sim.answers[q.no]||"")+'</textarea>';
+      }
+      html += '</div>';
+      host.innerHTML = html;
+
+      host.querySelectorAll("[data-sim-pg]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sim.answers[q.no] = +b.getAttribute("data-sim-pg");
+          renderSimQuestion();
+        });
+      });
+      host.querySelectorAll("[data-sim-mcma]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-sim-mcma");
+          if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[];
+          var pos = sim.answers[q.no].indexOf(i);
+          if(pos>=0) sim.answers[q.no].splice(pos,1); else sim.answers[q.no].push(i);
+          renderSimQuestion();
+        });
+      });
+      host.querySelectorAll("[data-sim-bs]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-sim-bs");
+          var val = b.getAttribute("data-val")==="true";
+          if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[null,null,null];
+          sim.answers[q.no][i]=val;
+          renderSimQuestion();
+        });
+      });
+      var inp = document.getElementById("sim-in");
+      if(inp){
+        inp.addEventListener("input", function(){ sim.answers[q.no] = inp.value; renderPaletteSoft(); });
+      }
+      var flagBtn = document.getElementById("btn-flag");
+      flagBtn.classList.toggle("ragu-on", !!sim.flags[q.no]);
+      flagBtn.textContent = sim.flags[q.no] ? "🚩 Ragu-ragu (Aktif)" : "🚩 Ragu-ragu";
+      document.getElementById("btn-prev").disabled = sim.idx===0;
+      document.getElementById("btn-next").disabled = sim.idx===QUESTIONS.length-1;
+      renderPalette();
+    }
+    function renderPaletteSoft(){ renderPalette(); }
+
+    function fmtTime(s){ var m=Math.floor(s/60), d=s%60; return (m<10?"0":"")+m+":"+(d<10?"0":"")+d; }
+    function tickTimer(){
+      sim.sisa--;
+      var el = document.getElementById("sim-timer");
+      el.textContent = "⏱️ " + fmtTime(Math.max(sim.sisa,0));
+      el.classList.toggle("kritis", sim.sisa<=300);
+      if(sim.sisa<=0){ finishSim(true); }
+    }
+    function startSim(){
+      var nmEl = document.getElementById("sim-nama");
+      if(nmEl && !nmEl.value.trim()){ nmEl.value = ownerName || ""; }
+      simIdent = {
+        nama: (nmEl ? nmEl.value : "").trim().replace(/\s+/g, " ").toUpperCase() || ownerName || "",
+        kelas: (document.getElementById("sim-kelas").value || "").trim(),
+        sekolah: (document.getElementById("sim-sekolah").value || "").trim()
+      };
+      sim.aktif = true; sim.selesai = false; sim.idx = 0; sim.answers = {}; sim.flags = {}; sim.selfScore = {}; sim.sisa = 90*60;
+      document.getElementById("sim-start").classList.add("hidden");
+      document.getElementById("sim-quiz").classList.remove("hidden");
+      document.getElementById("sim-timer").textContent = "⏱️ 90:00";
+      document.getElementById("sim-timer").classList.remove("kritis");
+      if(sim.timerId) clearInterval(sim.timerId);
+      sim.timerId = setInterval(tickTimer, 1000);
+      renderSimQuestion();
+      window.scrollTo(0,0);
+    }
+    document.getElementById("btn-start-sim").addEventListener("click", startSim);
+    document.getElementById("btn-prev").addEventListener("click", function(){ if(sim.idx>0){ sim.idx--; renderSimQuestion(); } });
+    document.getElementById("btn-next").addEventListener("click", function(){ if(sim.idx<QUESTIONS.length-1){ sim.idx++; renderSimQuestion(); } });
+    document.getElementById("btn-flag").addEventListener("click", function(){
+      var q = QUESTIONS[sim.idx]; sim.flags[q.no] = !sim.flags[q.no]; renderSimQuestion();
+    });
+    function askFinish(){
+      var terjawab=0, ragu=0;
+      QUESTIONS.forEach(function(q){
+        if(isAnswered(q)) terjawab++;
+        if(sim.flags[q.no]) ragu++;
+      });
+      document.getElementById("modal-finish-text").innerHTML =
+        "Kamu sudah menjawab <b>"+terjawab+"</b> dari "+QUESTIONS.length+" soal. Belum dijawab: <b>"+(QUESTIONS.length-terjawab)+"</b> soal. Ditandai ragu-ragu: <b>"+ragu+"</b> soal.<br><br>Setelah selesai, kamu tidak dapat mengubah jawaban PG dan Benar/Salah.";
+      document.getElementById("modal-finish").classList.add("show");
+    }
+    document.getElementById("btn-finish-top").addEventListener("click", askFinish);
+    document.getElementById("btn-modal-back").addEventListener("click", function(){ document.getElementById("modal-finish").classList.remove("show"); });
+    document.getElementById("btn-modal-yes").addEventListener("click", function(){
+      document.getElementById("modal-finish").classList.remove("show"); finishSim(false);
+    });
+
+    function hitungSkor(){
+      var pg=0, bs=0, mcma=0, uraian=0;
+      QUESTIONS.forEach(function(q){
+        if(q.type==="pg"){ if(sim.answers[q.no]===q.answer) pg += 1; }
+        else if(q.type==="bs"){ var a=sim.answers[q.no]; if(Array.isArray(a)){ a.forEach(function(v,i){ if(v===q.answer[i]) bs += 1; }); } }
+        else if(q.type==="mcma"){ if(sameSet(sim.answers[q.no], q.answer)) mcma += 2; }
+        else { uraian += (sim.selfScore[q.no]||0); }
+      });
+      return {pg:pg, bs:bs, mcma:mcma, uraian:uraian, total:pg+bs+mcma+uraian};
+    }
+    function updateHasil(){
+      var s = hitungSkor();
+      var nilai = Math.round(s.total/TOTAL_SKOR_MAKS*100);
+      document.getElementById("skor-pg").textContent = s.pg;
+      document.getElementById("skor-bs").textContent = s.bs;
+      var _sm = document.getElementById("skor-mcma"); if(_sm) _sm.textContent = s.mcma;
+      var _su = document.getElementById("skor-uraian"); if(_su) _su.textContent = s.uraian;
+      document.getElementById("hasil-total").textContent = s.total;
+      document.getElementById("hasil-nilai").textContent = nilai;
+      var predikat, pesan;
+      if(nilai>=90){ predikat="🌟 Sangat Baik — Luar Biasa!"; }
+      else if(nilai>=75){ predikat="👍 Baik — Hebat!"; }
+      else if(nilai>=60){ predikat="🙂 Cukup — Terus Berlatih!"; }
+      else { predikat="💪 Perlu Berlatih Lagi — Kamu Pasti Bisa!"; }
+      document.getElementById("hasil-predikat").textContent = predikat;
+      var rp1=document.getElementById("rekap-pg"); if(rp1) rp1.textContent = s.pg;
+      var rp2=document.getElementById("rekap-bs"); if(rp2) rp2.textContent = s.bs;
+      var rp3=document.getElementById("rekap-mcma"); if(rp3) rp3.textContent = s.mcma;
+      var rp4=document.getElementById("rekap-uraian"); if(rp4) rp4.textContent = s.uraian;
+      var rp5=document.getElementById("rekap-total"); if(rp5) rp5.textContent = s.total;
+      var rp6=document.getElementById("rekap-nilai"); if(rp6) rp6.textContent = nilai;
+    }
+    function finishSim(karenaWaktu){
+      if(sim.selesai) return;
+      sim.selesai = true; sim.aktif = false;
+      if(sim.timerId) clearInterval(sim.timerId);
+      document.getElementById("sim-quiz").classList.add("hidden");
+      document.getElementById("sim-start").classList.remove("hidden");
+      renderHasil(karenaWaktu);
+      showView("hasil");
+    }
+    function renderHasil(karenaWaktu){
+      var hn = document.getElementById("hasil-nama");
+      if(hn){ hn.innerHTML = "👤 Nama: <b>"+esc(simIdent.nama || ownerName || "—")+"</b> • Kelas: <b>"+esc(simIdent.kelas || "—")+"</b> • Sekolah: <b>"+esc(simIdent.sekolah || "—")+"</b>"; }
+      /* --- Penilaian uraian oleh siswa --- */
+      var uh = "";
+      if(karenaWaktu){ uh += '<div class="disclaimer" style="margin:0 0 14px">⏰ Waktu habis! Simulasi otomatis diselesaikan.</div>'; }
+      if(QUESTIONS.some(function(q){return q.type==="uraian";})){
+      uh += '<div class="qcard"><h3 style="margin-top:0">✍️ Nilai Sendiri Soal Uraianmu</h3>'
+        +'<p style="margin:0 0 6px">Bandingkan jawabanmu dengan <b>jawaban model</b>, lalu pilih skor untuk tiap soal uraian sesuai aturan skor:</p>'
+        +'<ul style="margin:0;padding-left:22px"><li><b>Skor 3</b> = jawaban lengkap dan tepat.</li><li><b>Skor 2</b> = jawaban benar tetapi kurang lengkap.</li><li><b>Skor 1</b> = jawaban hanya benar sebagian.</li><li><b>Skor 0</b> = jawaban salah atau kosong.</li></ul>'
+        +'<p style="margin:6px 0 0">Jujur ya saat menilai, supaya hasil belajarmu benar-benar terlihat!</p></div>';
+      }
+      QUESTIONS.forEach(function(q){
+        if(q.type!=="uraian") return;
+        var jawab = sim.answers[q.no];
+        uh += '<div class="qcard">'+qHeadHtml(q)
+          +qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>'
+          +'<div style="font-weight:800;margin-top:8px">Jawabanmu:</div>'
+          +'<div class="jawaban-siswa">'+(jawab && String(jawab).trim() ? esc(jawab) : "(tidak dijawab)")+'</div>'
+          +'<div class="modelans show"><h4>Jawaban Model:</h4>'+fmtBr(q.model)
+          +'<h4 style="margin-top:10px">Aturan Skor:</h4>'+fmt(q.rubrik)+'</div>'
+          +'<div class="selfscore"><span style="font-weight:800">Skor saya:</span>';
+        for(var s=0;s<=4;s++){ uh += '<button class="ss'+((sim.selfScore[q.no]||0)===s?" pick":"")+'" data-ss="'+q.no+'" data-val="'+s+'">'+s+'</button>'; }
+        uh += '</div></div>';
+      });
+      document.getElementById("uraian-self").innerHTML = uh;
+      document.querySelectorAll("[data-ss]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sim.selfScore[+b.getAttribute("data-ss")] = +b.getAttribute("data-val");
+          var grup = b.parentElement.querySelectorAll(".ss");
+          grup.forEach(function(x){ x.classList.toggle("pick", x===b); });
+          updateHasil();
+        });
+      });
+
+      /* --- Pembahasan semua soal --- */
+      var rh = "";
+      QUESTIONS.forEach(function(q){
+        rh += '<div class="qcard">'+qHeadHtml(q);
+        if(q.stimulus){ rh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        rh += qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          var pilih = sim.answers[q.no];
+          rh += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            var cls = "opt";
+            if(i===q.answer) cls += " benar";
+            else if(pilih===i) cls += " salah";
+            rh += '<button class="'+cls+'" disabled><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+(pilih===i ? ' <b>(jawabanmu)</b>' : '')+'</button>';
+          });
+          rh += '</div>';
+          var ok = pilih===q.answer;
+          rh += '<div class="explain show '+(ok?"ok":"no")+'"><span class="verdict">'+(ok?"🎉 Benar!":"Jawabanmu belum tepat. Kunci jawaban: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain)+'</div>';        } else if(q.type==="mcma"){
+          var pick = sim.answers[q.no]||[];
+          rh += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            var cls = "opt";
+            if(q.answer.indexOf(i)>=0) cls += " benar";
+            else if(pick.indexOf(i)>=0) cls += " salah";
+            rh += '<button class="'+cls+'" disabled><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+(pick.indexOf(i)>=0 ? ' <b>(kamu pilih)</b>' : '')+'</button>';
+          });
+          rh += '</div>';
+          var okm = sameSet(pick, q.answer);
+          rh += '<div class="explain show '+(okm?"ok":"no")+'"><span class="verdict">'+(okm?"🎉 Benar! Semua pilihan tepat.":"Jawaban yang benar: "+q.answer.map(function(i){ return "ABCDE"[i]; }).join(", ")+".")+'</span><br>'+fmt(q.explain)+'</div>';
+        } else if(q.type==="bs"){
+          var ansBs = sim.answers[q.no]||[];
+          var skorBs = 0;
+          q.answer.forEach(function(k,i){ if(ansBs[i]===k) skorBs++; });
+          rh += '<div class="bs-wrap">';
+          q.statements.forEach(function(st,i){
+            var v = ansBs[i];
+            var benarS = v===q.answer[i];
+            rh += '<div class="bs-row"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+              +'<div class="bs-jawab">Jawabanmu: <b>'+(v===true?"Benar":v===false?"Salah":"(belum dijawab)")+'</b> • Kunci: <b>'+(q.answer[i]?"Benar":"Salah")+'</b> '+(benarS?"✅":"❌")+'</div>'
+              +'<div class="explain show '+(benarS?"ok":"no")+'">'+fmt(q.explains[i])+'</div></div>';
+          });
+          rh += '</div>';
+          rh += '<div class="explain show info">Skor Benar/Salah soal ini: <b>'+skorBs+'</b> dari 3 pernyataan.</div>';
+        } else if(q.type==="isian"){
+          var val = sim.answers[q.no];
+          var ok2 = isianBenar(q, val);
+          rh += '<div class="jawaban-siswa">Jawabanmu: <b>'+(val && String(val).trim() ? esc(val) : "(tidak dijawab)")+'</b></div>';
+          rh += '<div class="explain show '+(ok2?"ok":"no")+'"><span class="verdict">'+(ok2?"🎉 Benar!":"Jawaban yang benar: "+fmt(q.model)+".")+'</span><br>'+fmt(q.explain)+'</div>';
+        } else {
+          rh += '<div class="modelans show"><h4>Jawaban Model:</h4>'+fmtBr(q.model)+'<h4 style="margin-top:10px">Pembahasan:</h4>'+fmt(q.explain)+'</div>';
+          rh += '<div class="explain show info">Skor uraian yang kamu berikan untuk soal ini: <b>'+(sim.selfScore[q.no]||0)+'</b> dari 4.</div>';
+        }
+        rh += '</div>';
+      });
+      document.getElementById("hasil-review").innerHTML = rh;
+      updateHasil();
+    }
+    document.getElementById("btn-retry").addEventListener("click", function(){
+      showView("simulasi"); startSim();
+    });
+    document.getElementById("btn-unduh-rekap").addEventListener("click", function(){
+      var sc = hitungSkor();
+      var nilai = Math.round(sc.total/TOTAL_SKOR_MAKS*100);
+      var predikat = document.getElementById("hasil-predikat").textContent;
+      var tgl = new Date();
+      var tglStr = tgl.getFullYear()+"-"+("0"+(tgl.getMonth()+1)).slice(-2)+"-"+("0"+tgl.getDate()).slice(-2);
+      var rows = "";
+      QUESTIONS.forEach(function(q){
+        var jwb = "", kunci = "", skor = 0;
+        if(q.type==="pg"){
+          kunci = "ABCD"[q.answer]+". "+(q.optionsHtml ? q.options[q.answer].replace(/<[^>]+>/g,"") : q.options[q.answer]);
+          jwb = (sim.answers[q.no]===undefined) ? "(tidak dijawab)" : "ABCD"[sim.answers[q.no]]+". "+(q.optionsHtml ? q.options[sim.answers[q.no]].replace(/<[^>]+>/g,"") : q.options[sim.answers[q.no]]);
+          skor = (sim.answers[q.no]===q.answer) ? 1 : 0;        } else if(q.type==="mcma"){
+          kunci = q.answer.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ");
+          var pk = sim.answers[q.no]||[];
+          jwb = pk.length ? pk.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ") : "(tidak dijawab)";
+          skor = sameSet(sim.answers[q.no], q.answer) ? 2 : 0;
+        } else if(q.type==="bs"){
+          kunci = q.answer.map(function(v,i){ return (i+1)+". "+(v?"Benar":"Salah"); }).join("; ");
+          var ab = sim.answers[q.no]||[];
+          jwb = q.statements.map(function(st,i){ return (i+1)+". "+(ab[i]===true?"Benar":ab[i]===false?"Salah":"(belum dijawab)"); }).join("; ");
+          skor = 0; q.answer.forEach(function(k,i){ if(ab[i]===k) skor++; });
+        } else if(q.type==="isian"){
+          kunci = q.model;
+          jwb = sim.answers[q.no] ? String(sim.answers[q.no]) : "(tidak dijawab)";
+          skor = isianBenar(q, sim.answers[q.no]) ? 2 : 0;
+        } else {
+          kunci = String(q.model).replace(/\n/g," ");
+          jwb = sim.answers[q.no] ? String(sim.answers[q.no]) : "(tidak dijawab)";
+          skor = sim.selfScore[q.no]||0;
+        }
+        rows += "<tr><td>"+q.no+"</td><td>"+TYPE_NAMES[q.type]+"</td><td>"+esc(jwb)+"</td><td>"+esc(kunci)+"</td><td>"+skor+"</td><td>"+TYPE_SCORE[q.type]+"</td></tr>";
+      });
+      var html = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>"
+        + "<h3>Rekap Hasil Simulasi PSAS — Bahasa Inggris Kelas VIII (SMP)</h3>"
+        + "<table border='1'>"
+        + "<tr><td><b>Nama</b></td><td>"+esc(simIdent.nama||ownerName||"—")+"</td></tr>"
+        + "<tr><td><b>Kelas</b></td><td>"+esc(simIdent.kelas||"—")+"</td></tr>"
+        + "<tr><td><b>Nama Sekolah</b></td><td>"+esc(simIdent.sekolah||"—")+"</td></tr>"
+        + "<tr><td><b>Mapel</b></td><td>Bahasa Inggris Kelas VIII (SMP) — SMP Islam Plus Assalamah</td></tr>"
+        + "<tr><td><b>Tanggal</b></td><td>"+tglStr+"</td></tr>"
+        + "<tr><td><b>Skor Pilihan Ganda</b></td><td>"+sc.pg+" / 35</td></tr>"
+        + "<tr><td><b>Skor Benar / Salah</b></td><td>"+sc.bs+" / 15</td></tr>"
+        + "<tr><td><b>Total Skor</b></td><td>"+sc.total+" / 50</td></tr>"
+        + "<tr><td><b>Nilai Akhir</b></td><td>"+nilai+"</td></tr>"
+        + "<tr><td><b>Predikat</b></td><td>"+esc(predikat)+"</td></tr>"
+        + "</table><br><table border='1'><tr><th>No.</th><th>Jenis</th><th>Jawaban Siswa</th><th>Kunci</th><th>Skor</th><th>Skor Maks.</th></tr>"
+        + rows + "</table></body></html>";
+      var blob = new Blob(["\ufeff"+html], {type:"application/vnd.ms-excel"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Rekap-Simulasi-PSAS-Bahasa-Inggris-Kelas-VIII-"+tglStr+".xls";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    });
+    </script>
+  </body>
+</html>
