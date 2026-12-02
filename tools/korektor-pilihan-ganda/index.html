@@ -1,0 +1,1873 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Korektor Pilihan Ganda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #e7f2fc;
+        --bg-soft: #d9ebfa;
+        --surface: #ffffff;
+        --surface-2: #f2f8fe;
+        --ink: #14324f;
+        --ink-soft: #47637d;
+        --line: #bcd6ee;
+        --primary: #0b6bcb;
+        --primary-dark: #085aa9;
+        --primary-ink: #ffffff;
+        --good: #177245;
+        --good-bg: #e2f4e9;
+        --warn: #9a6a12;
+        --warn-bg: #fdf0d3;
+        --bad: #b3352b;
+        --bad-bg: #fbe7e4;
+        --chip: #eef5fc;
+        --chip-line: #bcd6ee;
+        --shadow: 0 8px 24px rgba(16, 66, 110, .10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0c1c2e;
+          --bg-soft: #10263d;
+          --surface: #152c44;
+          --surface-2: #1a3450;
+          --ink: #e8f2fb;
+          --ink-soft: #a9c3da;
+          --line: #2c4d6e;
+          --primary: #4da3e8;
+          --primary-dark: #6db4ee;
+          --primary-ink: #0a1c2e;
+          --good: #5cc98a;
+          --good-bg: #173d2a;
+          --warn: #eec25e;
+          --warn-bg: #453512;
+          --bad: #f08a80;
+          --bad-bg: #472320;
+          --chip: #1a3450;
+          --chip-line: #2c4d6e;
+          --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; }
+      input, select { font: inherit; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 16px 40px; }
+
+      header.page-head { margin: 6px 0 16px; }
+      header.page-head h1 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 6px; font-weight: 800; letter-spacing: -.01em; }
+      header.page-head p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+      .format-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .format-strip span {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 12px; font-size: .83rem; font-weight: 600;
+      }
+      .format-strip b { color: var(--primary); }
+
+      /* Tab nav */
+      nav.tabs {
+        display: flex; gap: 6px; flex-wrap: wrap; position: sticky; top: 0; z-index: 30;
+        background: var(--bg); padding: 10px 0; margin-bottom: 6px;
+      }
+      nav.tabs button {
+        flex: 1 1 auto; min-width: 120px; min-height: 46px; border-radius: 12px;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        font-weight: 700; font-size: .95rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      nav.tabs button .num {
+        width: 24px; height: 24px; border-radius: 50%; background: var(--bg-soft); color: var(--primary);
+        display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 800; flex: none;
+      }
+      nav.tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+      nav.tabs button[aria-selected="true"] .num { background: rgba(255,255,255,.25); color: inherit; }
+      nav.tabs button .badge {
+        background: var(--good); color: #fff; border-radius: 999px; font-size: .72rem; padding: 1px 8px; font-weight: 800;
+      }
+
+      section.panel { display: none; }
+      section.panel.active { display: block; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px; margin-bottom: 16px;
+      }
+      .card h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; }
+      .card h3 { margin: 18px 0 8px; font-size: 1rem; font-weight: 800; }
+      .card h3:first-of-type { margin-top: 6px; }
+      .hint { color: var(--ink-soft); font-size: .9rem; margin: 0 0 12px; }
+      .hint b { color: var(--ink); }
+
+      /* Answer editors */
+      .qgrid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      @media (min-width: 720px) { .qgrid.two { grid-template-columns: 1fr 1fr; } }
+      .qrow {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+      }
+      .qrow.flagged { border-color: var(--warn); background: var(--warn-bg); }
+      .qnum {
+        width: 34px; height: 34px; flex: none; border-radius: 9px; background: var(--primary); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .92rem;
+      }
+      .qrow.flagged .qnum { background: var(--warn); }
+      .chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+      .chip {
+        min-width: 44px; min-height: 40px; padding: 6px 12px; border-radius: 9px;
+        border: 1.5px solid var(--chip-line); background: var(--chip); color: var(--ink);
+        font-weight: 800; font-size: .95rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+      .chip.bs-b[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: #fff; }
+      .chip.bs-s[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .stmt-group { display: inline-flex; align-items: center; gap: 6px; }
+      .stmt-group .stmt-label { font-size: .78rem; font-weight: 700; color: var(--ink-soft); min-width: 16px; text-align: right; }
+      .flag-note { flex-basis: 100%; font-size: .8rem; font-weight: 700; color: var(--warn); }
+      .flag-note .dens { color: var(--ink-soft); font-weight: 600; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 10px 18px; border-radius: 11px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink); font-weight: 700; font-size: .95rem; text-decoration: none;
+      }
+      .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+      .btn.primary:hover { background: var(--primary-dark); }
+      .btn.good { background: var(--good); border-color: var(--good); color: #fff; }
+      .btn.danger-ghost { color: var(--bad); border-color: var(--bad); background: transparent; }
+      .btn:disabled { opacity: .5; cursor: not-allowed; }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .progress-line { font-weight: 700; font-size: .92rem; }
+      .progress-line .ok { color: var(--good); }
+      .progress-line .miss { color: var(--warn); }
+
+      /* Sheet preview */
+      .sheet-frame {
+        background: #8fa9bd; border-radius: 12px; padding: 14px; display: flex; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { .sheet-frame { background: #0a1624; } }
+      .sheet-frame canvas {
+        width: 100%; max-width: 430px; height: auto; background: #fff; border-radius: 3px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.3);
+      }
+      ol.steps { margin: 8px 0 0; padding-left: 20px; }
+      ol.steps li { margin-bottom: 6px; }
+
+      /* Camera */
+      .mode-switch { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+      .mode-switch button {
+        flex: 1 1 130px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--surface-2); color: var(--ink); font-weight: 700;
+      }
+      .mode-switch button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+      .cam-wrap {
+        position: relative; background: #06121f; border-radius: 12px; overflow: hidden;
+        min-height: 240px; display: flex; align-items: center; justify-content: center;
+      }
+      .cam-wrap video { width: 100%; height: auto; display: block; max-height: 68vh; object-fit: contain; background: #06121f; }
+      .cam-guide {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        height: 94%; aspect-ratio: 1000 / 1414; max-width: 94%;
+        border: 2.5px dashed rgba(255,255,255,.9); border-radius: 6px; pointer-events: none;
+        box-shadow: 0 0 0 999px rgba(3, 12, 22, .45);
+      }
+      .cam-guide::before, .cam-guide::after {
+        content: ""; position: absolute; width: 34px; height: 34px; border: 5px solid #ffd94d;
+      }
+      .cam-guide::before { top: -4px; left: -4px; border-right: none; border-bottom: none; }
+      .cam-guide::after { bottom: -4px; right: -4px; border-left: none; border-top: none; }
+      .cam-guide.nomarker { border-color: #5cc98a; border-style: solid; }
+      .cam-guide.nomarker::before, .cam-guide.nomarker::after { border-color: #5cc98a; }
+      .cam-guide .guide-label {
+        position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+        background: rgba(3,12,22,.78); color: #fff; font-size: .75rem; font-weight: 800;
+        padding: 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+      }
+      /* Pilihan jenis lembar: berpenanda / tanpa penanda */
+      .marker-switch { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+      @media (min-width: 640px) { .marker-switch { grid-template-columns: 1fr 1fr; } }
+      .marker-opt {
+        text-align: left; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink);
+        border-radius: 12px; padding: 12px 14px; min-height: 64px;
+      }
+      .marker-opt b { display: block; font-size: .95rem; }
+      .marker-opt span { display: block; font-size: .82rem; color: var(--ink-soft); font-weight: 600; margin-top: 2px; }
+      .marker-opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+      .marker-opt[aria-pressed="true"] span { color: inherit; opacity: .88; }
+      .nomarker-note {
+        border: 1.5px solid var(--warn); background: var(--warn-bg); color: var(--ink);
+        border-radius: 12px; padding: 12px 14px; font-size: .88rem; margin-bottom: 14px;
+      }
+      .nomarker-note b { color: var(--warn); }
+      /* Editor sudut halaman (mode tanpa penanda) */
+      .corner-editor { margin-top: 14px; }
+      .corner-stage {
+        position: relative; border-radius: 12px; overflow: hidden; background: #06121f;
+        touch-action: none; user-select: none; -webkit-user-select: none;
+      }
+      .corner-stage img { width: 100%; height: auto; display: block; pointer-events: none; }
+      .corner-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .corner-handle {
+        position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+        background: rgba(11,107,203,.92); border: 3px solid #fff; color: #fff; font-weight: 800; font-size: .8rem;
+        display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,.45); z-index: 3; padding: 0;
+      }
+      .corner-handle:active { cursor: grabbing; }
+      .cam-msg { color: #dbeafe; text-align: center; padding: 34px 18px; font-weight: 600; }
+      .status-line { margin-top: 12px; font-weight: 700; font-size: .93rem; min-height: 1.4em; }
+      .status-line.err { color: var(--bad); }
+      .status-line.ok { color: var(--good); }
+      .captured-preview { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+
+      /* Identity form */
+      .id-form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 640px) { .id-form { grid-template-columns: 2fr 1fr 1fr; } }
+      .id-form label { display: block; font-size: .83rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+      .id-form input {
+        width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink); min-height: 46px;
+      }
+
+      /* Score summary */
+      .score-box {
+        display: none; border-radius: 12px; padding: 14px 16px; margin-top: 14px;
+        background: var(--good-bg); border: 1px solid var(--good);
+      }
+      .score-box.show { display: block; }
+      .score-box .big { font-size: 1.5rem; font-weight: 800; }
+      .score-parts { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; font-weight: 600; margin-top: 4px; }
+      .score-wrong { margin-top: 8px; font-size: .92rem; line-height: 1.5; }
+
+      /* Results */
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+      .stat {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center;
+      }
+      .stat .v { font-size: 1.45rem; font-weight: 800; }
+      .stat .l { font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+      table.rekap { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      table.rekap th, table.rekap td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      table.rekap th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+      table.rekap td.num, table.rekap th.num { text-align: center; }
+      table.rekap .nama { font-weight: 700; word-break: break-word; }
+      table.rekap .kelas { color: var(--ink-soft); font-size: .82rem; }
+      table.rekap td.wrong-list { font-size: .85rem; line-height: 1.5; min-width: 150px; }
+      .row-del {
+        min-width: 40px; min-height: 40px; border-radius: 9px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--bad); font-weight: 800;
+      }
+      @media (max-width: 620px) {
+        table.rekap .col-bagian { display: none; }
+        .stat-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .stat .v { font-size: 1.15rem; }
+      }
+      .analisis-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+      .analisis-item {
+        border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: .85rem;
+      }
+      .analisis-item b { display: block; font-size: .95rem; }
+      .analisis-item.hard { border-color: var(--bad); background: var(--bad-bg); }
+      .empty-note {
+        border: 1.5px dashed var(--line); border-radius: 12px; padding: 22px; text-align: center; color: var(--ink-soft); font-weight: 600;
+      }
+      footer.credit {
+        margin-top: 26px; text-align: center; color: var(--ink-soft); font-size: .88rem; font-weight: 600;
+      }
+      /* Mapel */
+      .mapel-bar { border: 1.5px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+      .mapel-bar label { display: block; font-size: .83rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+      .mapel-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .mapel-row input {
+        flex: 1 1 200px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink); min-height: 46px;
+      }
+      .mapel-summary { font-size: .88rem; color: var(--ink-soft); font-weight: 600; margin: 0 0 12px; }
+      .mapel-summary b { color: var(--ink); }
+
+      /* Potongan gambar tulisan B/S */
+      .bs-crop {
+        width: 104px; height: 60px; object-fit: contain; background: #fff;
+        border: 1.5px solid var(--line); border-radius: 8px;
+      }
+
+      .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .83rem; color: var(--ink-soft); font-weight: 600; margin-top: 10px; }
+      .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="page-head">
+        <h1>Korektor Pilihan Ganda</h1>
+        <p>Potret lembar jawab Asesmen Sumatif siswa — Bagian I–III terbaca kamera (silang bolpoint dan tulisan B/S), Bagian IV uraian dinilai manual — lalu skor dan rekapnya keluar. Kunci jawaban diisi sekali untuk tiap mapel, dan tiap mapel punya kunci serta rekapnya sendiri.</p>
+        <div class="format-strip">
+          <span id="fmt-pg"><b>Bagian I</b> · Pilihan Ganda 1–25 · A–D · 1 jawaban</span>
+          <span><b>Bagian II</b> · Benar/Salah 1–5 · tulis B/S di kotak · 3 pernyataan</span>
+          <span><b>Bagian III</b> · PG Kompleks 1–5 · boleh &gt;1 jawaban</span>
+          <span><b>Bagian IV</b> · Uraian 1–5 · skor manual 0–6 per soal</span>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Langkah korektor">
+        <button role="tab" id="tab-kunci" aria-selected="true" data-tab="kunci"><span class="num">1</span> Kunci Jawaban</button>
+        <button role="tab" id="tab-lembar" aria-selected="false" data-tab="lembar"><span class="num">2</span> Lembar Jawaban</button>
+        <button role="tab" id="tab-pindai" aria-selected="false" data-tab="pindai"><span class="num">3</span> Pindai &amp; Periksa</button>
+        <button role="tab" id="tab-hasil" aria-selected="false" data-tab="hasil"><span class="num">4</span> Hasil &amp; Rekap <span class="badge" id="hasil-count" hidden>0</span></button>
+      </nav>
+
+      <!-- ============ PANEL 1: KUNCI ============ -->
+      <section class="panel active" id="panel-kunci" role="tabpanel" aria-labelledby="tab-kunci">
+        <div class="card">
+          <div class="mapel-bar">
+            <label for="f-mapel">Mata Pelajaran (Mapel)</label>
+            <div class="mapel-row">
+              <input id="f-mapel" type="text" list="mapel-list" autocomplete="off" placeholder="mis. MATEMATIKA" />
+              <datalist id="mapel-list"></datalist>
+              <button class="btn primary" id="mapel-apply" type="button">Gunakan Mapel</button>
+            </div>
+            <p class="hint" style="margin:8px 0 0">Mapel aktif: <b class="mapel-name">MAPEL 1</b>. Setiap mapel punya kunci jawaban dan daftar hasil sendiri, jadi rekap antar mapel tidak tercampur. Ketik nama mapel lain lalu tekan <b>Gunakan Mapel</b> untuk berpindah atau membuat mapel baru. Jumlah soal PG Bagian I mengikuti mapel: <b>Matematika &amp; IPA 15 soal</b>, mapel lain <b>25 soal</b> — lembar cetak, kunci, dan kisi kamera menyesuaikan otomatis.</p>
+            <p class="status-line" id="mapel-status" role="status"></p>
+          </div>
+          <p class="hint" style="margin-bottom:6px"><b>Skema Skor</b> — pilih cara Bagian II dan III diberi poin. Bagian I tetap 1 poin per soal benar, dan Uraian 0–6 per soal dinilai manual, pada kedua pilihan. Skema berlaku untuk hasil yang disimpan setelah dipilih, dan tersimpan terpisah untuk tiap mapel.</p>
+          <div class="marker-switch" role="group" aria-label="Pilihan skema skor">
+            <button type="button" class="marker-opt" id="scheme-standar" aria-pressed="true"><b>Pilihan 1 — Standar</b><span>Benar/Salah: 1 poin bila ketiga pernyataan benar semua, selain itu 0. PG Kompleks: 1 poin bila jawaban persis sama dengan kunci, selain itu 0.</span></button>
+            <button type="button" class="marker-opt" id="scheme-penuh" aria-pressed="false"><b>Pilihan 2 — Poin per Kunci</b><span>Benar/Salah: 1 poin untuk tiap pernyataan yang sesuai kunci (maks 3 per soal). PG Kompleks: 4 poin bila silangan sama persis dengan kunci, berkurang 1 poin untuk tiap silangan yang salah — salah 1 = 3, salah 2 = 2, salah 3 = 1, salah semua = 0.</span></button>
+          </div>
+          <h2>Kunci Jawaban</h2>
+          <p class="hint" id="key-hint">Ketuk huruf untuk mengisi kunci. Skor: PG benar <b>1</b> (maks 25) · Benar/Salah: <b>1</b> bila ketiga pernyataan dalam satu soal benar semua, selain itu <b>0</b> (maks 5) · PG Kompleks: <b>1</b> bila jawaban sama persis dengan kunci, selain itu <b>0</b> (maks 5) · Uraian <b>0–6</b> tiap soal, dinilai manual (maks 30). Total maksimum <b>65</b>, Nilai = total ÷ 65 × 100.</p>
+          <p class="progress-line" id="key-progress"></p>
+
+          <h3 id="key-h3-pg">I · Pilihan Ganda — Soal 1–25</h3>
+          <div class="qgrid" id="key-pg"></div>
+
+          <h3>II · Benar / Salah — Soal 1–5 (3 pernyataan tiap soal)</h3>
+          <div class="qgrid" id="key-bs"></div>
+
+          <h3>III · Pilihan Ganda Kompleks — Soal 1–5 (kunci boleh lebih dari satu)</h3>
+          <div class="qgrid" id="key-mcma"></div>
+
+          <h3>IV · Uraian — Soal 1–5</h3>
+          <p class="hint">Uraian tidak memakai kunci di sini — jawaban tertulis siswa dinilai sendiri, lalu skornya (0–6 tiap soal) diisi di langkah 3 saat memeriksa lembar siswa.</p>
+
+          <div class="btn-row">
+            <button class="btn danger-ghost" id="key-clear" type="button">Bersihkan Kunci</button>
+            <button class="btn primary" id="key-to-sheet" type="button">Lanjut ke Lembar Jawaban</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PANEL 2: LEMBAR ============ -->
+      <section class="panel" id="panel-lembar" role="tabpanel" aria-labelledby="tab-lembar">
+        <div class="card">
+          <h2>Lembar Jawaban untuk Dicetak</h2>
+          <p class="hint">Lembar ini mengikuti format <b>Lembar Jawab Penilaian Asesmen Sumatif</b> yang dipakai di sekolah — Bagian I Pilihan Ganda (15 soal untuk Matematika &amp; IPA, 25 soal untuk mapel lain, mengikuti mapel aktif di langkah 1), Bagian II Benar/Salah, Bagian III PG Kompleks, Bagian IV Uraian — ditambah empat kotak hitam penanda di sudut <b>halaman 1</b> agar kamera dapat meluruskannya. Cetak kedua halaman di kertas <b>A4</b> skala <b>100%</b>; penanda jangan sampai terpotong atau tertutup. Yang dipotret untuk dikoreksi adalah halaman 1 (Bagian I–III); uraian di halaman 2 dinilai manual, lalu skornya diisi di langkah 3.</p>
+          <p class="hint">Sudah terlanjur memakai <b>lembar lama sekolah yang tanpa penanda</b>? Lembar itu tetap bisa dikoreksi di sini — di langkah 3 pilih jenis lembar <b>Tanpa Penanda (lembar sekolah lama)</b>. Kamera meluruskan foto dari <b>tepi halaman</b> yang Bapak sesuaikan sendiri, bukan dari kotak hitam. Hasilnya tidak setepat lembar berpenanda, jadi periksa selalu baris bertanda kuning sebelum menyimpan.</p>
+          <p class="progress-line" id="sheet-cap-1">Halaman 1 — Bagian I, II, dan III (dipindai kamera)</p>
+          <div class="sheet-frame"><canvas id="sheet-canvas" width="1000" height="1414" aria-label="Pratinjau lembar jawaban halaman 1"></canvas></div>
+          <div class="btn-row">
+            <button class="btn primary" id="sheet-download" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh Halaman 1 (PNG)
+            </button>
+          </div>
+          <p class="progress-line" style="margin-top:18px">Halaman 2 — Bagian IV Uraian</p>
+          <div class="sheet-frame"><canvas id="sheet-canvas-2" width="1000" height="1414" aria-label="Pratinjau lembar uraian halaman 2"></canvas></div>
+          <div class="btn-row">
+            <button class="btn primary" id="sheet-download-2" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh Halaman 2 (PNG)
+            </button>
+            <button class="btn" id="sheet-to-scan" type="button">Lanjut ke Pindai</button>
+          </div>
+          <h3>Cara mengisi untuk siswa</h3>
+          <ol class="steps">
+            <li>Bagian I, soal 1–25: <b>silang (✕)</b> satu kotak huruf dengan bolpoint hitam.</li>
+            <li>Bagian II, soal 1–5: tiap soal ada 3 pernyataan — <b>tulis huruf B</b> (Benar) atau <b>S</b> (Salah) di kotak tiap pernyataan, misalnya B&nbsp;S&nbsp;B.</li>
+            <li>Bagian III, soal 1–5: silang <b>semua</b> kotak huruf yang benar, boleh lebih dari satu.</li>
+            <li>Bagian IV, soal 1–5: tulis jawaban uraian dengan jelas di halaman 2.</li>
+            <li>Silang yang tegas dan penuh, tulisan B/S huruf besar yang jelas; jangan coret-coret di luar kotak.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ PANEL 3: PINDAI ============ -->
+      <section class="panel" id="panel-pindai" role="tabpanel" aria-labelledby="tab-pindai">
+        <div class="card">
+          <h2>Pindai Lembar Siswa</h2>
+          <p class="hint">Mapel aktif: <b class="mapel-name">MAPEL 1</b> — jawaban dibandingkan dengan kunci mapel ini. Ganti mapel di langkah 1.</p>
+          <p class="hint" style="margin-bottom:6px"><b>Jenis lembar yang dipindai</b></p>
+          <div class="marker-switch" role="group" aria-label="Jenis lembar jawaban">
+            <button type="button" class="marker-opt" id="marker-on" aria-pressed="true"><b>Berpenanda — cetakan Korektor</b><span>Lembar dari langkah 2, ada 4 kotak hitam di sudut halaman 1. Paling akurat.</span></button>
+            <button type="button" class="marker-opt" id="marker-off" aria-pressed="false"><b>Tanpa Penanda — lembar sekolah lama</b><span>Lembar jawab sekolah yang sudah dicetak tanpa kotak hitam. Bisa dibaca dari tepi halaman.</span></button>
+          </div>
+          <div class="nomarker-note" id="nomarker-note" hidden>
+            <b>Mode tanpa penanda aktif.</b> Potret lembar sampai <b>seluruh halaman terlihat</b> (keempat tepi kertas masuk foto, latar di belakang kertas tampak). Setelah foto diambil, geser <b>4 titik sudut</b> tepat ke sudut kertas, lalu tekan <b>Luruskan &amp; Baca</b>. Karena tata letak lembar lama tidak persis sama dengan kisi Korektor, bacaan mode ini <b>lebih mudah meleset</b> — baris bertanda kuning wajib diperiksa, dan cocokkan sekilas semua jawaban sebelum disimpan.
+          </div>
+          <div class="mode-switch" role="group" aria-label="Cara memasukkan jawaban">
+            <button type="button" id="mode-kamera" aria-pressed="true">Kamera</button>
+            <button type="button" id="mode-unggah" aria-pressed="false">Unggah Foto</button>
+            <button type="button" id="mode-manual" aria-pressed="false">Input Manual</button>
+          </div>
+
+          <div id="scan-area">
+            <div class="cam-wrap" id="cam-wrap">
+              <video id="cam-video" playsinline muted hidden></video>
+              <div class="cam-guide" id="cam-guide" hidden><span class="guide-label" id="guide-label">Pas di kotak hitam penanda</span></div>
+              <div class="cam-msg" id="cam-msg">Kamera belum menyala.<br />Tekan tombol di bawah, lalu arahkan ke lembar jawaban sampai pas di dalam bingkai kuning.</div>
+            </div>
+            <img id="captured-img" class="captured-preview" alt="Foto lembar jawaban yang diambil" hidden />
+            <div class="btn-row">
+              <button class="btn primary" id="cam-start" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Nyalakan Kamera
+              </button>
+              <button class="btn good" id="cam-capture" type="button" disabled>Ambil Foto &amp; Baca</button>
+              <button class="btn" id="cam-retake" type="button" hidden>Foto Ulang</button>
+              <label class="btn" id="upload-label" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Pilih Foto Lembar
+                <input type="file" id="file-input" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+          <div class="corner-editor" id="corner-editor" hidden>
+            <h3 style="margin:0 0 4px;font-size:1rem;font-weight:800">Sesuaikan Sudut Halaman</h3>
+            <p class="hint">Geser titik <b>1–4</b> tepat ke empat sudut kertas pada foto: 1 kiri-atas, 2 kanan-atas, 3 kiri-bawah, 4 kanan-bawah. Garis hijau harus menempel persis di tepi kertas. Kalau fotonya miring sekali, buram, atau tepi kertas tidak terlihat, foto ulang lebih tegak dari atas.</p>
+            <div class="corner-stage" id="corner-stage">
+              <img id="corner-img" alt="Foto lembar tanpa penanda untuk disesuaikan sudut halamannya" />
+              <svg id="corner-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon id="corner-poly" fill="rgba(92,201,138,.14)" stroke="#5cc98a" stroke-width="1.2" vector-effect="non-scaling-stroke" points="" /></svg>
+              <button type="button" class="corner-handle" data-corner="0" aria-label="Sudut kiri atas">1</button>
+              <button type="button" class="corner-handle" data-corner="1" aria-label="Sudut kanan atas">2</button>
+              <button type="button" class="corner-handle" data-corner="2" aria-label="Sudut kiri bawah">3</button>
+              <button type="button" class="corner-handle" data-corner="3" aria-label="Sudut kanan bawah">4</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn good" id="corner-read" type="button">Luruskan &amp; Baca</button>
+              <button class="btn" id="corner-cancel" type="button">Batal — Foto Ulang</button>
+            </div>
+          </div>
+          <p class="status-line" id="scan-status" role="status"></p>
+        </div>
+
+        <div class="card">
+          <h2>Periksa Jawaban</h2>
+          <p class="hint">Hasil bacaan kamera tampil di sini. Baris berwarna kuning perlu dicek — ketuk huruf untuk membetulkan sebelum disimpan. Khusus Bagian II, tulisan tangan B/S <b>tidak dibaca otomatis</b>: potongan gambar tiap kotak tampil di samping tombolnya — lihat tulisannya, lalu ketuk <b>B</b> atau <b>S</b> untuk mengonfirmasi (15 pernyataan per lembar). Skor uraian Bagian IV diisi dari jawaban tertulis siswa di halaman 2. Pada mode manual, isi jawaban siswa langsung dengan mengetuk hurufnya.</p>
+          <div class="id-form">
+            <div><label for="f-nama">Nama Siswa</label><input id="f-nama" type="text" autocomplete="off" placeholder="Nama lengkap" /></div>
+            <div><label for="f-kelas">Kelas</label><input id="f-kelas" type="text" autocomplete="off" placeholder="mis. IX B" /></div>
+            <div><label for="f-absen">Nomor Peserta</label><input id="f-absen" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 12" /></div>
+          </div>
+
+          <h3 id="ans-h3-pg">I · Pilihan Ganda — Soal 1–25</h3>
+          <div class="qgrid two" id="ans-pg"></div>
+          <h3>II · Benar / Salah — Soal 1–5 (tulisan tangan B/S — konfirmasi dari potongan gambar)</h3>
+          <div class="qgrid" id="ans-bs"></div>
+          <h3>III · Pilihan Ganda Kompleks — Soal 1–5</h3>
+          <div class="qgrid two" id="ans-mcma"></div>
+          <h3>IV · Uraian — Soal 1–5 (skor dari jawaban tertulis siswa)</h3>
+          <p class="hint" style="margin-bottom:8px">Baca jawaban uraian siswa di halaman 2 lembarnya, lalu ketuk skornya: <b>0–6</b> tiap soal, menyesuaikan penilaian Bapak/Ibu guru.</p>
+          <div class="qgrid two" id="ans-essay"></div>
+
+          <div class="legend">
+            <span><span class="sw" style="background:var(--warn-bg);border:1px solid var(--warn)"></span>Perlu diperiksa (kosong / ganda / samar)</span>
+          </div>
+
+          <div class="score-box" id="score-box">
+            <div class="big" id="score-big"></div>
+            <div class="score-parts" id="score-parts"></div>
+            <div class="score-wrong" id="score-wrong"></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="ans-clear" type="button">Kosongkan Jawaban</button>
+            <button class="btn primary" id="ans-save" type="button">Hitung &amp; Simpan Hasil</button>
+          </div>
+          <p class="status-line" id="save-status" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL 4: HASIL ============ -->
+      <section class="panel" id="panel-hasil" role="tabpanel" aria-labelledby="tab-hasil">
+        <div class="card">
+          <h2>Hasil &amp; Rekap</h2>
+          <p class="hint">Daftar siswa yang sudah dikoreksi pada sesi ini untuk mapel <b class="mapel-name">MAPEL 1</b>. Mapel lain punya daftarnya sendiri — ganti mapel di langkah 1 untuk melihatnya. Unduh rekapnya sebagai berkas Excel (satu sheet rekap dan satu sheet analisis untuk tiap mapel) sebelum halaman ditutup.</p>
+          <p class="mapel-summary" id="mapel-summary"></p>
+          <div id="hasil-empty" class="empty-note">Belum ada siswa yang dikoreksi untuk mapel ini. Mulai dari langkah 3 — Pindai &amp; Periksa.</div>
+          <div id="hasil-body" hidden>
+            <div class="stat-row">
+              <div class="stat"><div class="v" id="stat-count">0</div><div class="l">Siswa Dikoreksi</div></div>
+              <div class="stat"><div class="v" id="stat-avg">0</div><div class="l">Rata-rata Nilai</div></div>
+              <div class="stat"><div class="v" id="stat-hard">–</div><div class="l">Soal Tersulit</div></div>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="rekap" id="rekap-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th class="num col-bagian" id="th-pg">PG<br />(25)</th>
+                    <th class="num col-bagian" id="th-bs">B/S<br />(5)</th>
+                    <th class="num col-bagian" id="th-mcma">PGK<br />(5)</th>
+                    <th class="num col-bagian" id="th-essay">Uraian<br />(30)</th>
+                    <th class="num" id="th-total">Total<br />(65)</th>
+                    <th class="num">Nilai</th>
+                    <th>Soal yang Salah</th>
+                    <th aria-label="Aksi"></th>
+                  </tr>
+                </thead>
+                <tbody id="rekap-tbody"></tbody>
+              </table>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-xlsx" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Unduh Rekap (Excel)
+              </button>
+              <button class="btn danger-ghost" id="btn-clear-all" type="button">Hapus Semua Hasil</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="analisis-card" hidden>
+          <h2>Analisis Soal</h2>
+          <p class="hint">Jumlah siswa yang belum menjawab benar pada tiap nomor, dari yang paling banyak salah. Untuk soal B/S, dihitung salah bila ada pernyataan yang keliru. Untuk uraian, ditampilkan rata-rata skor kelas.</p>
+          <div class="analisis-list" id="analisis-list"></div>
+        </div>
+      </section>
+
+      <footer class="credit">Dikembangkan oleh Abid Khoirul Ismail, S.Pd</footer>
+    </div>
+
+    <canvas id="work-canvas" hidden></canvas>
+
+    <script>
+    "use strict";
+    /* ================================================================
+       SPESIFIKASI LEMBAR — satu sumber geometri untuk gambar lembar
+       cetak DAN pembacaan kamera, supaya keduanya selalu selaras.
+       Kanvas kanonik: 1000 x 1414 (proporsi A4).
+       ================================================================ */
+    var SHEET_W = 1000, SHEET_H = 1414;
+    var MARKER = { size: 56, centers: [ [74, 74], [926, 74], [74, 1340], [926, 1340] ] }; // TL TR BL BR
+
+    /* Geometri mengikuti lembar jawab sekolah: sel nomor + sel huruf
+       yang berdempetan seperti tabel. Huruf tercetak DI DALAM sel,
+       siswa menyilang di atasnya. */
+    var CELL = { numW: 38, w: 47, h: 30, rowH: 36 };
+    function buildCells() {
+      var cells = { pg: [], bs: [], mcma: [] };
+      var LETTERS = ["A", "B", "C", "D"];
+      var i, j;
+      // --- Bagian I: soal 1-25, tiga blok kolom (1-10, 11-20, 21-25) ---
+      var blockX = [58, 388, 718], iStartY = 404;
+      for (i = 0; i < 25; i++) {
+        var block = i < 10 ? 0 : (i < 20 ? 1 : 2), row = i % 10;
+        var bx = blockX[block], by = iStartY + row * CELL.rowH, boxes = {};
+        for (j = 0; j < 4; j++) boxes[LETTERS[j]] = { x: bx + CELL.numW + j * CELL.w, y: by, w: CELL.w, h: CELL.h };
+        cells.pg.push({ q: i + 1, x: bx, y: by, boxes: boxes });
+      }
+      // --- Bagian II: soal 1-5, tiap soal 3 kotak kosong berdempetan
+      //     untuk ditulis tangan huruf B atau S oleh siswa ---
+      var bStartY = 838;
+      for (i = 0; i < 5; i++) {
+        var bTop = bStartY + i * CELL.rowH, stmts = [];
+        for (j = 0; j < 3; j++) stmts.push({ box: { x: 58 + CELL.numW + j * CELL.w, y: bTop, w: CELL.w, h: CELL.h } });
+        cells.bs.push({ q: i + 1, x: 58, y: bTop, stmts: stmts });
+      }
+      // --- Bagian III: soal 1-5 PG Kompleks, satu kolom ---
+      var cStartY = 1074;
+      for (i = 0; i < 5; i++) {
+        var cTop = cStartY + i * CELL.rowH, cboxes = {};
+        for (j = 0; j < 4; j++) cboxes[LETTERS[j]] = { x: 58 + CELL.numW + j * CELL.w, y: cTop, w: CELL.w, h: CELL.h };
+        cells.mcma.push({ q: i + 1, x: 58, y: cTop, boxes: cboxes });
+      }
+      return cells;
+    }
+    var CELLS = buildCells();
+
+    /* ============ Gambar lembar jawaban (kanvas) ============
+       Halaman 1 mengikuti tata letak lembar jawab sekolah
+       (LEMBAR JAWAB PENILAIAN ASESMEN SUMATIF AKHIR SEMESTER GASAL)
+       ditambah penanda sudut untuk kamera. Halaman 2 = uraian. */
+    function dottedLine(ctx, x1, y, x2, s) {
+      ctx.save();
+      ctx.strokeStyle = "#555"; ctx.lineWidth = Math.max(1.6, 2 * s);
+      ctx.setLineDash([0.1, 6 * s]); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x1 * s, y * s); ctx.lineTo(x2 * s, y * s); ctx.stroke();
+      ctx.restore();
+    }
+    function instr(ctx, lines, y, s) {
+      ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = "#111";
+      ctx.font = "700 " + (19 * s) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      lines.forEach(function (t, k) { ctx.fillText(t, 58 * s, (y + k * 25) * s); });
+    }
+    function drawGridRow(ctx, x0, y, numLabel, letters, s) {
+      var totalW = CELL.numW + CELL.w * letters.length;
+      ctx.strokeStyle = "#111"; ctx.lineWidth = Math.max(1.4, 1.8 * s);
+      ctx.strokeRect(x0 * s, y * s, totalW * s, CELL.h * s);
+      ctx.beginPath();
+      for (var k = 0; k < letters.length; k++) {
+        var lx = (x0 + CELL.numW + k * CELL.w) * s;
+        ctx.moveTo(lx, y * s); ctx.lineTo(lx, (y + CELL.h) * s);
+      }
+      ctx.stroke();
+      ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "800 " + (18 * s) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.fillText(numLabel, (x0 + CELL.numW / 2) * s, (y + CELL.h / 2) * s);
+      ctx.font = "700 " + (17 * s) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      letters.forEach(function (L, k2) {
+        if (L) ctx.fillText(L, (x0 + CELL.numW + k2 * CELL.w + CELL.w / 2) * s, (y + CELL.h / 2) * s);
+      });
+    }
+    function drawSheet(ctx, s, pgN) {
+      function X(v) { return v * s; }
+      ctx.save();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, X(SHEET_W), X(SHEET_H));
+      // Penanda sudut
+      ctx.fillStyle = "#000";
+      MARKER.centers.forEach(function (c) {
+        ctx.fillRect(X(c[0] - MARKER.size / 2), X(c[1] - MARKER.size / 2), X(MARKER.size), X(MARKER.size));
+      });
+      ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "800 " + X(28) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.fillText("LEMBAR JAWAB PENILAIAN ASESMEN SUMATIF", X(500), X(148));
+      ctx.fillText("AKHIR SEMESTER GASAL", X(500), X(184));
+      ctx.font = "700 " + X(22) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.fillText("MATA PELAJARAN : ……………………………………", X(500), X(228));
+      // Identitas (di kanan, seperti lembar sekolah)
+      ctx.textAlign = "left"; ctx.font = "600 " + X(20) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      [["Nama Peserta", 268], ["Nomor Peserta", 298], ["Kelas", 328]].forEach(function (r) {
+        ctx.fillText(r[0], X(508), X(r[1]));
+        ctx.fillText(":", X(664), X(r[1]));
+        dottedLine(ctx, 692, r[1] + 9, 892, s);
+      });
+      // Instruksi tiap bagian (redaksi sama seperti lembar sekolah)
+      instr(ctx, ["I. Pilihlah satu jawaban yang benar dengan cara menyilang ( X ) pada pilihan jawaban A, B,", "C, atau D pada lembar jawab ini!"], 368, s);
+      instr(ctx, ["II. Tuliskan huruf B jika pernyataan benar, atau S jika pernyataan salah di tempat yang", "telah disediakan!"], 790, s);
+      instr(ctx, ["III. Berilah tanda silang ( X ) pada jawaban yang benar (jawaban lebih dari satu)!"], 1042, s);
+      // Tabel jawaban
+      CELLS.pg.slice(0, pgN || 25).forEach(function (row) { drawGridRow(ctx, row.x, row.y, row.q + ".", ["A", "B", "C", "D"], s); });
+      CELLS.bs.forEach(function (row) { drawGridRow(ctx, row.x, row.y, row.q + ".", ["", "", ""], s); });
+      CELLS.mcma.forEach(function (row) { drawGridRow(ctx, row.x, row.y, row.q + ".", ["A", "B", "C", "D"], s); });
+      ctx.font = "500 " + X(15) + "px 'Plus Jakarta Sans', Arial, sans-serif"; ctx.fillStyle = "#888"; ctx.textAlign = "center";
+      ctx.fillText("Korektor Pilihan Ganda — Halaman 1 (Bagian I–III)", X(500), X(1290));
+      ctx.restore();
+    }
+    function drawSheet2(ctx, s) {
+      function X(v) { return v * s; }
+      ctx.save();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, X(SHEET_W), X(SHEET_H));
+      ctx.fillStyle = "#111"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.font = "600 " + X(19) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.fillText("Nama Peserta : ……………………………………", X(58), X(56));
+      ctx.fillText("Kelas : …………………", X(648), X(56));
+      ctx.font = "700 " + X(20) + "px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.fillText("IV. Kerjakan soal uraian berikut secara jelas dan benar!", X(58), X(106));
+      var y = 152;
+      for (var q = 1; q <= 5; q++) {
+        ctx.font = "700 " + X(20) + "px 'Plus Jakarta Sans', Arial, sans-serif"; ctx.fillStyle = "#111";
+        ctx.fillText(q + ".", X(58), X(y));
+        for (var ln = 0; ln < 6; ln++) dottedLine(ctx, 58, y + 24 + ln * 36, 942, s);
+        y += 248;
+      }
+      ctx.font = "500 " + X(15) + "px 'Plus Jakarta Sans', Arial, sans-serif"; ctx.fillStyle = "#888"; ctx.textAlign = "center";
+      ctx.fillText("Korektor Pilihan Ganda — Halaman 2 (Bagian IV Uraian)", X(500), X(1382));
+      ctx.restore();
+    }
+
+    /* ================================================================
+       STATE
+       key:  pg[20] huruf|null · bs[5][3] 'B'|'S'|null · mcma[5] array huruf
+       ans:  sama bentuknya untuk jawaban siswa yang sedang diperiksa
+       flags[q] = {type:'kosong'|'ganda'|'samar', note:'...'}
+       ================================================================ */
+    /* Jumlah soal PG Bagian I tergantung mapel: Matematika & IPA 15 soal,
+       mapel lain 25 soal. Bagian II, III, IV sama untuk semua mapel. */
+    var pgCount = 25;
+    function pgCountFor(name) {
+      var n = (name || "").toUpperCase().replace(/\s+/g, " ").trim();
+      return (n === "MATEMATIKA" || n === "IPA" || n === "ILMU PENGETAHUAN ALAM") ? 15 : 25;
+    }
+    /* ============ Skema skor ============
+       Dua pilihan cara memberi poin Bagian II & III (Bagian I selalu 1
+       poin per soal benar, Uraian selalu 0–6 per soal):
+       - "standar" (Pilihan 1): B/S 1 poin bila 3 pernyataan benar semua;
+         PG Kompleks 1 poin bila himpunan jawaban persis sama dengan kunci.
+       - "penuh" (Pilihan 2): B/S 1 poin per pernyataan yang sesuai kunci
+         (maks 3 per soal); PG Kompleks 4 poin bila silangan sama persis
+         dengan kunci, berkurang 1 poin untuk tiap silangan yang salah
+         (salah 1 = 3, salah 2 = 2, salah 3 = 1, salah semua = 0). */
+    var ESSAY_MAX = 6; // skor uraian tertinggi per soal
+    var SCHEMES = {
+      standar: { bsPerQ: 1, mcmaPerQ: 1 },
+      penuh: { bsPerQ: 3, mcmaPerQ: 4 }
+    };
+    var scoreScheme = "standar";
+    function bsMax() { return 5 * SCHEMES[scoreScheme].bsPerQ; }
+    function mcmaMax() { return 5 * SCHEMES[scoreScheme].mcmaPerQ; }
+    function essayMaxTotal() { return 5 * ESSAY_MAX; }
+    function maxTotal() { return pgCount + bsMax() + mcmaMax() + essayMaxTotal(); }
+    function maximaFor(schemeName, pc) {
+      var sc = SCHEMES[schemeName] || SCHEMES.standar;
+      return { bs: 5 * sc.bsPerQ, mcma: 5 * sc.mcmaPerQ, essay: 5 * ESSAY_MAX, total: pc + 5 * sc.bsPerQ + 5 * sc.mcmaPerQ + 5 * ESSAY_MAX };
+    }
+    function fmtNum(v) { return String(Math.round(v * 10) / 10); }
+    function blankAnswers(n) {
+      return {
+        pg: new Array(n || pgCount).fill(null),
+        bs: [0, 1, 2, 3, 4].map(function () { return [null, null, null]; }),
+        mcma: [0, 1, 2, 3, 4].map(function () { return []; })
+      };
+    }
+    function blankEssay() { return [null, null, null, null, null]; }
+    var key = blankAnswers();
+    var ans = blankAnswers();
+    var essayAns = blankEssay();  // skor uraian 0-6 per soal, diisi guru
+    var flags = {};       // kunci "pg-1".."pg-25" / "bs-1".."bs-5" / "mcma-1".."mcma-5" -> {text, dens}
+    var results = [];     // {nama, kelas, absen, pg, bs, mcma, essay, essayScores, total, nilai, wrong:{}}
+    var LETTERS = ["A", "B", "C", "D"];
+    var bsCrops = null;   // [5][3] dataURL potongan tulisan B/S dari pindaian terakhir (null bila bukan dari pindai)
+
+    /* ============ Mapel: tiap mapel punya kunci & hasil sendiri ============
+       key dan results di atas SELALU menunjuk ke data mapel aktif,
+       jadi seluruh kode penilaian/rekap tidak perlu tahu soal mapel. */
+    var subjects = {};            // nama mapel -> { key, results, scheme }
+    var currentSubject = "MAPEL 1";
+    subjects[currentSubject] = { key: key, results: results, scheme: "standar" };
+    function bindSubject() {
+      pgCount = pgCountFor(currentSubject);
+      if (!subjects[currentSubject]) subjects[currentSubject] = { key: blankAnswers(pgCount), results: [], scheme: "standar" };
+      scoreScheme = subjects[currentSubject].scheme || "standar";
+      key = subjects[currentSubject].key;
+      while (key.pg.length < pgCount) key.pg.push(null);
+      if (key.pg.length > pgCount) key.pg = key.pg.slice(0, pgCount);
+      results = subjects[currentSubject].results;
+    }
+
+    function keyMissing() {
+      var miss = [];
+      key.pg.forEach(function (v, i) { if (!v) miss.push("I." + (i + 1)); });
+      key.bs.forEach(function (row, i) { if (row.some(function (v) { return !v; })) miss.push("II." + (i + 1)); });
+      key.mcma.forEach(function (v, i) { if (!v.length) miss.push("III." + (i + 1)); });
+      return miss;
+    }
+
+    /* ============ Editor jawaban (dipakai kunci & jawaban siswa) ============ */
+    function buildEditor(rootPg, rootBs, rootMcma, data, onLightChange, flagSource, crops) {
+      rootPg.innerHTML = ""; rootBs.innerHTML = ""; rootMcma.innerHTML = "";
+      function clearFlag(row, q) {
+        if (flagSource && flagSource[q]) {
+          delete flagSource[q];
+          row.classList.remove("flagged");
+          var note = row.querySelector(".flag-note");
+          if (note) note.remove();
+        }
+      }
+      function addFlag(row, q) {
+        var flag = flagSource ? flagSource[q] : null;
+        if (!flag) return;
+        row.classList.add("flagged");
+        var note = document.createElement("span"); note.className = "flag-note";
+        note.innerHTML = flag.text + (flag.dens ? ' <span class="dens">' + flag.dens + "</span>" : "");
+        row.appendChild(note);
+      }
+      // PG: pilihan tunggal
+      data.pg.forEach(function (v, i) {
+        var row = qRow(i + 1);
+        var chips = document.createElement("span"); chips.className = "chips";
+        var btns = {};
+        LETTERS.forEach(function (L) {
+          var b = chip(L, v === L, "");
+          b.addEventListener("click", function () {
+            data.pg[i] = (data.pg[i] === L) ? null : L;
+            LETTERS.forEach(function (X) { btns[X].setAttribute("aria-pressed", data.pg[i] === X ? "true" : "false"); });
+            clearFlag(row, "pg-" + (i + 1));
+            if (onLightChange) onLightChange();
+          });
+          btns[L] = b; chips.appendChild(b);
+        });
+        row.appendChild(chips); addFlag(row, "pg-" + (i + 1)); rootPg.appendChild(row);
+      });
+      // B/S: 3 pernyataan
+      data.bs.forEach(function (rowData, i) {
+        var row = qRow(i + 1);
+        rowData.forEach(function (v, j) {
+          var g = document.createElement("span"); g.className = "stmt-group";
+          var lab = document.createElement("span"); lab.className = "stmt-label"; lab.textContent = (j + 1) + ".";
+          g.appendChild(lab);
+          if (crops && crops[i] && crops[i][j]) {
+            var cimg = document.createElement("img");
+            cimg.className = "bs-crop"; cimg.src = crops[i][j];
+            cimg.alt = "Potongan tulisan siswa — Benar/Salah soal " + (i + 1) + " pernyataan " + (j + 1);
+            g.appendChild(cimg);
+          }
+          var btns = {};
+          [["B", "bs-b"], ["S", "bs-s"]].forEach(function (pair) {
+            var b = chip(pair[0], v === pair[0], pair[1]);
+            b.addEventListener("click", function () {
+              data.bs[i][j] = (data.bs[i][j] === pair[0]) ? null : pair[0];
+              ["B", "S"].forEach(function (X) { btns[X].setAttribute("aria-pressed", data.bs[i][j] === X ? "true" : "false"); });
+              // Bendera baris hanya hilang setelah ketiga pernyataan terisi
+              if (data.bs[i].every(function (x) { return !!x; })) clearFlag(row, "bs-" + (i + 1));
+              if (onLightChange) onLightChange();
+            });
+            btns[pair[0]] = b; g.appendChild(b);
+          });
+          row.appendChild(g);
+        });
+        addFlag(row, "bs-" + (i + 1)); rootBs.appendChild(row);
+      });
+      // PG Kompleks: banyak pilihan
+      data.mcma.forEach(function (v, i) {
+        var row = qRow(i + 1);
+        var chips = document.createElement("span"); chips.className = "chips";
+        LETTERS.forEach(function (L) {
+          var b = chip(L, v.indexOf(L) >= 0, "");
+          b.addEventListener("click", function () {
+            var k = data.mcma[i].indexOf(L);
+            if (k >= 0) data.mcma[i].splice(k, 1); else data.mcma[i].push(L);
+            b.setAttribute("aria-pressed", data.mcma[i].indexOf(L) >= 0 ? "true" : "false");
+            clearFlag(row, "mcma-" + (i + 1));
+            if (onLightChange) onLightChange();
+          });
+          chips.appendChild(b);
+        });
+        row.appendChild(chips); addFlag(row, "mcma-" + (i + 1)); rootMcma.appendChild(row);
+      });
+    }
+    // Editor skor uraian: chip 0-6 per soal (hanya di panel Periksa)
+    function buildEssayEditor() {
+      var root = document.getElementById("ans-essay");
+      if (!root) return;
+      root.innerHTML = "";
+      essayAns.forEach(function (v, i) {
+        var row = qRow(i + 1);
+        var chips = document.createElement("span"); chips.className = "chips";
+        [0, 1, 2, 3, 4, 5, 6].forEach(function (sv) {
+          var b = chip(String(sv), v === sv, "");
+          b.setAttribute("aria-label", "Skor uraian soal " + (i + 1) + ": " + sv);
+          b.addEventListener("click", function () {
+            essayAns[i] = (essayAns[i] === sv) ? null : sv;
+            Array.prototype.forEach.call(chips.children, function (c, k) {
+              c.setAttribute("aria-pressed", essayAns[i] === k ? "true" : "false");
+            });
+          });
+          chips.appendChild(b);
+        });
+        row.appendChild(chips);
+        root.appendChild(row);
+      });
+    }
+    function qRow(qnum) {
+      var row = document.createElement("div");
+      row.className = "qrow";
+      var n = document.createElement("span"); n.className = "qnum"; n.textContent = qnum;
+      row.appendChild(n);
+      return row;
+    }
+    function chip(label, pressed, extraClass) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip " + extraClass;
+      b.textContent = label; b.setAttribute("aria-pressed", pressed ? "true" : "false");
+      return b;
+    }
+
+    function updateKeyProgress() {
+      var miss = keyMissing();
+      var el = document.getElementById("key-progress");
+      if (!miss.length) el.innerHTML = 'Kunci lengkap: <span class="ok">semua terisi (' + pgCount + ' PG · 5 soal B/S · 5 PG Kompleks).</span>';
+      else el.innerHTML = '<span class="miss">Kunci belum lengkap — belum diisi: ' + miss.join(", ") + "</span>";
+    }
+    function renderKey() {
+      buildEditor(document.getElementById("key-pg"), document.getElementById("key-bs"), document.getElementById("key-mcma"), key, updateKeyProgress, null);
+      updateKeyProgress();
+    }
+    function renderAns() {
+      buildEditor(document.getElementById("ans-pg"), document.getElementById("ans-bs"), document.getElementById("ans-mcma"), ans, null, flags, bsCrops);
+      buildEssayEditor();
+    }
+    </script>
+
+    <script>
+    "use strict";
+    /* ================================================================
+       PEMBACAAN KAMERA
+       1) cari 4 kotak penanda di sudut foto (komponen gelap terbesar
+          yang masuk akal di tiap sudut)
+       2) luruskan foto ke ukuran kanonik dengan homografi
+       3) ukur kepadatan tinta di bagian dalam tiap kotak jawaban
+       ================================================================ */
+    function grayOf(canvas) {
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      var d = img.data, g = new Uint8Array(canvas.width * canvas.height);
+      for (var i = 0, p = 0; i < d.length; i += 4, p++) {
+        g[p] = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
+      }
+      return g;
+    }
+    function otsu(gray, n) {
+      var hist = new Array(256).fill(0), i;
+      for (i = 0; i < n; i++) hist[gray[i]]++;
+      var sum = 0; for (i = 0; i < 256; i++) sum += i * hist[i];
+      var sumB = 0, wB = 0, max = 0, thr = 128;
+      for (i = 0; i < 256; i++) {
+        wB += hist[i]; if (!wB) continue;
+        var wF = n - wB; if (!wF) break;
+        sumB += i * hist[i];
+        var mF = (sum - sumB) / wF, mB = sumB / wB;
+        var between = wB * wF * (mB - mF) * (mB - mF);
+        if (between > max) { max = between; thr = i; }
+      }
+      return Math.min(200, Math.max(70, thr));
+    }
+    function findMarkers(photoCanvas) {
+      // Perkecil untuk pencarian komponen
+      var sw = Math.min(640, photoCanvas.width);
+      var scale = sw / photoCanvas.width;
+      var sh = Math.round(photoCanvas.height * scale);
+      var small = document.createElement("canvas"); small.width = sw; small.height = sh;
+      small.getContext("2d").drawImage(photoCanvas, 0, 0, sw, sh);
+      var g = grayOf(small), n = sw * sh, thr = otsu(g, n);
+      var dark = new Uint8Array(n);
+      for (var i = 0; i < n; i++) dark[i] = g[i] < thr ? 1 : 0;
+      // Pelabelan komponen (flood fill iteratif)
+      var label = new Int32Array(n).fill(-1);
+      var comps = [], stack = [];
+      for (var start = 0; start < n; start++) {
+        if (!dark[start] || label[start] >= 0) continue;
+        var id = comps.length, area = 0, sx = 0, sy = 0, minx = sw, maxx = 0, miny = sh, maxy = 0;
+        stack.length = 0; stack.push(start); label[start] = id;
+        while (stack.length) {
+          var p = stack.pop(), px = p % sw, py = (p / sw) | 0;
+          area++; sx += px; sy += py;
+          if (px < minx) minx = px; if (px > maxx) maxx = px;
+          if (py < miny) miny = py; if (py > maxy) maxy = py;
+          if (px > 0 && dark[p - 1] && label[p - 1] < 0) { label[p - 1] = id; stack.push(p - 1); }
+          if (px < sw - 1 && dark[p + 1] && label[p + 1] < 0) { label[p + 1] = id; stack.push(p + 1); }
+          if (py > 0 && dark[p - sw] && label[p - sw] < 0) { label[p - sw] = id; stack.push(p - sw); }
+          if (py < sh - 1 && dark[p + sw] && label[p + sw] < 0) { label[p + sw] = id; stack.push(p + sw); }
+        }
+        comps.push({ area: area, cx: sx / area, cy: sy / area, bw: maxx - minx + 1, bh: maxy - miny + 1 });
+      }
+      var cands = comps.filter(function (c) {
+        var frac = c.area / n;
+        var fill = c.area / (c.bw * c.bh);
+        var asp = c.bw / c.bh;
+        return frac > 0.0004 && frac < 0.09 && fill > 0.6 && asp > 0.5 && asp < 2.0 && c.bw > sw * 0.008 && c.bh > sh * 0.008;
+      });
+      if (cands.length < 4) return null;
+      var corners = [ [0, 0], [sw, 0], [0, sh], [sw, sh] ];
+      var used = {}, pts = [];
+      for (var k = 0; k < 4; k++) {
+        var best = null, bestD = 1e18;
+        cands.forEach(function (c, ci) {
+          if (used[ci]) return;
+          // centroid harus berada di kuadran sudutnya
+          if (k === 0 && (c.cx > sw * 0.45 || c.cy > sh * 0.45)) return;
+          if (k === 1 && (c.cx < sw * 0.55 || c.cy > sh * 0.45)) return;
+          if (k === 2 && (c.cx > sw * 0.45 || c.cy < sh * 0.55)) return;
+          if (k === 3 && (c.cx < sw * 0.55 || c.cy < sh * 0.55)) return;
+          var dx = c.cx - corners[k][0], dy = c.cy - corners[k][1], d = dx * dx + dy * dy;
+          if (d < bestD) { bestD = d; best = ci; }
+        });
+        if (best === null) return null;
+        used[best] = true;
+        pts.push([cands[best].cx / scale, cands[best].cy / scale]); // kembali ke koordinat foto asli
+      }
+      return pts;
+    }
+    function solveHomography(src, dst) {
+      // Cari H (3x3, h33=1) dengan H * src = dst
+      var A = [], b = [];
+      for (var i = 0; i < 4; i++) {
+        var x = src[i][0], y = src[i][1], X = dst[i][0], Y = dst[i][1];
+        A.push([x, y, 1, 0, 0, 0, -X * x, -X * y]); b.push(X);
+        A.push([0, 0, 0, x, y, 1, -Y * x, -Y * y]); b.push(Y);
+      }
+      var n = 8, r, c, p;
+      for (c = 0; c < n; c++) {
+        var piv = c; for (r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+        if (Math.abs(A[piv][c]) < 1e-12) return null;
+        var tmp = A[c]; A[c] = A[piv]; A[piv] = tmp;
+        var tb = b[c]; b[c] = b[piv]; b[piv] = tb;
+        for (r = 0; r < n; r++) {
+          if (r === c) continue;
+          var f = A[r][c] / A[c][c];
+          for (p = c; p < n; p++) A[r][p] -= f * A[c][p];
+          b[r] -= f * b[c];
+        }
+      }
+      var h = []; for (i = 0; i < n; i++) h.push(b[i] / A[i][i]);
+      return [ [h[0], h[1], h[2]], [h[3], h[4], h[5]], [h[6], h[7], 1] ];
+    }
+    function applyH(H, x, y) {
+      var w = H[2][0] * x + H[2][1] * y + H[2][2];
+      return [ (H[0][0] * x + H[0][1] * y + H[0][2]) / w, (H[1][0] * x + H[1][1] * y + H[1][2]) / w ];
+    }
+    /* Ambang baca silang. Kepadatan silang diukur pada BINGKAI sel di luar
+       area huruf tercetak (huruf hanya menempati tengah sel), jadi tinta
+       huruf tidak terhitung dan sel kosong terbaca ~0; silang memenuhi
+       bingkai itu. Karena itu ambang mutlak saja cukup — termasuk bila
+       keempat sel sama-sama tersilang (PG Kompleks). */
+    var CROSS_ABS = 0.20, FAINT_ABS = 0.10;
+    function processCanvas(photoCanvas, opts) {
+      // Batasi ukuran kerja
+      var maxDim = 1400, sc = Math.min(1, maxDim / Math.max(photoCanvas.width, photoCanvas.height));
+      var work = document.createElement("canvas");
+      work.width = Math.round(photoCanvas.width * sc); work.height = Math.round(photoCanvas.height * sc);
+      work.getContext("2d").drawImage(photoCanvas, 0, 0, work.width, work.height);
+      var Hinv = null;
+      if (opts && opts.pageCorners) {
+        // Mode TANPA PENANDA: sudut halaman (koordinat foto asli, urutan
+        // TL, TR, BL, BR) dipetakan ke sudut kanvas kanonik (tepi kertas).
+        var pc = opts.pageCorners.map(function (p) { return [p[0] * sc, p[1] * sc]; });
+        Hinv = solveHomography([[0, 0], [SHEET_W, 0], [0, SHEET_H], [SHEET_W, SHEET_H]], pc); // kanonik -> foto
+        if (!Hinv) return { ok: false, error: "Posisi sudut halaman tidak dapat diluruskan. Geser lagi keempat titiknya tepat ke sudut kertas, atau foto ulang lebih tegak dari atas." };
+      } else {
+        var markers = findMarkers(work);
+        if (!markers) return { ok: false, error: "Penanda sudut tidak ditemukan. Pastikan keempat kotak hitam di sudut lembar terlihat utuh, kertas lurus, dan cahaya cukup terang. Bila lembarnya memang tanpa kotak hitam (lembar sekolah lama), pilih jenis lembar “Tanpa Penanda” di atas." };
+        Hinv = solveHomography(MARKER.centers, markers); // kanonik -> foto
+      }
+      if (!Hinv) return { ok: false, error: "Posisi lembar tidak dapat diluruskan. Coba foto ulang lebih tegak dari atas." };
+      var srcGray = grayOf(work), sw = work.width, sh = work.height;
+      function px(xx, yy) {
+        if (xx < 0 || yy < 0 || xx >= sw || yy >= sh) return 255;
+        return srcGray[yy * sw + xx];
+      }
+      // Warp ke kanonik
+      var W = SHEET_W, Hh = SHEET_H, canon = new Uint8Array(W * Hh);
+      for (var y = 0; y < Hh; y++) {
+        for (var x = 0; x < W; x++) {
+          var sp = applyH(Hinv, x, y), fx = sp[0], fy = sp[1];
+          var x0 = Math.floor(fx), y0 = Math.floor(fy), dx = fx - x0, dy = fy - y0;
+          canon[y * W + x] =
+            px(x0, y0) * (1 - dx) * (1 - dy) + px(x0 + 1, y0) * dx * (1 - dy) +
+            px(x0, y0 + 1) * (1 - dx) * dy + px(x0 + 1, y0 + 1) * dx * dy;
+        }
+      }
+      var thr = otsu(canon, W * Hh);
+      function density(box) {
+        // Tinta di TENGAH sel — dipakai untuk kotak tulis B/S (deteksi kosong)
+        var ix = box.x + box.w * 0.28, iy = box.y + box.h * 0.28;
+        var iw = box.w * 0.44, ih = box.h * 0.44, dark = 0, tot = 0;
+        for (var yy = iy; yy < iy + ih; yy += 2) {
+          for (var xx = ix; xx < ix + iw; xx += 2) {
+            var cxp = Math.round(xx), cyp = Math.round(yy);
+            if (cxp < 0 || cyp < 0 || cxp >= W || cyp >= Hh) continue;
+            tot++; if (canon[cyp * W + cxp] < thr) dark++;
+          }
+        }
+        return tot ? dark / tot : 0;
+      }
+      function densityCross(box) {
+        // Tinta pada BINGKAI sel, di luar area huruf tercetak di tengah:
+        // huruf tidak terhitung, silang (yang memenuhi sel) terhitung.
+        var x0 = box.x + box.w * 0.15, x1 = box.x + box.w * 0.85;
+        var y0 = box.y + box.h * 0.15, y1 = box.y + box.h * 0.85;
+        var ex0 = box.x + box.w * 0.34, ex1 = box.x + box.w * 0.66;
+        var ey0 = box.y + box.h * 0.28, ey1 = box.y + box.h * 0.72;
+        var dark = 0, tot = 0;
+        for (var yy = y0; yy < y1; yy += 2) {
+          for (var xx = x0; xx < x1; xx += 2) {
+            if (xx > ex0 && xx < ex1 && yy > ey0 && yy < ey1) continue;
+            var cxp = Math.round(xx), cyp = Math.round(yy);
+            if (cxp < 0 || cyp < 0 || cxp >= W || cyp >= Hh) continue;
+            tot++; if (canon[cyp * W + cxp] < thr) dark++;
+          }
+        }
+        return tot ? dark / tot : 0;
+      }
+      function densText(map) {
+        return LETTERS.map(function (L) { return L + " " + Math.round(map[L] * 100) + "%"; }).join(" · ");
+      }
+      var out = blankAnswers(), fl = {};
+      function flag(q, text, dens) {
+        if (fl[q]) fl[q].text += " " + text; else fl[q] = { text: text, dens: dens || "" };
+      }
+      function readRow(row) {
+        var d = {}; LETTERS.forEach(function (L) { d[L] = densityCross(row.boxes[L]); });
+        var sorted = LETTERS.slice().sort(function (a, b) { return d[b] - d[a]; });
+        var marked = LETTERS.filter(function (L) { return d[L] > CROSS_ABS; });
+        return { d: d, sorted: sorted, marked: marked };
+      }
+      // Bagian I — PG 1-15 (Matematika & IPA) atau 1-25 (mapel lain)
+      CELLS.pg.slice(0, pgCount).forEach(function (row, i) {
+        var r = readRow(row), fk = "pg-" + (i + 1);
+        if (r.marked.length === 1) out.pg[i] = r.marked[0];
+        else if (r.marked.length > 1) {
+          out.pg[i] = r.sorted[0];
+          flag(fk, "Lebih dari satu kotak tersilang — periksa mana yang dimaksud.", densText(r.d));
+        } else if (r.d[r.sorted[0]] > FAINT_ABS) {
+          out.pg[i] = r.sorted[0];
+          flag(fk, "Silang samar — periksa.", densText(r.d));
+        } else {
+          flag(fk, "Tidak terbaca ada silang — periksa.", densText(r.d));
+        }
+      });
+      // Bagian II B/S: tulisan tangan TIDAK dibaca otomatis. Yang dibuat:
+      // potongan gambar tiap kotak untuk dikonfirmasi guru, plus deteksi
+      // kotak yang tampak kosong. Jawaban B/S dibiarkan null.
+      var bsCrops = null;
+      try {
+        var canonCv = document.createElement("canvas"); canonCv.width = W; canonCv.height = Hh;
+        var cctx = canonCv.getContext("2d");
+        var idata = cctx.createImageData(W, Hh);
+        for (var p = 0; p < W * Hh; p++) {
+          var gv = canon[p];
+          idata.data[p * 4] = gv; idata.data[p * 4 + 1] = gv; idata.data[p * 4 + 2] = gv; idata.data[p * 4 + 3] = 255;
+        }
+        cctx.putImageData(idata, 0, 0);
+        bsCrops = CELLS.bs.map(function (row) {
+          return row.stmts.map(function (st) {
+            var b = st.box, m = 12;
+            var sx = Math.max(0, b.x - m), sy = Math.max(0, b.y - m);
+            var swd = Math.min(W - sx, b.w + m * 2), shg = Math.min(Hh - sy, b.h + m * 2);
+            var crop = document.createElement("canvas");
+            crop.width = swd * 2; crop.height = shg * 2;
+            var cx2 = crop.getContext("2d");
+            cx2.fillStyle = "#ffffff"; cx2.fillRect(0, 0, crop.width, crop.height);
+            cx2.drawImage(canonCv, sx, sy, swd, shg, 0, 0, crop.width, crop.height);
+            return crop.toDataURL("image/png");
+          });
+        });
+      } catch (e) { bsCrops = null; }
+      CELLS.bs.forEach(function (row, i) {
+        var fk = "bs-" + (i + 1);
+        flag(fk, "B/S ditulis tangan — lihat potongan gambar tiap kotak, lalu ketuk B atau S untuk mengonfirmasi.", "");
+        row.stmts.forEach(function (st, j) {
+          if (density(st.box) <= 0.03) flag(fk, "Pernyataan " + (j + 1) + " tampak kosong.", "");
+        });
+      });
+      // Bagian III — PG Kompleks 1-5
+      CELLS.mcma.forEach(function (row, i) {
+        var r = readRow(row), fk = "mcma-" + (i + 1);
+        if (r.marked.length) out.mcma[i] = r.marked;
+        else if (r.d[r.sorted[0]] > FAINT_ABS) {
+          out.mcma[i] = [r.sorted[0]];
+          flag(fk, "Silang samar — periksa.", densText(r.d));
+        } else {
+          flag(fk, "Tidak terbaca ada silang — periksa.", densText(r.d));
+        }
+      });
+      return { ok: true, answers: out, flags: fl, bsCrops: bsCrops };
+    }
+
+    /* ============ Kamera & unggah ============ */
+    var stream = null, currentMode = "kamera";
+    var markerMode = "marker"; // "marker" = lembar cetakan Korektor · "nomarker" = lembar sekolah lama
+    var pendingCanvas = null;  // foto yang menunggu penyesuaian sudut (mode tanpa penanda)
+    var cornerPos = null;      // posisi titik sudut dalam persen [x,y] x4 (TL, TR, BL, BR)
+    var $ = function (id) { return document.getElementById(id); };
+    function setStatus(msg, kind) {
+      var el = $("scan-status");
+      el.textContent = msg || "";
+      el.className = "status-line" + (kind ? " " + kind : "");
+    }
+    function stopCamera() {
+      if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+      $("cam-video").hidden = true; $("cam-guide").hidden = true;
+      $("cam-capture").disabled = true;
+    }
+    function startCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setStatus("Kamera tidak tersedia di perangkat/peramban ini. Gunakan mode Unggah Foto atau Input Manual.", "err");
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+        .then(function (s) {
+          stream = s;
+          var v = $("cam-video");
+          v.srcObject = s; v.hidden = false;
+          $("cam-guide").hidden = false;
+          $("cam-msg").hidden = true;
+          $("captured-img").hidden = true;
+          $("cam-retake").hidden = true;
+          $("cam-capture").disabled = false;
+          setStatus(markerMode === "nomarker" ? "Arahkan kamera sampai seluruh halaman masuk bingkai hijau (tepi kertas terlihat semua), lalu tekan Ambil Foto & Baca." : "Arahkan kamera sampai lembar pas di bingkai, lalu tekan Ambil Foto & Baca.", "");
+          return v.play();
+        })
+        .catch(function () {
+          setStatus("Izin kamera ditolak atau kamera sibuk. Gunakan mode Unggah Foto atau Input Manual.", "err");
+        });
+    }
+    function applyReadResult(res, wasNoMarker) {
+      if (!res.ok) { setStatus(res.error, "err"); return; }
+      ans = res.answers; flags = res.flags; bsCrops = res.bsCrops || null;
+      renderAns();
+      var nFlag = Object.keys(flags).length;
+      var warn = wasNoMarker ? "Bacaan mode tanpa penanda kurang pasti dibanding lembar berpenanda — cocokkan semua jawaban dengan lembarnya, terutama baris bertanda kuning. " : "";
+      setStatus("Lembar terbaca. " + warn + (nFlag ? nFlag + " baris bertanda kuning perlu diperiksa di bawah sebelum disimpan." : "Semua baris terbaca jelas — periksa sekilas lalu simpan.") + " Untuk Bagian II, ketuk B atau S dari potongan gambar tulisannya, lalu isi skor uraian Bagian IV.", "ok");
+      $("score-box").classList.remove("show");
+    }
+    function handlePhotoCanvas(canvas) {
+      if (markerMode === "nomarker") { showCornerEditor(canvas); return; }
+      setStatus("Membaca lembar…", "");
+      // Beri kesempatan status tampil sebelum proses berat
+      setTimeout(function () {
+        var res;
+        try { res = processCanvas(canvas); }
+        catch (e) { res = { ok: false, error: "Terjadi kesalahan saat membaca foto. Coba foto ulang dengan cahaya lebih terang." }; }
+        applyReadResult(res, false);
+      }, 30);
+    }
+    /* ---- Mode tanpa penanda: tebak awal sudut halaman, lalu guru
+       menggeser titiknya tepat ke sudut kertas sebelum diluruskan ---- */
+    function guessCorners(canvas) {
+      // Tebakan awal: halaman menempati sebagian besar foto (sisakan 7% tepi).
+      // Sengaja sederhana — ketepatannya datang dari geseran guru.
+      var mx = canvas.width * 0.07, my = canvas.height * 0.07;
+      return [
+        [mx, my], [canvas.width - mx, my],
+        [mx, canvas.height - my], [canvas.width - mx, canvas.height - my]
+      ];
+    }
+    function layoutCornerHandles() {
+      if (!cornerPos) return;
+      var stage = $("corner-stage");
+      var handles = stage.querySelectorAll(".corner-handle");
+      cornerPos.forEach(function (p, i) {
+        handles[i].style.left = p[0] + "%";
+        handles[i].style.top = p[1] + "%";
+      });
+      var poly = $("corner-poly");
+      poly.setAttribute("points", [cornerPos[0], cornerPos[1], cornerPos[3], cornerPos[2]].map(function (p) { return p[0] + "," + p[1]; }).join(" "));
+    }
+    function showCornerEditor(canvas) {
+      pendingCanvas = canvas;
+      var guess = guessCorners(canvas);
+      cornerPos = guess.map(function (p) { return [p[0] / canvas.width * 100, p[1] / canvas.height * 100]; });
+      $("corner-img").src = canvas.toDataURL("image/jpeg", 0.85);
+      $("corner-editor").hidden = false;
+      layoutCornerHandles();
+      setStatus("Sesuaikan dulu 4 titik sudut di bawah ini tepat ke sudut kertas, lalu tekan Luruskan & Baca.", "");
+      $("corner-editor").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    function hideCornerEditor() {
+      $("corner-editor").hidden = true;
+      pendingCanvas = null; cornerPos = null;
+    }
+    function readFromCorners() {
+      if (!pendingCanvas || !cornerPos) return;
+      var canvas = pendingCanvas;
+      var corners = cornerPos.map(function (p) { return [p[0] / 100 * canvas.width, p[1] / 100 * canvas.height]; });
+      hideCornerEditor();
+      setStatus("Meluruskan halaman & membaca lembar…", "");
+      setTimeout(function () {
+        var res;
+        try { res = processCanvas(canvas, { pageCorners: corners }); }
+        catch (e) { res = { ok: false, error: "Terjadi kesalahan saat membaca foto. Coba foto ulang lebih tegak dan terang." }; }
+        if (!res.ok) { showCornerEditor(canvas); setStatus(res.error, "err"); return; }
+        applyReadResult(res, true);
+      }, 30);
+    }
+    function setMarkerMode(m) {
+      markerMode = m;
+      $("marker-on").setAttribute("aria-pressed", m === "marker" ? "true" : "false");
+      $("marker-off").setAttribute("aria-pressed", m === "nomarker" ? "true" : "false");
+      $("nomarker-note").hidden = m !== "nomarker";
+      var guide = $("cam-guide");
+      guide.classList.toggle("nomarker", m === "nomarker");
+      $("guide-label").textContent = m === "nomarker" ? "Seluruh halaman masuk bingkai" : "Pas di kotak hitam penanda";
+      if (m !== "nomarker") hideCornerEditor();
+      if (currentMode === "kamera" && !stream) {
+        $("cam-msg").innerHTML = m === "nomarker"
+          ? "Kamera belum menyala.<br />Tekan tombol di bawah, lalu arahkan sampai <b>seluruh halaman</b> terlihat di dalam bingkai hijau."
+          : "Kamera belum menyala.<br />Tekan tombol di bawah, lalu arahkan ke lembar jawaban sampai pas di dalam bingkai kuning.";
+      } else if (currentMode === "unggah") {
+        $("cam-msg").innerHTML = m === "nomarker"
+          ? "Pilih foto lembar sekolah lama yang sudah terisi.<br />Pastikan seluruh halaman terlihat — keempat tepi kertas masuk foto."
+          : "Pilih foto lembar jawaban yang sudah terisi.<br />Pastikan keempat kotak hitam di sudut terlihat utuh.";
+      }
+    }
+    function capturePhoto() {
+      var v = $("cam-video");
+      if (!v.videoWidth) { setStatus("Kamera belum siap. Tunggu sebentar lalu coba lagi.", "err"); return; }
+      var c = document.createElement("canvas");
+      c.width = v.videoWidth; c.height = v.videoHeight;
+      c.getContext("2d").drawImage(v, 0, 0);
+      var img = $("captured-img");
+      img.src = c.toDataURL("image/jpeg", 0.85); img.hidden = false;
+      stopCamera();
+      $("cam-msg").hidden = false;
+      $("cam-msg").innerHTML = markerMode === "nomarker"
+        ? "Foto diambil. Sesuaikan 4 titik sudut ke sudut kertas di bawah, lalu tekan Luruskan &amp; Baca."
+        : "Foto diambil. Hasil bacaan ada di bagian Periksa Jawaban di bawah.";
+      $("cam-retake").hidden = false;
+      handlePhotoCanvas(c);
+    }
+    function setMode(mode) {
+      currentMode = mode;
+      ["kamera", "unggah", "manual"].forEach(function (m) {
+        $("mode-" + m).setAttribute("aria-pressed", m === mode ? "true" : "false");
+      });
+      stopCamera();
+      hideCornerEditor();
+      $("cam-retake").hidden = true;
+      $("captured-img").hidden = true;
+      if (mode === "kamera") {
+        $("scan-area").hidden = false;
+        $("upload-label").hidden = true;
+        $("cam-start").hidden = false; $("cam-capture").hidden = false;
+        $("cam-msg").hidden = false;
+        $("cam-msg").innerHTML = markerMode === "nomarker"
+          ? "Kamera belum menyala.<br />Tekan tombol di bawah, lalu arahkan sampai seluruh halaman terlihat di dalam bingkai hijau."
+          : "Kamera belum menyala.<br />Tekan tombol di bawah, lalu arahkan ke lembar jawaban sampai pas di dalam bingkai kuning.";
+        setStatus("", "");
+      } else if (mode === "unggah") {
+        $("scan-area").hidden = false;
+        $("upload-label").hidden = false;
+        $("cam-start").hidden = true; $("cam-capture").hidden = true;
+        $("cam-msg").hidden = false;
+        $("cam-msg").innerHTML = markerMode === "nomarker"
+          ? "Pilih foto lembar sekolah lama yang sudah terisi.<br />Pastikan seluruh halaman terlihat — keempat tepi kertas masuk foto."
+          : "Pilih foto lembar jawaban yang sudah terisi.<br />Pastikan keempat kotak hitam di sudut terlihat utuh.";
+        setStatus("", "");
+      } else {
+        $("scan-area").hidden = true;
+        ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null;
+        renderAns();
+        setStatus("", "");
+        $("save-status").textContent = "";
+        $("score-box").classList.remove("show");
+      }
+    }
+
+    /* ============ Penilaian ============ */
+    function sameSet(a, b) {
+      if (a.length !== b.length) return false;
+      return a.every(function (x) { return b.indexOf(x) >= 0; });
+    }
+    function scoreAnswers(a, essayScores) {
+      var pg = 0, bs = 0, mcma = 0, essay = 0, wrong = {};
+      a.pg.forEach(function (v, i) { if (v && v === key.pg[i]) pg++; else wrong["I-" + (i + 1)] = true; });
+      a.bs.forEach(function (row, i) {
+        if (scoreScheme === "penuh") {
+          // Pilihan 2: 1 poin per pernyataan yang sesuai kunci (maks 3 per soal)
+          var got = 0;
+          row.forEach(function (v, j) { if (v && v === key.bs[i][j]) got++; });
+          bs += got;
+          if (got < 3) wrong["II-" + (i + 1)] = true;
+        } else {
+          // Pilihan 1: 1 poin hanya bila KETIGA pernyataan sesuai kunci; satu saja beda = 0
+          var allOk = row.every(function (v, j) { return !!v && v === key.bs[i][j]; });
+          if (allOk) bs++; else wrong["II-" + (i + 1)] = true;
+        }
+      });
+      a.mcma.forEach(function (v, i) {
+        if (scoreScheme === "penuh") {
+          // Pilihan 2: 4 poin bila silangan SAMA PERSIS dengan kunci, lalu
+          // berkurang 1 poin untuk tiap silangan yang salah. "Salah" =
+          // huruf kunci yang tidak disilang + huruf di luar kunci yang
+          // disilang. Salah 1 = 3, salah 2 = 2, salah 3 = 1, salah 4+ = 0.
+          var k = key.mcma[i];
+          var salah = 0;
+          LETTERS.forEach(function (L) {
+            if ((v.indexOf(L) >= 0) !== (k.indexOf(L) >= 0)) salah++;
+          });
+          var s2 = k.length ? Math.max(0, 4 - salah) : 0;
+          mcma += s2;
+          if (s2 < 4) wrong["III-" + (i + 1)] = true;
+        } else {
+          // Pilihan 1: 1 poin hanya bila himpunan silang SAMA PERSIS dengan kunci; selain itu 0
+          var s = (v.length && sameSet(v, key.mcma[i])) ? 1 : 0;
+          mcma += s;
+          if (s < 1) wrong["III-" + (i + 1)] = true;
+        }
+      });
+      (essayScores || []).forEach(function (v) { essay += (v || 0); });
+      mcma = Math.round(mcma * 10) / 10;
+      var total = Math.round((pg + bs + mcma + essay) * 10) / 10;
+      var nilai = Math.round(total / maxTotal() * 100 * 10) / 10;
+      return { pg: pg, bs: bs, mcma: mcma, essay: essay, total: total, nilai: nilai, wrong: wrong };
+    }
+
+    /* Daftar nomor soal yang belum benar dari peta wrong (kunci "I-3" dst),
+       terurut per bagian lalu nomor: ["I.3", "I.7", "II.2", "III.4"] */
+    function wrongLabels(wrong) {
+      var order = { I: 0, II: 1, III: 2 };
+      return Object.keys(wrong || {}).map(function (k) {
+        var p = k.split("-");
+        return { sec: p[0], n: parseInt(p[1], 10) || 0 };
+      }).sort(function (a, b) {
+        return ((order[a.sec] || 0) - (order[b.sec] || 0)) || (a.n - b.n);
+      }).map(function (x) { return x.sec + "." + x.n; });
+    }
+    function wrongText(wrong) {
+      var list = wrongLabels(wrong);
+      return list.length ? list.join(", ") : "Tidak ada — semua benar";
+    }
+
+    /* ============ Hasil & rekap ============ */
+    function renderHasil() {
+      updateMapelUI();
+      var n = results.length;
+      $("hasil-count").hidden = n === 0;
+      $("hasil-count").textContent = n;
+      $("hasil-empty").hidden = n > 0;
+      $("hasil-body").hidden = n === 0;
+      $("analisis-card").hidden = n === 0;
+      if (!n) return;
+      var tbody = $("rekap-tbody"); tbody.innerHTML = "";
+      var sumNilai = 0, wrongCount = {};
+      results.forEach(function (r, idx) {
+        sumNilai += r.nilai;
+        Object.keys(r.wrong).forEach(function (q) { wrongCount[q] = (wrongCount[q] || 0) + 1; });
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><span class='nama'></span><br /><span class='kelas'></span></td>" +
+          "<td class='num col-bagian'>" + fmtNum(r.pg) + "</td>" +
+          "<td class='num col-bagian'>" + fmtNum(r.bs) + "</td>" +
+          "<td class='num col-bagian'>" + fmtNum(r.mcma) + "</td>" +
+          "<td class='num col-bagian'>" + fmtNum(r.essay) + "</td>" +
+          "<td class='num'><b>" + fmtNum(r.total) + "</b></td>" +
+          "<td class='num'><b>" + fmtNum(r.nilai) + "</b></td>" +
+          "<td class='wrong-list'></td>";
+        tr.querySelector(".wrong-list").textContent = wrongText(r.wrong);
+        tr.querySelector(".nama").textContent = r.nama;
+        tr.querySelector(".kelas").textContent = (r.kelas || "—") + (r.absen ? " · No. Peserta " + r.absen : "");
+        var td = document.createElement("td");
+        var del = document.createElement("button");
+        del.className = "row-del"; del.type = "button"; del.textContent = "✕"; del.title = "Hapus hasil ini";
+        del.setAttribute("aria-label", "Hapus hasil " + r.nama);
+        del.addEventListener("click", function () { results.splice(idx, 1); renderHasil(); });
+        td.appendChild(del); tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+      $("stat-count").textContent = n;
+      $("stat-avg").textContent = Math.round(sumNilai / n * 10) / 10;
+      var hardest = null, hardestN = 0;
+      Object.keys(wrongCount).forEach(function (q) { if (wrongCount[q] > hardestN) { hardestN = wrongCount[q]; hardest = q; } });
+      $("stat-hard").textContent = hardest ? hardest.replace("-", ".") : "–";
+      // Analisis soal objektif: urut dari paling banyak salah
+      var list = $("analisis-list"); list.innerHTML = "";
+      var items = [], q;
+      for (q = 1; q <= pgCount; q++) items.push({ key: "I-" + q, label: "I." + q });
+      for (q = 1; q <= 5; q++) items.push({ key: "II-" + q, label: "II." + q });
+      for (q = 1; q <= 5; q++) items.push({ key: "III-" + q, label: "III." + q });
+      items.sort(function (a, b) { return (wrongCount[b.key] || 0) - (wrongCount[a.key] || 0); });
+      items.forEach(function (it) {
+        var w = wrongCount[it.key] || 0;
+        var div = document.createElement("div");
+        div.className = "analisis-item" + (w > 0 && w >= n / 2 ? " hard" : "");
+        div.innerHTML = "<b>" + it.label + "</b>" + (w ? w + " dari " + n + " siswa belum benar" : "Semua siswa benar");
+        list.appendChild(div);
+      });
+      // Uraian: rata-rata skor per soal
+      for (q = 1; q <= 5; q++) {
+        var sumE = 0;
+        results.forEach(function (r) { sumE += (r.essayScores && r.essayScores[q - 1]) || 0; });
+        var avg = Math.round(sumE / n * 10) / 10;
+        var divE = document.createElement("div");
+        divE.className = "analisis-item" + (avg < ESSAY_MAX / 2 ? " hard" : "");
+        divE.innerHTML = "<b>IV." + q + "</b>Uraian — rata-rata skor " + String(avg).replace(".", ",") + "/" + ESSAY_MAX;
+        list.appendChild(divE);
+      }
+    }
+
+    /* ============ XLSX sederhana (ZIP store + inline strings) ============ */
+    var CRC_TABLE = (function () {
+      var t = [];
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+    function crc32(bytes) {
+      var c = 0xFFFFFFFF;
+      for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+    function zipStore(files) {
+      var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+      function u16(v) { return [v & 0xFF, (v >> 8) & 0xFF]; }
+      function u32(v) { return [v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF, (v >> 24) & 0xFF]; }
+      files.forEach(function (f) {
+        var name = enc.encode(f.name), data = enc.encode(f.content), crc = crc32(data);
+        var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+        chunks.push(new Uint8Array(local), name, data);
+        var cen = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
+        central.push(new Uint8Array(cen), name);
+        offset += local.length + name.length + data.length;
+      });
+      var cenStart = offset, cenSize = 0;
+      central.forEach(function (c) { cenSize += c.length; });
+      var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cenSize), u32(cenStart), u16(0)));
+      return new Blob(chunks.concat(central, [end]), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    }
+    function xmlEsc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function colName(i) {
+      var s = ""; i++;
+      while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - 1 - m) / 26; }
+      return s;
+    }
+    function sheetXml(rows) {
+      var out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'];
+      rows.forEach(function (row, r) {
+        out.push('<row r="' + (r + 1) + '">');
+        row.forEach(function (cell, c) {
+          var ref = colName(c) + (r + 1);
+          if (typeof cell === "number") out.push('<c r="' + ref + '"><v>' + cell + "</v></c>");
+          else out.push('<c r="' + ref + '" t="inlineStr"><is><t>' + xmlEsc(cell) + "</t></is></c>");
+        });
+        out.push("</row>");
+      });
+      out.push("</sheetData></worksheet>");
+      return out.join("");
+    }
+    function sheetName(raw, used) {
+      var s = String(raw).replace(/[\\\/\?\*\[\]:]/g, " ").replace(/\s+/g, " ").trim();
+      if (!s) s = "Sheet";
+      if (s.length > 31) s = s.slice(0, 31).trim();
+      var base = s, k = 2;
+      while (used[s]) { var suf = " (" + k + ")"; s = base.slice(0, 31 - suf.length) + suf; k++; }
+      used[s] = true;
+      return s;
+    }
+    function downloadXlsx() {
+      // Satu sheet Rekap + satu sheet Analisis untuk TIAP mapel yang punya hasil
+      var names = Object.keys(subjects).filter(function (n) { return subjects[n].results.length > 0; });
+      if (!names.length) return;
+      var used = {}, sheets = [];
+      names.forEach(function (n) {
+        var res = subjects[n].results;
+        var pc = pgCountFor(n);
+        var mx = maximaFor(subjects[n].scheme, pc);
+        var rows = [["Rekap Nilai — " + n], ["No", "Nama", "Kelas", "Nomor Peserta", "PG (maks " + pc + ")", "Benar/Salah (maks " + mx.bs + ")", "PG Kompleks (maks " + mx.mcma + ")", "Uraian (maks " + mx.essay + ")", "Total (maks " + mx.total + ")", "Nilai", "Soal yang Salah"]];
+        res.forEach(function (r, i) {
+          rows.push([i + 1, r.nama, r.kelas || "", r.absen || "", r.pg, r.bs, r.mcma, r.essay, r.total, r.nilai, wrongText(r.wrong)]);
+        });
+        sheets.push({ name: sheetName("Rekap " + n, used), rows: rows });
+        var wrongCount = {}, cnt = res.length;
+        res.forEach(function (r) { Object.keys(r.wrong).forEach(function (q) { wrongCount[q] = (wrongCount[q] || 0) + 1; }); });
+        var rows2 = [["Analisis Soal — " + n], ["No. Soal", "Bagian", "Jumlah Siswa Belum Benar", "Jumlah Siswa Benar", "% Benar"]];
+        var q, w;
+        for (q = 1; q <= pc; q++) { w = wrongCount["I-" + q] || 0; rows2.push(["I." + q, "Pilihan Ganda", w, cnt - w, cnt ? Math.round((cnt - w) / cnt * 100) : 0]); }
+        for (q = 1; q <= 5; q++) { w = wrongCount["II-" + q] || 0; rows2.push(["II." + q, "Benar/Salah", w, cnt - w, cnt ? Math.round((cnt - w) / cnt * 100) : 0]); }
+        for (q = 1; q <= 5; q++) { w = wrongCount["III-" + q] || 0; rows2.push(["III." + q, "PG Kompleks", w, cnt - w, cnt ? Math.round((cnt - w) / cnt * 100) : 0]); }
+        for (q = 1; q <= 5; q++) {
+          var sumE = 0, notFull = 0;
+          res.forEach(function (r) { var v = (r.essayScores && r.essayScores[q - 1]) || 0; sumE += v; if (v < ESSAY_MAX) notFull++; });
+          var avgE = cnt ? sumE / cnt : 0;
+          rows2.push(["IV." + q, "Uraian", notFull, cnt - notFull, Math.round(avgE / ESSAY_MAX * 100)]);
+        }
+        sheets.push({ name: sheetName("Analisis " + n, used), rows: rows2 });
+      });
+      var ctParts = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'];
+      var wbSheets = "", wbRels = "";
+      sheets.forEach(function (sh, i) {
+        ctParts.push('<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
+        wbSheets += '<sheet name="' + xmlEsc(sh.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+        wbRels += '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      });
+      ctParts.push("</Types>");
+      var files = [
+        { name: "[Content_Types].xml", content: ctParts.join("") },
+        { name: "_rels/.rels", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+        { name: "xl/workbook.xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + wbSheets + "</sheets></workbook>" },
+        { name: "xl/_rels/workbook.xml.rels", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + wbRels + "</Relationships>" }
+      ];
+      sheets.forEach(function (sh, i) {
+        files.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", content: sheetXml(sh.rows) });
+      });
+      var blob = zipStore(files);
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Rekap-Korektor-Pilihan-Ganda.xlsx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    }
+
+    /* ============ Simpan hasil ============ */
+    function saveResult() {
+      var st = $("save-status");
+      var miss = keyMissing();
+      if (miss.length) {
+        st.textContent = "Kunci belum lengkap — belum diisi: " + miss.join(", ") + ". Lengkapi dulu di langkah 1.";
+        st.className = "status-line err";
+        switchTab("kunci");
+        return;
+      }
+      var nama = $("f-nama").value.trim().toUpperCase();
+      if (!nama) {
+        st.textContent = "Isi dulu nama siswa sebelum menyimpan.";
+        st.className = "status-line err";
+        $("f-nama").focus();
+        return;
+      }
+      // Bila jawaban berasal dari pindaian, tulisan B/S wajib sudah dikonfirmasi semua
+      if (bsCrops) {
+        var unconf = [];
+        ans.bs.forEach(function (row, i) {
+          row.forEach(function (v, j) { if (!v) unconf.push("soal II." + (i + 1) + " pernyataan " + (j + 1)); });
+        });
+        if (unconf.length) {
+          st.textContent = "Konfirmasi dulu tulisan B/S pada: " + unconf.join(", ") + ". Lihat potongan gambarnya lalu ketuk B atau S.";
+          st.className = "status-line err";
+          return;
+        }
+      }
+      // Skor uraian wajib lengkap — dinilai dari jawaban tertulis siswa
+      var essayMiss = [];
+      essayAns.forEach(function (v, i) { if (v === null || v === undefined) essayMiss.push("IV." + (i + 1)); });
+      if (essayMiss.length) {
+        st.textContent = "Isi dulu skor uraian untuk soal " + essayMiss.join(", ") + " — ketuk skor 0–6 dari jawaban tertulis siswa di halaman 2.";
+        st.className = "status-line err";
+        return;
+      }
+      var sc = scoreAnswers(ans, essayAns);
+      var kelas = $("f-kelas").value.trim().toUpperCase();
+      var absen = $("f-absen").value.trim();
+      results.push({ nama: nama, kelas: kelas, absen: absen, pg: sc.pg, bs: sc.bs, mcma: sc.mcma, essay: sc.essay, essayScores: essayAns.slice(), total: sc.total, nilai: sc.nilai, wrong: sc.wrong });
+      renderHasil();
+      $("score-big").textContent = "Nilai " + fmtNum(sc.nilai) + " — Total skor " + fmtNum(sc.total) + "/" + maxTotal();
+      $("score-parts").innerHTML =
+        "<span>PG: " + fmtNum(sc.pg) + "/" + pgCount + "</span><span>Benar/Salah: " + fmtNum(sc.bs) + "/" + bsMax() + "</span><span>PG Kompleks: " + fmtNum(sc.mcma) + "/" + mcmaMax() + "</span><span>Uraian: " + fmtNum(sc.essay) + "/" + essayMaxTotal() + "</span>";
+      $("score-wrong").innerHTML = "<b>Soal yang salah:</b> " + escHtml(wrongText(sc.wrong));
+      $("score-box").classList.add("show");
+      st.textContent = "Tersimpan: " + nama + " — Nilai " + sc.nilai + ". Siap untuk siswa berikutnya.";
+      st.className = "status-line ok";
+      // Siapkan untuk siswa berikutnya: kosongkan jawaban & nama, kelas dipertahankan
+      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null;
+      renderAns();
+      $("f-nama").value = ""; $("f-absen").value = "";
+    }
+
+    /* ============ Mapel: UI & perpindahan ============ */
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function refreshScoreTexts() {
+      var fp = $("fmt-pg");
+      if (fp) fp.innerHTML = "<b>Bagian I</b> · Pilihan Ganda 1–" + pgCount + " · A–D · 1 jawaban";
+      var kh = $("key-hint");
+      if (kh) {
+        var skorII, skorIII;
+        if (scoreScheme === "penuh") {
+          skorII = "Benar/Salah: <b>1</b> untuk tiap pernyataan yang sesuai kunci, maks <b>3</b> per soal (total maks " + bsMax() + ")";
+          skorIII = "PG Kompleks: <b>4</b> bila silangan sama persis dengan kunci, berkurang 1 poin untuk tiap silangan yang salah — salah 1 = <b>3</b>, salah 2 = <b>2</b>, salah 3 = <b>1</b>, salah semua = <b>0</b> (total maks " + mcmaMax() + ")";
+        } else {
+          skorII = "Benar/Salah: <b>1</b> bila ketiga pernyataan dalam satu soal benar semua, selain itu <b>0</b> (maks " + bsMax() + ")";
+          skorIII = "PG Kompleks: <b>1</b> bila jawaban sama persis dengan kunci, selain itu <b>0</b> (maks " + mcmaMax() + ")";
+        }
+        kh.innerHTML = "Ketuk huruf untuk mengisi kunci. Skor (Skema <b>" + (scoreScheme === "penuh" ? "Pilihan 2 — Poin per Kunci" : "Pilihan 1 — Standar") + "</b>): PG benar <b>1</b> (maks " + pgCount + ") · " + skorII + " · " + skorIII + " · Uraian <b>0–6</b> tiap soal, dinilai manual (maks " + essayMaxTotal() + "). Total maksimum <b>" + maxTotal() + "</b>, Nilai = total ÷ " + maxTotal() + " × 100.";
+      }
+      var k3 = $("key-h3-pg"); if (k3) k3.textContent = "I · Pilihan Ganda — Soal 1–" + pgCount;
+      var a3 = $("ans-h3-pg"); if (a3) a3.textContent = "I · Pilihan Ganda — Soal 1–" + pgCount;
+      var tp = $("th-pg"); if (tp) tp.innerHTML = "PG<br />(" + pgCount + ")";
+      var tb = $("th-bs"); if (tb) tb.innerHTML = "B/S<br />(" + bsMax() + ")";
+      var tm = $("th-mcma"); if (tm) tm.innerHTML = "PGK<br />(" + mcmaMax() + ")";
+      var te = $("th-essay"); if (te) te.innerHTML = "Uraian<br />(" + essayMaxTotal() + ")";
+      var tt = $("th-total"); if (tt) tt.innerHTML = "Total<br />(" + maxTotal() + ")";
+      var cap = $("sheet-cap-1");
+      if (cap) cap.textContent = "Halaman 1 — Bagian I, II, dan III (dipindai kamera) · Mapel aktif: " + currentSubject + " · PG " + pgCount + " soal";
+    }
+    function updateMapelUI() {
+      refreshScoreTexts();
+      var sStd = $("scheme-standar"), sFull = $("scheme-penuh");
+      if (sStd) sStd.setAttribute("aria-pressed", scoreScheme === "standar" ? "true" : "false");
+      if (sFull) sFull.setAttribute("aria-pressed", scoreScheme === "penuh" ? "true" : "false");
+      document.querySelectorAll(".mapel-name").forEach(function (el) { el.textContent = currentSubject; });
+      var inp = $("f-mapel");
+      if (inp && inp.value.toUpperCase() !== currentSubject) inp.value = currentSubject;
+      var dl = $("mapel-list");
+      if (dl) {
+        dl.innerHTML = "";
+        Object.keys(subjects).forEach(function (n) {
+          var o = document.createElement("option"); o.value = n; dl.appendChild(o);
+        });
+      }
+      var ms = $("mapel-summary");
+      if (ms) {
+        ms.innerHTML = "Hasil per mapel: " + Object.keys(subjects).map(function (n) {
+          var label = escHtml(n) + " (" + subjects[n].results.length + " siswa)";
+          return n === currentSubject ? "<b>" + label + "</b>" : label;
+        }).join(" · ");
+      }
+      if (typeof drawPreviews === "function") drawPreviews();
+    }
+    function switchSubject(rawName) {
+      var name = (rawName || "").trim().toUpperCase().replace(/\s+/g, " ");
+      var st = $("mapel-status");
+      if (!name) {
+        st.textContent = "Isi dulu nama mapelnya, lalu tekan Gunakan Mapel.";
+        st.className = "status-line err";
+        return;
+      }
+      currentSubject = name;
+      bindSubject();
+      // Jawaban yang sedang diperiksa dibersihkan agar tidak tercampur antar mapel
+      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null;
+      renderKey(); renderAns(); renderHasil();
+      updateMapelUI();
+      $("score-box").classList.remove("show");
+      $("save-status").textContent = "";
+      st.textContent = "Mapel aktif sekarang: " + name + ". Kunci dan hasil di bawah adalah milik mapel ini.";
+      st.className = "status-line ok";
+    }
+
+    /* ============ Skema skor: UI & perpindahan ============ */
+    function setScoreScheme(name) {
+      if (!SCHEMES[name]) return;
+      scoreScheme = name;
+      subjects[currentSubject].scheme = name;
+      refreshScoreTexts();
+      var sStd = $("scheme-standar"), sFull = $("scheme-penuh");
+      if (sStd) sStd.setAttribute("aria-pressed", name === "standar" ? "true" : "false");
+      if (sFull) sFull.setAttribute("aria-pressed", name === "penuh" ? "true" : "false");
+      $("score-box").classList.remove("show");
+    }
+
+    /* ============ Navigasi tab ============ */
+    function switchTab(name) {
+      document.querySelectorAll("nav.tabs button").forEach(function (b) {
+        b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false");
+      });
+      document.querySelectorAll("section.panel").forEach(function (p) {
+        p.classList.toggle("active", p.id === "panel-" + name);
+      });
+      if (name !== "pindai") stopCamera();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============ Inisialisasi ============ */
+    document.querySelectorAll("nav.tabs button").forEach(function (b) {
+      b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+    });
+    $("key-to-sheet").addEventListener("click", function () { switchTab("lembar"); });
+    $("sheet-to-scan").addEventListener("click", function () { switchTab("pindai"); });
+    $("key-clear").addEventListener("click", function () { key = blankAnswers(); subjects[currentSubject].key = key; renderKey(); });
+    $("mapel-apply").addEventListener("click", function () { switchSubject($("f-mapel").value); });
+    $("scheme-standar").addEventListener("click", function () { setScoreScheme("standar"); });
+    $("scheme-penuh").addEventListener("click", function () { setScoreScheme("penuh"); });
+    $("f-mapel").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); switchSubject($("f-mapel").value); }
+    });
+    $("f-mapel").addEventListener("input", function (e) { e.target.value = e.target.value.toUpperCase(); });
+    $("ans-clear").addEventListener("click", function () {
+      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null; renderAns();
+      $("score-box").classList.remove("show"); $("save-status").textContent = "";
+    });
+    $("ans-save").addEventListener("click", saveResult);
+    $("btn-xlsx").addEventListener("click", downloadXlsx);
+    $("btn-clear-all").addEventListener("click", function () { results = []; subjects[currentSubject].results = results; renderHasil(); });
+    $("cam-start").addEventListener("click", startCamera);
+    $("cam-capture").addEventListener("click", capturePhoto);
+    $("cam-retake").addEventListener("click", function () {
+      $("captured-img").hidden = true; $("cam-retake").hidden = true;
+      if (currentMode === "kamera") startCamera();
+    });
+    $("mode-kamera").addEventListener("click", function () { setMode("kamera"); });
+    $("mode-unggah").addEventListener("click", function () { setMode("unggah"); });
+    $("mode-manual").addEventListener("click", function () { setMode("manual"); });
+    $("marker-on").addEventListener("click", function () { setMarkerMode("marker"); });
+    $("marker-off").addEventListener("click", function () { setMarkerMode("nomarker"); });
+    $("corner-read").addEventListener("click", readFromCorners);
+    $("corner-cancel").addEventListener("click", function () {
+      hideCornerEditor();
+      setStatus("Penyesuaian sudut dibatalkan. Foto ulang lembarnya, pastikan seluruh halaman terlihat.", "");
+      if (currentMode === "kamera") startCamera();
+    });
+    // Seret titik sudut halaman (sentuh & mouse, lewat Pointer Events)
+    (function () {
+      var stage = $("corner-stage"), dragIdx = null;
+      function posFromEvent(e) {
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+        return [Math.max(0, Math.min(100, x)), Math.max(0, Math.min(100, y))];
+      }
+      stage.querySelectorAll(".corner-handle").forEach(function (h) {
+        h.addEventListener("pointerdown", function (e) {
+          dragIdx = parseInt(h.getAttribute("data-corner"), 10);
+          h.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+        h.addEventListener("pointermove", function (e) {
+          if (dragIdx === null || !cornerPos) return;
+          if (parseInt(h.getAttribute("data-corner"), 10) !== dragIdx) return;
+          cornerPos[dragIdx] = posFromEvent(e);
+          layoutCornerHandles();
+        });
+        ["pointerup", "pointercancel"].forEach(function (ev) {
+          h.addEventListener(ev, function () { dragIdx = null; });
+        });
+        // Tombol tidak boleh mengirim form / menggeser halaman saat diketuk
+        h.addEventListener("click", function (e) { e.preventDefault(); });
+      });
+    })();
+    $("file-input").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var url = URL.createObjectURL(f);
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext("2d").drawImage(img, 0, 0);
+        var prev = $("captured-img");
+        prev.src = url; prev.hidden = false;
+        $("cam-msg").hidden = true;
+        handlePhotoCanvas(c);
+      };
+      img.onerror = function () { setStatus("Berkas gambar tidak dapat dibuka. Pilih foto lain.", "err"); };
+      img.src = url;
+      e.target.value = "";
+    });
+    ["f-nama", "f-kelas"].forEach(function (id) {
+      $(id).addEventListener("input", function (e) { e.target.value = e.target.value.toUpperCase(); });
+    });
+
+    // Gambar pratinjau lembar (halaman 1 & 2) — jumlah PG mengikuti mapel aktif
+    function drawPreviews() {
+      drawSheet($("sheet-canvas").getContext("2d"), 1, pgCount);
+      drawSheet2($("sheet-canvas-2").getContext("2d"), 1);
+    }
+    drawPreviews();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawPreviews);
+    }
+    function downloadSheet(drawFn, filename, btn, withPg) {
+      btn.addEventListener("click", function () {
+        var big = document.createElement("canvas");
+        big.width = 2000; big.height = 2828;
+        drawFn(big.getContext("2d"), 2, withPg ? pgCount : undefined);
+        big.toBlob(function (blob) {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }, "image/png");
+      });
+    }
+    downloadSheet(drawSheet, "Lembar-Jawaban-Halaman-1.png", $("sheet-download"), true);
+    downloadSheet(drawSheet2, "Lembar-Jawaban-Halaman-2-Uraian.png", $("sheet-download-2"), false);
+
+    renderKey();
+    renderAns();
+    renderHasil();
+    updateMapelUI();
+
+    // Diekspos untuk pengujian otomatis pipa pembacaan
+    window.__korektor = { drawSheet: drawSheet, drawSheet2: drawSheet2, processCanvas: processCanvas, processNoMarker: function (c, corners) { return processCanvas(c, { pageCorners: corners }); }, guessCorners: guessCorners, CELLS: CELLS, blankAnswers: blankAnswers, blankEssay: blankEssay, scoreAnswers: scoreAnswers, subjects: subjects, pgCountFor: pgCountFor, getPgCount: function () { return pgCount; }, getSubject: function () { return currentSubject; }, switchSubject: switchSubject, setMarkerMode: setMarkerMode, getMarkerMode: function () { return markerMode; }, getScheme: function () { return scoreScheme; }, setScheme: setScoreScheme, maximaFor: maximaFor, setKey: function (k) { key = k; subjects[currentSubject].key = k; }, setEssay: function (e) { essayAns = e; }, getEssay: function () { return essayAns; } };
+    </script>
+</body>
+</html>

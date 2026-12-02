@@ -1,18 +1,24 @@
-CARA UNGGAH — Perbaruan Beranda pakmail.web.id (v24)
-=====================================================
+CARA UNGGAH — Menu Tools + Korektor Pilihan Ganda (v25)
+=======================================================
 Isi paket:
-1. index.html (beranda baru: sambutan + banner gambar tiap kartu + tulisan baru + motto)
+1. index.html (beranda + kartu menu baru "Tools")
    -> unggah ke AKAR repo (ganti index.html beranda yang lama).
-2. images/berita.png, images/perangkat.png, images/paket-soal.png,
-   images/asesmen.png, images/bahasa-inggris.png
-   -> unggah ke folder baru: images/ (di akar repo).
+2. images/tools.png (banner kartu Tools)
+   -> unggah ke folder images/ (di akar repo, bersama 5 PNG lama).
    PENTING: nama berkas harus sama persis, karena index.html memanggil
-   images/berita.png dst. Jangan ganti nama.
+   images/tools.png. Jangan ganti nama.
+3. tools/index.html (halaman bagian Tools)
+   tools/korektor-pilihan-ganda/index.html (aplikasi Korektor)
+   -> unggah ke folder baru: tools/ (di akar repo).
+   PENTING: susunan folder harus sama persis seperti di paket ini.
 
 Langkah (satu per satu, seperti biasa):
 - Buka repo pakmail di GitHub > Add file > Upload files.
 - Unggah index.html dulu (ke akar), Commit changes.
-- Buat folder images, unggah ke-5 PNG, Commit changes.
+- Unggah images/tools.png ke folder images/, Commit changes.
+- Buat folder tools, unggah tools/index.html dan
+  tools/korektor-pilihan-ganda/index.html, Commit changes.
 - Tunggu 1-3 menit, lalu cek pakmail.web.id (bersihkan cache bila perlu:
   tekan Ctrl+Shift+R di laptop / muat ulang di HP).
-- Pastikan tiap kartu menampilkan gambarnya dan tautan menu tetap jalan.
+- Pastikan kartu Tools tampil di beranda dan tautannya membuka halaman Tools,
+  lalu Korektor Pilihan Ganda bisa dibuka.
