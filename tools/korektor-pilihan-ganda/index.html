@@ -252,7 +252,6 @@
       .score-box.show { display: block; }
       .score-box .big { font-size: 1.5rem; font-weight: 800; }
       .score-parts { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; font-weight: 600; margin-top: 4px; }
-      .score-wrong { margin-top: 8px; font-size: .92rem; line-height: 1.5; }
 
       /* Results */
       .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -267,11 +266,26 @@
       table.rekap td.num, table.rekap th.num { text-align: center; }
       table.rekap .nama { font-weight: 700; word-break: break-word; }
       table.rekap .kelas { color: var(--ink-soft); font-size: .82rem; }
-      table.rekap td.wrong-list { font-size: .85rem; line-height: 1.5; min-width: 150px; }
       .row-del {
         min-width: 40px; min-height: 40px; border-radius: 9px; border: 1.5px solid var(--line);
         background: var(--surface); color: var(--bad); font-weight: 800;
       }
+      .row-detail {
+        display: block; min-height: 40px; padding: 6px 12px; margin-bottom: 6px; border-radius: 9px;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--primary);
+        font-weight: 800; font-size: .82rem; white-space: nowrap;
+      }
+      table.rekap tr.detail-row td { background: var(--surface-2); padding: 12px 10px; }
+      .detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 6px; }
+      .detail-item {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 9px;
+        padding: 7px 9px; font-size: .8rem; line-height: 1.45;
+      }
+      .detail-item b { display: block; font-size: .86rem; }
+      .detail-item span { display: block; color: var(--ink-soft); font-weight: 600; }
+      .detail-item span.d-skor { color: var(--ink); font-weight: 800; }
+      .detail-item.zero { border-color: var(--bad); background: var(--bad-bg); }
+      .detail-item.zero span.d-skor { color: var(--bad); }
       @media (max-width: 620px) {
         table.rekap .col-bagian { display: none; }
         .stat-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -501,7 +515,6 @@
           <div class="score-box" id="score-box">
             <div class="big" id="score-big"></div>
             <div class="score-parts" id="score-parts"></div>
-            <div class="score-wrong" id="score-wrong"></div>
           </div>
 
           <div class="btn-row">
@@ -516,7 +529,7 @@
       <section class="panel" id="panel-hasil" role="tabpanel" aria-labelledby="tab-hasil">
         <div class="card">
           <h2>Hasil &amp; Rekap</h2>
-          <p class="hint">Daftar siswa yang sudah dikoreksi pada sesi ini untuk mapel <b class="mapel-name">MAPEL 1</b>. Mapel lain punya daftarnya sendiri — ganti mapel di langkah 1 untuk melihatnya. Unduh rekapnya sebagai berkas Excel (satu sheet rekap dan satu sheet analisis untuk tiap mapel) sebelum halaman ditutup.</p>
+          <p class="hint">Daftar siswa yang sudah dikoreksi pada sesi ini untuk mapel <b class="mapel-name">MAPEL 1</b>. Mapel lain punya daftarnya sendiri — ganti mapel di langkah 1 untuk melihatnya. Ketuk <b>Rincian</b> pada baris siswa untuk melihat jawaban yang diinput dan skornya pada tiap soal. Unduh rekapnya sebagai berkas Excel (untuk tiap mapel: sheet rekap, analisis, jawaban per soal, dan skor per soal) sebelum halaman ditutup.</p>
           <p class="mapel-summary" id="mapel-summary"></p>
           <div id="hasil-empty" class="empty-note">Belum ada siswa yang dikoreksi untuk mapel ini. Mulai dari langkah 3 — Pindai &amp; Periksa.</div>
           <div id="hasil-body" hidden>
@@ -536,7 +549,6 @@
                     <th class="num col-bagian" id="th-essay">Uraian<br />(30)</th>
                     <th class="num" id="th-total">Total<br />(65)</th>
                     <th class="num">Nilai</th>
-                    <th>Soal yang Salah</th>
                     <th aria-label="Aksi"></th>
                   </tr>
                 </thead>
@@ -797,7 +809,7 @@
     var ans = blankAnswers();
     var essayAns = blankEssay();  // skor uraian 0-6 per soal, diisi guru
     var flags = {};       // kunci "pg-1".."pg-25" / "bs-1".."bs-5" / "mcma-1".."mcma-5" -> {text, dens}
-    var results = [];     // {nama, kelas, absen, pg, bs, mcma, essay, essayScores, total, nilai, wrong:{}}
+    var results = [];     // {nama, kelas, absen, pg, bs, mcma, essay, essayScores, total, nilai, wrong:{}, per:{skor tiap soal}, answers:{jawaban siswa per soal}}
     var LETTERS = ["A", "B", "C", "D"];
     var bsCrops = null;   // [5][3] dataURL potongan tulisan B/S dari pindaian terakhir (null bila bukan dari pindai)
     var idCrop = null;    // dataURL potongan wilayah Nama/Nomor/Kelas dari pindaian terakhir (null bila bukan dari pindai)
@@ -1446,18 +1458,24 @@
       return a.every(function (x) { return b.indexOf(x) >= 0; });
     }
     function scoreAnswers(a, essayScores) {
-      var pg = 0, bs = 0, mcma = 0, essay = 0, wrong = {};
-      a.pg.forEach(function (v, i) { if (v && v === key.pg[i]) pg++; else wrong["I-" + (i + 1)] = true; });
+      var pg = 0, bs = 0, mcma = 0, essay = 0, wrong = {}, per = {};
+      a.pg.forEach(function (v, i) {
+        var okPg = !!(v && v === key.pg[i]);
+        per["I-" + (i + 1)] = okPg ? 1 : 0;
+        if (okPg) pg++; else wrong["I-" + (i + 1)] = true;
+      });
       a.bs.forEach(function (row, i) {
         if (scoreScheme === "penuh") {
           // Pilihan 2: 1 poin per pernyataan yang sesuai kunci (maks 3 per soal)
           var got = 0;
           row.forEach(function (v, j) { if (v && v === key.bs[i][j]) got++; });
           bs += got;
+          per["II-" + (i + 1)] = got;
           if (got < 3) wrong["II-" + (i + 1)] = true;
         } else {
           // Pilihan 1: 1 poin hanya bila KETIGA pernyataan sesuai kunci; satu saja beda = 0
           var allOk = row.every(function (v, j) { return !!v && v === key.bs[i][j]; });
+          per["II-" + (i + 1)] = allOk ? 1 : 0;
           if (allOk) bs++; else wrong["II-" + (i + 1)] = true;
         }
       });
@@ -1474,11 +1492,13 @@
           });
           var s2 = k.length ? Math.max(0, 4 - salah) : 0;
           mcma += s2;
+          per["III-" + (i + 1)] = s2;
           if (s2 < 4) wrong["III-" + (i + 1)] = true;
         } else {
           // Pilihan 1: 1 poin hanya bila himpunan silang SAMA PERSIS dengan kunci; selain itu 0
           var s = (v.length && sameSet(v, key.mcma[i])) ? 1 : 0;
           mcma += s;
+          per["III-" + (i + 1)] = s;
           if (s < 1) wrong["III-" + (i + 1)] = true;
         }
       });
@@ -1486,23 +1506,31 @@
       mcma = Math.round(mcma * 10) / 10;
       var total = Math.round((pg + bs + mcma + essay) * 10) / 10;
       var nilai = Math.round(total / maxTotal() * 100 * 10) / 10;
-      return { pg: pg, bs: bs, mcma: mcma, essay: essay, total: total, nilai: nilai, wrong: wrong };
+      return { pg: pg, bs: bs, mcma: mcma, essay: essay, total: total, nilai: nilai, wrong: wrong, per: per };
     }
 
-    /* Daftar nomor soal yang belum benar dari peta wrong (kunci "I-3" dst),
-       terurut per bagian lalu nomor: ["I.3", "I.7", "II.2", "III.4"] */
-    function wrongLabels(wrong) {
-      var order = { I: 0, II: 1, III: 2 };
-      return Object.keys(wrong || {}).map(function (k) {
-        var p = k.split("-");
-        return { sec: p[0], n: parseInt(p[1], 10) || 0 };
-      }).sort(function (a, b) {
-        return ((order[a.sec] || 0) - (order[b.sec] || 0)) || (a.n - b.n);
-      }).map(function (x) { return x.sec + "." + x.n; });
-    }
-    function wrongText(wrong) {
-      var list = wrongLabels(wrong);
-      return list.length ? list.join(", ") : "Tidak ada — semua benar";
+    /* ============ Rincian per soal: jawaban siswa + skor tiap soal ============ */
+    function fmtAnsBS(row) { return row ? row.map(function (v) { return v || "·"; }).join(" ") : "—"; }
+    function fmtAnsMCMA(arr) { return (arr && arr.length) ? arr.slice().sort().join("") : "—"; }
+    /* Daftar entri rincian satu siswa: {label, jawab, kunci, skor} untuk
+       semua soal Bagian I–IV. Kunci diambil dari kunci mapel aktif —
+       hasil yang tampil di rekap memang selalu milik mapel aktif. */
+    function detailEntries(r) {
+      var out = [], i;
+      var aR = r.answers || {}, per = r.per || {};
+      for (i = 0; i < pgCount; i++) {
+        out.push({ label: "I." + (i + 1), jawab: (aR.pg && aR.pg[i]) || "—", kunci: key.pg[i] || "—", skor: ("I-" + (i + 1)) in per ? per["I-" + (i + 1)] : (r.wrong["I-" + (i + 1)] ? 0 : 1) });
+      }
+      for (i = 0; i < 5; i++) {
+        out.push({ label: "II." + (i + 1), jawab: fmtAnsBS(aR.bs && aR.bs[i]), kunci: fmtAnsBS(key.bs[i]), skor: ("II-" + (i + 1)) in per ? per["II-" + (i + 1)] : "—" });
+      }
+      for (i = 0; i < 5; i++) {
+        out.push({ label: "III." + (i + 1), jawab: fmtAnsMCMA(aR.mcma && aR.mcma[i]), kunci: fmtAnsMCMA(key.mcma[i]), skor: ("III-" + (i + 1)) in per ? per["III-" + (i + 1)] : "—" });
+      }
+      for (i = 0; i < 5; i++) {
+        out.push({ label: "IV." + (i + 1), jawab: "Tertulis", kunci: "Dinilai guru", skor: (r.essayScores && r.essayScores[i] != null) ? r.essayScores[i] : 0 });
+      }
+      return out;
     }
 
     /* ============ Hasil & rekap ============ */
@@ -1528,18 +1556,43 @@
           "<td class='num col-bagian'>" + fmtNum(r.mcma) + "</td>" +
           "<td class='num col-bagian'>" + fmtNum(r.essay) + "</td>" +
           "<td class='num'><b>" + fmtNum(r.total) + "</b></td>" +
-          "<td class='num'><b>" + fmtNum(r.nilai) + "</b></td>" +
-          "<td class='wrong-list'></td>";
-        tr.querySelector(".wrong-list").textContent = wrongText(r.wrong);
+          "<td class='num'><b>" + fmtNum(r.nilai) + "</b></td>";
         tr.querySelector(".nama").textContent = r.nama;
         tr.querySelector(".kelas").textContent = (r.kelas || "—") + (r.absen ? " · No. Peserta " + r.absen : "");
+        // Baris rincian: jawaban siswa & skor tiap soal, dibuka dari tombol Rincian
+        var dtr = document.createElement("tr");
+        dtr.className = "detail-row"; dtr.hidden = true;
+        var dtd = document.createElement("td"); dtd.colSpan = 8;
+        var dgrid = document.createElement("div"); dgrid.className = "detail-grid";
+        detailEntries(r).forEach(function (e) {
+          var item = document.createElement("div");
+          item.className = "detail-item" + (e.skor === 0 ? " zero" : "");
+          var b = document.createElement("b"); b.textContent = e.label;
+          var s1 = document.createElement("span"); s1.textContent = "Jawab: " + e.jawab;
+          var s2 = document.createElement("span"); s2.textContent = "Kunci: " + e.kunci;
+          var s3 = document.createElement("span"); s3.className = "d-skor"; s3.textContent = "Skor: " + fmtNum(e.skor);
+          item.appendChild(b); item.appendChild(s1); item.appendChild(s2); item.appendChild(s3);
+          dgrid.appendChild(item);
+        });
+        dtd.appendChild(dgrid); dtr.appendChild(dtd);
         var td = document.createElement("td");
+        var det = document.createElement("button");
+        det.className = "row-detail"; det.type = "button"; det.textContent = "Rincian";
+        det.setAttribute("aria-expanded", "false");
+        det.setAttribute("aria-label", "Lihat rincian jawaban dan skor per soal untuk " + r.nama);
+        det.addEventListener("click", function () {
+          dtr.hidden = !dtr.hidden;
+          det.setAttribute("aria-expanded", dtr.hidden ? "false" : "true");
+          det.textContent = dtr.hidden ? "Rincian" : "Tutup";
+        });
+        td.appendChild(det);
         var del = document.createElement("button");
         del.className = "row-del"; del.type = "button"; del.textContent = "✕"; del.title = "Hapus hasil ini";
         del.setAttribute("aria-label", "Hapus hasil " + r.nama);
         del.addEventListener("click", function () { results.splice(idx, 1); renderHasil(); });
         td.appendChild(del); tr.appendChild(td);
         tbody.appendChild(tr);
+        tbody.appendChild(dtr);
       });
       $("stat-count").textContent = n;
       $("stat-avg").textContent = Math.round(sumNilai / n * 10) / 10;
@@ -1645,9 +1698,9 @@
         var res = subjects[n].results;
         var pc = pgCountFor(n);
         var mx = maximaFor(subjects[n].scheme, pc);
-        var rows = [["Rekap Nilai — " + n], ["No", "Nama", "Kelas", "Nomor Peserta", "PG (maks " + pc + ")", "Benar/Salah (maks " + mx.bs + ")", "PG Kompleks (maks " + mx.mcma + ")", "Uraian (maks " + mx.essay + ")", "Total (maks " + mx.total + ")", "Nilai", "Soal yang Salah"]];
+        var rows = [["Rekap Nilai — " + n], ["No", "Nama", "Kelas", "Nomor Peserta", "PG (maks " + pc + ")", "Benar/Salah (maks " + mx.bs + ")", "PG Kompleks (maks " + mx.mcma + ")", "Uraian (maks " + mx.essay + ")", "Total (maks " + mx.total + ")", "Nilai"]];
         res.forEach(function (r, i) {
-          rows.push([i + 1, r.nama, r.kelas || "", r.absen || "", r.pg, r.bs, r.mcma, r.essay, r.total, r.nilai, wrongText(r.wrong)]);
+          rows.push([i + 1, r.nama, r.kelas || "", r.absen || "", r.pg, r.bs, r.mcma, r.essay, r.total, r.nilai]);
         });
         sheets.push({ name: sheetName("Rekap " + n, used), rows: rows });
         var wrongCount = {}, cnt = res.length;
@@ -1664,6 +1717,43 @@
           rows2.push(["IV." + q, "Uraian", notFull, cnt - notFull, Math.round(avgE / ESSAY_MAX * 100)]);
         }
         sheets.push({ name: sheetName("Analisis " + n, used), rows: rows2 });
+        // Sheet Jawaban per soal (hasil inputan siswa) & Skor per soal
+        var qLabels = [], qi;
+        for (qi = 1; qi <= pc; qi++) qLabels.push("I." + qi);
+        for (qi = 1; qi <= 5; qi++) qLabels.push("II." + qi);
+        for (qi = 1; qi <= 5; qi++) qLabels.push("III." + qi);
+        for (qi = 1; qi <= 5; qi++) qLabels.push("IV." + qi);
+        var qHead = ["No", "Nama", "Kelas", "Nomor Peserta"].concat(qLabels);
+        var rowsJ = [["Jawaban per Soal — " + n + " (Bagian IV: skor uraian yang diinput guru)"], qHead];
+        var rowsS = [["Skor per Soal — " + n], qHead.concat(["Total", "Nilai"])];
+        res.forEach(function (r, i) {
+          var aR = r.answers || {}, per = r.per || {};
+          var jRow = [i + 1, r.nama, r.kelas || "", r.absen || ""];
+          var sRow = [i + 1, r.nama, r.kelas || "", r.absen || ""];
+          var k2;
+          for (k2 = 0; k2 < pc; k2++) {
+            jRow.push((aR.pg && aR.pg[k2]) || "—");
+            sRow.push(("I-" + (k2 + 1)) in per ? per["I-" + (k2 + 1)] : (r.wrong["I-" + (k2 + 1)] ? 0 : 1));
+          }
+          for (k2 = 0; k2 < 5; k2++) {
+            jRow.push(fmtAnsBS(aR.bs && aR.bs[k2]));
+            sRow.push(("II-" + (k2 + 1)) in per ? per["II-" + (k2 + 1)] : "—");
+          }
+          for (k2 = 0; k2 < 5; k2++) {
+            jRow.push(fmtAnsMCMA(aR.mcma && aR.mcma[k2]));
+            sRow.push(("III-" + (k2 + 1)) in per ? per["III-" + (k2 + 1)] : "—");
+          }
+          for (k2 = 0; k2 < 5; k2++) {
+            var es = (r.essayScores && r.essayScores[k2] != null) ? r.essayScores[k2] : 0;
+            jRow.push(es);
+            sRow.push(es);
+          }
+          sRow.push(r.total, r.nilai);
+          rowsJ.push(jRow);
+          rowsS.push(sRow);
+        });
+        sheets.push({ name: sheetName("Jawaban " + n, used), rows: rowsJ });
+        sheets.push({ name: sheetName("Skor " + n, used), rows: rowsS });
       });
       var ctParts = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'];
       var wbSheets = "", wbRels = "";
@@ -1730,12 +1820,11 @@
       var sc = scoreAnswers(ans, essayAns);
       var kelas = $("f-kelas").value.trim().toUpperCase();
       var absen = $("f-absen").value.trim();
-      results.push({ nama: nama, kelas: kelas, absen: absen, pg: sc.pg, bs: sc.bs, mcma: sc.mcma, essay: sc.essay, essayScores: essayAns.slice(), total: sc.total, nilai: sc.nilai, wrong: sc.wrong });
+      results.push({ nama: nama, kelas: kelas, absen: absen, pg: sc.pg, bs: sc.bs, mcma: sc.mcma, essay: sc.essay, essayScores: essayAns.slice(), total: sc.total, nilai: sc.nilai, wrong: sc.wrong, per: sc.per, answers: { pg: ans.pg.slice(), bs: ans.bs.map(function (r) { return r.slice(); }), mcma: ans.mcma.map(function (r) { return r.slice(); }) } });
       renderHasil();
       $("score-big").textContent = "Nilai " + fmtNum(sc.nilai) + " — Total skor " + fmtNum(sc.total) + "/" + maxTotal();
       $("score-parts").innerHTML =
         "<span>PG: " + fmtNum(sc.pg) + "/" + pgCount + "</span><span>Benar/Salah: " + fmtNum(sc.bs) + "/" + bsMax() + "</span><span>PG Kompleks: " + fmtNum(sc.mcma) + "/" + mcmaMax() + "</span><span>Uraian: " + fmtNum(sc.essay) + "/" + essayMaxTotal() + "</span>";
-      $("score-wrong").innerHTML = "<b>Soal yang salah:</b> " + escHtml(wrongText(sc.wrong));
       $("score-box").classList.add("show");
       st.textContent = "Tersimpan: " + nama + " — Nilai " + sc.nilai + ". Siap untuk siswa berikutnya.";
       st.className = "status-line ok";

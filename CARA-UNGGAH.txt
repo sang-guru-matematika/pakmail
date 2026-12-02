@@ -1,4 +1,4 @@
-KOREKTOR — UPDATE PROFIL LEMBAR SEKOLAH (2026-12-02)
+KOREKTOR — UPDATE REKAP RINCIAN PER SOAL (2026-12-02)
 =====================================================
 Isi: 1 berkas pengganti + panduan ini.
 
@@ -8,14 +8,14 @@ Isi: 1 berkas pengganti + panduan ini.
    (TIMPA/REPLACE berkas lama di folder yang sama).
 3. Commit changes, tunggu 1-3 menit, lalu buka:
    https://pakmail.web.id/tools/korektor-pilihan-ganda/
-4. Coba pindai satu lembar sekolah: pilih profil
-   "Lembar Sekolah - SMP Negeri 4 Ungaran", foto lembar
-   dengan semua sudut terlihat, lalu periksa baris kuning
-   sebelum simpan.
 
 Yang baru di versi ini:
-- Profil "Lembar Sekolah - SMP Negeri 4 Ungaran"
-  (kisi baca diukur dari foto lembar utuh Bapak).
-- Potongan foto Nama/Nomor Peserta/Kelas tampil di atas
-  kolom ketik identitas setelah pemindaian.
-- Skema skor, rekap, dan Excel tidak berubah.
+- Rekap menampilkan hasil inputan + skor tiap soal:
+  tombol "Rincian" di baris siswa membuka daftar semua soal
+  (Jawaban, Kunci, Skor; skor 0 merah).
+- Excel per mapel kini 4 sheet: Rekap, Analisis,
+  Jawaban per Soal, Skor per Soal.
+- Daftar "Soal yang Salah" dihilangkan (sudah terlihat
+  dari skor tiap soal di Rincian).
+- Profil Lembar Sekolah, skema skor, dan Analisis Soal
+  kelas tidak berubah.
