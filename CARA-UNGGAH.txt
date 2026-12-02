@@ -1,24 +1,21 @@
-CARA UNGGAH — Menu Tools + Korektor Pilihan Ganda (v25)
-=======================================================
-Isi paket:
-1. index.html (beranda + kartu menu baru "Tools")
-   -> unggah ke AKAR repo (ganti index.html beranda yang lama).
-2. images/tools.png (banner kartu Tools)
-   -> unggah ke folder images/ (di akar repo, bersama 5 PNG lama).
-   PENTING: nama berkas harus sama persis, karena index.html memanggil
-   images/tools.png. Jangan ganti nama.
-3. tools/index.html (halaman bagian Tools)
-   tools/korektor-pilihan-ganda/index.html (aplikasi Korektor)
-   -> unggah ke folder baru: tools/ (di akar repo).
-   PENTING: susunan folder harus sama persis seperti di paket ini.
+KOREKTOR — UPDATE PROFIL LEMBAR SEKOLAH (2026-12-02)
+=====================================================
+Isi: 1 berkas pengganti + panduan ini.
 
-Langkah (satu per satu, seperti biasa):
-- Buka repo pakmail di GitHub > Add file > Upload files.
-- Unggah index.html dulu (ke akar), Commit changes.
-- Unggah images/tools.png ke folder images/, Commit changes.
-- Buat folder tools, unggah tools/index.html dan
-  tools/korektor-pilihan-ganda/index.html, Commit changes.
-- Tunggu 1-3 menit, lalu cek pakmail.web.id (bersihkan cache bila perlu:
-  tekan Ctrl+Shift+R di laptop / muat ulang di HP).
-- Pastikan kartu Tools tampil di beranda dan tautannya membuka halaman Tools,
-  lalu Korektor Pilihan Ganda bisa dibuka.
+1. Di repo pakmail (GitHub), buka folder:
+   tools/korektor-pilihan-ganda/
+2. Unggah berkas tools/korektor-pilihan-ganda/index.html dari ZIP ini
+   (TIMPA/REPLACE berkas lama di folder yang sama).
+3. Commit changes, tunggu 1-3 menit, lalu buka:
+   https://pakmail.web.id/tools/korektor-pilihan-ganda/
+4. Coba pindai satu lembar sekolah: pilih profil
+   "Lembar Sekolah - SMP Negeri 4 Ungaran", foto lembar
+   dengan semua sudut terlihat, lalu periksa baris kuning
+   sebelum simpan.
+
+Yang baru di versi ini:
+- Profil "Lembar Sekolah - SMP Negeri 4 Ungaran"
+  (kisi baca diukur dari foto lembar utuh Bapak).
+- Potongan foto Nama/Nomor Peserta/Kelas tampil di atas
+  kolom ketik identitas setelah pemindaian.
+- Skema skor, rekap, dan Excel tidak berubah.

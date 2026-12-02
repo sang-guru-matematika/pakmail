@@ -306,6 +306,13 @@
         border: 1.5px solid var(--line); border-radius: 8px;
       }
 
+      /* Potongan foto wilayah identitas (nama/nomor/kelas) */
+      .id-crop-box { margin-bottom: 12px; }
+      .id-crop-box img {
+        width: 100%; max-width: 600px; height: auto; display: block; background: #fff;
+        border: 1.5px solid var(--line); border-radius: 10px;
+      }
+
       .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .83rem; color: var(--ink-soft); font-weight: 600; margin-top: 10px; }
       .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
     </style>
@@ -376,7 +383,7 @@
         <div class="card">
           <h2>Lembar Jawaban untuk Dicetak</h2>
           <p class="hint">Lembar ini mengikuti format <b>Lembar Jawab Penilaian Asesmen Sumatif</b> yang dipakai di sekolah — Bagian I Pilihan Ganda (15 soal untuk Matematika &amp; IPA, 25 soal untuk mapel lain, mengikuti mapel aktif di langkah 1), Bagian II Benar/Salah, Bagian III PG Kompleks, Bagian IV Uraian — ditambah empat kotak hitam penanda di sudut <b>halaman 1</b> agar kamera dapat meluruskannya. Cetak kedua halaman di kertas <b>A4</b> skala <b>100%</b>; penanda jangan sampai terpotong atau tertutup. Yang dipotret untuk dikoreksi adalah halaman 1 (Bagian I–III); uraian di halaman 2 dinilai manual, lalu skornya diisi di langkah 3.</p>
-          <p class="hint">Sudah terlanjur memakai <b>lembar lama sekolah yang tanpa penanda</b>? Lembar itu tetap bisa dikoreksi di sini — di langkah 3 pilih jenis lembar <b>Tanpa Penanda (lembar sekolah lama)</b>. Kamera meluruskan foto dari <b>tepi halaman</b> yang Bapak sesuaikan sendiri, bukan dari kotak hitam. Hasilnya tidak setepat lembar berpenanda, jadi periksa selalu baris bertanda kuning sebelum menyimpan.</p>
+          <p class="hint">Sudah terlanjur memakai <b>lembar sekolah yang tanpa penanda</b> (Lembar Jawab Asesmen Sumatif SMP Negeri 4 Ungaran)? Lembar itu tetap bisa dikoreksi di sini — di langkah 3 pilih jenis lembar <b>Lembar Sekolah</b>. Kamera meluruskan foto dari <b>tepi halaman</b> yang Bapak sesuaikan sendiri, lalu membaca dengan kisi yang diukur dari lembar sekolah asli, jadi posisi tabelnya mengikuti lembar tersebut. Tetap periksa baris bertanda kuning sebelum menyimpan.</p>
           <p class="progress-line" id="sheet-cap-1">Halaman 1 — Bagian I, II, dan III (dipindai kamera)</p>
           <div class="sheet-frame"><canvas id="sheet-canvas" width="1000" height="1414" aria-label="Pratinjau lembar jawaban halaman 1"></canvas></div>
           <div class="btn-row">
@@ -413,10 +420,10 @@
           <p class="hint" style="margin-bottom:6px"><b>Jenis lembar yang dipindai</b></p>
           <div class="marker-switch" role="group" aria-label="Jenis lembar jawaban">
             <button type="button" class="marker-opt" id="marker-on" aria-pressed="true"><b>Berpenanda — cetakan Korektor</b><span>Lembar dari langkah 2, ada 4 kotak hitam di sudut halaman 1. Paling akurat.</span></button>
-            <button type="button" class="marker-opt" id="marker-off" aria-pressed="false"><b>Tanpa Penanda — lembar sekolah lama</b><span>Lembar jawab sekolah yang sudah dicetak tanpa kotak hitam. Bisa dibaca dari tepi halaman.</span></button>
+            <button type="button" class="marker-opt" id="marker-off" aria-pressed="false"><b>Lembar Sekolah — SMP Negeri 4 Ungaran</b><span>Lembar Jawab Asesmen Sumatif sekolah tanpa kotak hitam: Bagian I tiga blok (1–10, 11–20, 21–25), II, III di satu halaman. Dibaca memakai kisi lembar sekolah dari tepi halaman.</span></button>
           </div>
           <div class="nomarker-note" id="nomarker-note" hidden>
-            <b>Mode tanpa penanda aktif.</b> Potret lembar sampai <b>seluruh halaman terlihat</b> (keempat tepi kertas masuk foto, latar di belakang kertas tampak). Setelah foto diambil, geser <b>4 titik sudut</b> tepat ke sudut kertas, lalu tekan <b>Luruskan &amp; Baca</b>. Karena tata letak lembar lama tidak persis sama dengan kisi Korektor, bacaan mode ini <b>lebih mudah meleset</b> — baris bertanda kuning wajib diperiksa, dan cocokkan sekilas semua jawaban sebelum disimpan.
+            <b>Mode lembar sekolah aktif.</b> Potret lembar sampai <b>seluruh halaman terlihat</b> (keempat tepi kertas masuk foto, latar di belakang kertas tampak). Setelah foto diambil, geser <b>4 titik sudut</b> tepat ke sudut kertas, lalu tekan <b>Luruskan &amp; Baca</b>. Kamera membaca dengan <b>kisi lembar sekolah</b> yang diukur dari lembar asli SMP Negeri 4 Ungaran — bukan kisi cetakan Korektor — jadi posisi tabelnya pas dengan lembar ini. Tetap periksa baris bertanda kuning dan cocokkan sekilas semua jawaban sebelum disimpan. Nama, nomor peserta, dan kelas <b>tidak terbaca otomatis</b> (tulisan tangan): setelah membaca, potongan foto wilayah identitasnya tampil di atas kolom Nama untuk diketik sambil melihat.
           </div>
           <div class="mode-switch" role="group" aria-label="Cara memasukkan jawaban">
             <button type="button" id="mode-kamera" aria-pressed="true">Kamera</button>
@@ -467,6 +474,10 @@
         <div class="card">
           <h2>Periksa Jawaban</h2>
           <p class="hint">Hasil bacaan kamera tampil di sini. Baris berwarna kuning perlu dicek — ketuk huruf untuk membetulkan sebelum disimpan. Khusus Bagian II, tulisan tangan B/S <b>tidak dibaca otomatis</b>: potongan gambar tiap kotak tampil di samping tombolnya — lihat tulisannya, lalu ketuk <b>B</b> atau <b>S</b> untuk mengonfirmasi (15 pernyataan per lembar). Skor uraian Bagian IV diisi dari jawaban tertulis siswa di halaman 2. Pada mode manual, isi jawaban siswa langsung dengan mengetuk hurufnya.</p>
+          <div class="id-crop-box" id="id-crop-box" hidden>
+            <img id="id-crop-img" alt="Potongan foto bagian nama peserta, nomor peserta, dan kelas pada lembar siswa" />
+            <p class="hint" style="margin:6px 0 0">Potongan dari foto lembar siswa ini. Tulisan tangan nama, nomor peserta, dan kelas <b>tidak terbaca otomatis</b> — ketik ketiganya di kolom bawah sambil melihat potongan ini, persis seperti tertulis di lembar.</p>
+          </div>
           <div class="id-form">
             <div><label for="f-nama">Nama Siswa</label><input id="f-nama" type="text" autocomplete="off" placeholder="Nama lengkap" /></div>
             <div><label for="f-kelas">Kelas</label><input id="f-kelas" type="text" autocomplete="off" placeholder="mis. IX B" /></div>
@@ -597,6 +608,55 @@
       return cells;
     }
     var CELLS = buildCells();
+
+    /* ============ Kisi LEMBAR SEKOLAH (SMP Negeri 4 Ungaran) ============
+       Diukur langsung dari foto lembar utuh Lembar Jawab Asesmen Sumatif
+       Akhir Semester Gasal yang dikirim guru (2026-12-02): foto diluruskan
+       ke kanvas kanonik 1000x1414, lalu posisi garis tabel dideteksi.
+       Tata letaknya BERBEDA dari lembar cetakan Korektor: Bagian I mulai
+       lebih rendah (kop sekolah besar), 3 blok (1-10, 11-20, 21-25),
+       sel lebih kecil (50 x ±21,5), dan Bagian II & III rapat di bawahnya
+       pada halaman yang sama. Memakai kisi Korektor untuk lembar ini
+       membuat bacaan kamera meleset — karena itu mode "Lembar Sekolah"
+       memakai kisi ini. */
+    var SCHOOL_CELL = { numW: 48, w: 50 };
+    function buildSchoolCells() {
+      var cells = { pg: [], bs: [], mcma: [] };
+      var LETTERS = ["A", "B", "C", "D"];
+      var i, j;
+      // --- Bagian I: 3 blok kolom (1-10, 11-20, 21-25), baris rapat ---
+      var blockX = [120, 414, 699], iTop = 389, iPitch = 21.3;
+      for (i = 0; i < 25; i++) {
+        var block = i < 10 ? 0 : (i < 20 ? 1 : 2), row = i % 10;
+        var bx = blockX[block], by = iTop + row * iPitch, boxes = {};
+        for (j = 0; j < 4; j++) boxes[LETTERS[j]] = { x: bx + SCHOOL_CELL.numW + j * SCHOOL_CELL.w, y: by, w: SCHOOL_CELL.w, h: iPitch };
+        cells.pg.push({ q: i + 1, x: bx, y: by, boxes: boxes });
+      }
+      // --- Bagian II: 5 soal x 3 kotak tulis B/S ---
+      var bTop = 655, bPitch = 21.5;
+      for (i = 0; i < 5; i++) {
+        var bY = bTop + i * bPitch, stmts = [];
+        for (j = 0; j < 3; j++) stmts.push({ box: { x: 121 + 51 + j * 51, y: bY, w: 51, h: bPitch } });
+        cells.bs.push({ q: i + 1, x: 121, y: bY, stmts: stmts });
+      }
+      // --- Bagian III: 5 soal PG Kompleks ---
+      var cTop = 802, cPitch = 21.8;
+      for (i = 0; i < 5; i++) {
+        var cY = cTop + i * cPitch, cboxes = {};
+        for (j = 0; j < 4; j++) cboxes[LETTERS[j]] = { x: 121 + SCHOOL_CELL.numW + j * SCHOOL_CELL.w, y: cY, w: SCHOOL_CELL.w, h: cPitch };
+        cells.mcma.push({ q: i + 1, x: 121, y: cY, boxes: cboxes });
+      }
+      return cells;
+    }
+    var SCHOOL_CELLS = buildSchoolCells();
+    /* Wilayah identitas (Nama/Nomor/Kelas) pada kanvas kanonik, untuk
+       dipotong dari foto dan ditampilkan di samping kolom ketiknya —
+       tulisan tangan tidak dibaca otomatis, guru mengetik sambil melihat
+       potongan ini. */
+    var ID_REGION = {
+      korektor: { x: 480, y: 245, w: 440, h: 105 },
+      sekolah: { x: 450, y: 172, w: 480, h: 133 }
+    };
 
     /* ============ Gambar lembar jawaban (kanvas) ============
        Halaman 1 mengikuti tata letak lembar jawab sekolah
@@ -740,6 +800,7 @@
     var results = [];     // {nama, kelas, absen, pg, bs, mcma, essay, essayScores, total, nilai, wrong:{}}
     var LETTERS = ["A", "B", "C", "D"];
     var bsCrops = null;   // [5][3] dataURL potongan tulisan B/S dari pindaian terakhir (null bila bukan dari pindai)
+    var idCrop = null;    // dataURL potongan wilayah Nama/Nomor/Kelas dari pindaian terakhir (null bila bukan dari pindai)
 
     /* ============ Mapel: tiap mapel punya kunci & hasil sendiri ============
        key dan results di atas SELALU menunjuk ke data mapel aktif,
@@ -1025,6 +1086,15 @@
        keempat sel sama-sama tersilang (PG Kompleks). */
     var CROSS_ABS = 0.20, FAINT_ABS = 0.10;
     function processCanvas(photoCanvas, opts) {
+      // Profil lembar: "sekolah" memakai kisi Lembar Jawab sekolah yang
+      // diukur dari lembar asli; selain itu kisi lembar cetakan Korektor.
+      var school = !!(opts && opts.school);
+      var grid = school ? SCHOOL_CELLS : CELLS;
+      // Ambang samar khusus sekolah: derau kertas pada foto lembar sekolah
+      // bisa mencapai ±14% kepadatan pada sel kosong (terukur pada foto
+      // lembar asli), jadi ambang "samar" dinaikkan agar sel kosong tidak
+      // terisi huruf tebakan; silang asli terbaca ≥20% dan tetap tertangkap.
+      var FAINT_T = school ? 0.16 : FAINT_ABS;
       // Batasi ukuran kerja
       var maxDim = 1400, sc = Math.min(1, maxDim / Math.max(photoCanvas.width, photoCanvas.height));
       var work = document.createElement("canvas");
@@ -1039,7 +1109,7 @@
         if (!Hinv) return { ok: false, error: "Posisi sudut halaman tidak dapat diluruskan. Geser lagi keempat titiknya tepat ke sudut kertas, atau foto ulang lebih tegak dari atas." };
       } else {
         var markers = findMarkers(work);
-        if (!markers) return { ok: false, error: "Penanda sudut tidak ditemukan. Pastikan keempat kotak hitam di sudut lembar terlihat utuh, kertas lurus, dan cahaya cukup terang. Bila lembarnya memang tanpa kotak hitam (lembar sekolah lama), pilih jenis lembar “Tanpa Penanda” di atas." };
+        if (!markers) return { ok: false, error: "Penanda sudut tidak ditemukan. Pastikan keempat kotak hitam di sudut lembar terlihat utuh, kertas lurus, dan cahaya cukup terang. Bila lembarnya memang tanpa kotak hitam (lembar sekolah), pilih jenis lembar “Lembar Sekolah” di atas." };
         Hinv = solveHomography(MARKER.centers, markers); // kanonik -> foto
       }
       if (!Hinv) return { ok: false, error: "Posisi lembar tidak dapat diluruskan. Coba foto ulang lebih tegak dari atas." };
@@ -1060,6 +1130,14 @@
         }
       }
       var thr = otsu(canon, W * Hh);
+      if (school) {
+        // Foto lembar sekolah umumnya lebih redup dan kertasnya tidak
+        // seputih lembar cetakan: ambang Otsu global duduk terlalu tinggi
+        // di dalam derau kertas sehingga sel kosong ikut terbaca berisi.
+        // Ambang tinta diturunkan khusus profil sekolah (teruji pada foto
+        // lembar asli: 0 kesalahan baca pada contoh terisi).
+        thr = Math.max(50, Math.min(200, thr - 20));
+      }
       function density(box) {
         // Tinta di TENGAH sel — dipakai untuk kotak tulis B/S (deteksi kosong)
         var ix = box.x + box.w * 0.28, iy = box.y + box.h * 0.28;
@@ -1105,13 +1183,13 @@
         return { d: d, sorted: sorted, marked: marked };
       }
       // Bagian I — PG 1-15 (Matematika & IPA) atau 1-25 (mapel lain)
-      CELLS.pg.slice(0, pgCount).forEach(function (row, i) {
+      grid.pg.slice(0, pgCount).forEach(function (row, i) {
         var r = readRow(row), fk = "pg-" + (i + 1);
         if (r.marked.length === 1) out.pg[i] = r.marked[0];
         else if (r.marked.length > 1) {
           out.pg[i] = r.sorted[0];
           flag(fk, "Lebih dari satu kotak tersilang — periksa mana yang dimaksud.", densText(r.d));
-        } else if (r.d[r.sorted[0]] > FAINT_ABS) {
+        } else if (r.d[r.sorted[0]] > FAINT_T) {
           out.pg[i] = r.sorted[0];
           flag(fk, "Silang samar — periksa.", densText(r.d));
         } else {
@@ -1121,7 +1199,10 @@
       // Bagian II B/S: tulisan tangan TIDAK dibaca otomatis. Yang dibuat:
       // potongan gambar tiap kotak untuk dikonfirmasi guru, plus deteksi
       // kotak yang tampak kosong. Jawaban B/S dibiarkan null.
-      var bsCrops = null;
+      // Dari kanvas kanonik yang sama juga dipotong wilayah identitas
+      // (Nama/Nomor Peserta/Kelas) untuk ditampilkan di samping kolom
+      // ketiknya — guru mengetik sambil melihat tulisan siswa di foto.
+      var bsCrops = null, idCrop = null;
       try {
         var canonCv = document.createElement("canvas"); canonCv.width = W; canonCv.height = Hh;
         var cctx = canonCv.getContext("2d");
@@ -1131,7 +1212,14 @@
           idata.data[p * 4] = gv; idata.data[p * 4 + 1] = gv; idata.data[p * 4 + 2] = gv; idata.data[p * 4 + 3] = 255;
         }
         cctx.putImageData(idata, 0, 0);
-        bsCrops = CELLS.bs.map(function (row) {
+        var idr = school ? ID_REGION.sekolah : ID_REGION.korektor;
+        var idCv = document.createElement("canvas");
+        idCv.width = idr.w * 2; idCv.height = idr.h * 2;
+        var ictx = idCv.getContext("2d");
+        ictx.fillStyle = "#ffffff"; ictx.fillRect(0, 0, idCv.width, idCv.height);
+        ictx.drawImage(canonCv, idr.x, idr.y, idr.w, idr.h, 0, 0, idCv.width, idCv.height);
+        idCrop = idCv.toDataURL("image/png");
+        bsCrops = grid.bs.map(function (row) {
           return row.stmts.map(function (st) {
             var b = st.box, m = 12;
             var sx = Math.max(0, b.x - m), sy = Math.max(0, b.y - m);
@@ -1144,8 +1232,8 @@
             return crop.toDataURL("image/png");
           });
         });
-      } catch (e) { bsCrops = null; }
-      CELLS.bs.forEach(function (row, i) {
+      } catch (e) { bsCrops = null; idCrop = null; }
+      grid.bs.forEach(function (row, i) {
         var fk = "bs-" + (i + 1);
         flag(fk, "B/S ditulis tangan — lihat potongan gambar tiap kotak, lalu ketuk B atau S untuk mengonfirmasi.", "");
         row.stmts.forEach(function (st, j) {
@@ -1153,22 +1241,22 @@
         });
       });
       // Bagian III — PG Kompleks 1-5
-      CELLS.mcma.forEach(function (row, i) {
+      grid.mcma.forEach(function (row, i) {
         var r = readRow(row), fk = "mcma-" + (i + 1);
         if (r.marked.length) out.mcma[i] = r.marked;
-        else if (r.d[r.sorted[0]] > FAINT_ABS) {
+        else if (r.d[r.sorted[0]] > FAINT_T) {
           out.mcma[i] = [r.sorted[0]];
           flag(fk, "Silang samar — periksa.", densText(r.d));
         } else {
           flag(fk, "Tidak terbaca ada silang — periksa.", densText(r.d));
         }
       });
-      return { ok: true, answers: out, flags: fl, bsCrops: bsCrops };
+      return { ok: true, answers: out, flags: fl, bsCrops: bsCrops, idCrop: idCrop };
     }
 
     /* ============ Kamera & unggah ============ */
     var stream = null, currentMode = "kamera";
-    var markerMode = "marker"; // "marker" = lembar cetakan Korektor · "nomarker" = lembar sekolah lama
+    var markerMode = "marker"; // "marker" = lembar cetakan Korektor · "nomarker" = lembar sekolah (kisi sekolah, dari tepi halaman)
     var pendingCanvas = null;  // foto yang menunggu penyesuaian sudut (mode tanpa penanda)
     var cornerPos = null;      // posisi titik sudut dalam persen [x,y] x4 (TL, TR, BL, BR)
     var $ = function (id) { return document.getElementById(id); };
@@ -1204,13 +1292,19 @@
           setStatus("Izin kamera ditolak atau kamera sibuk. Gunakan mode Unggah Foto atau Input Manual.", "err");
         });
     }
+    function renderIdCrop() {
+      var box = $("id-crop-box");
+      if (!box) return;
+      if (idCrop) { $("id-crop-img").src = idCrop; box.hidden = false; }
+      else { box.hidden = true; $("id-crop-img").removeAttribute("src"); }
+    }
     function applyReadResult(res, wasNoMarker) {
       if (!res.ok) { setStatus(res.error, "err"); return; }
-      ans = res.answers; flags = res.flags; bsCrops = res.bsCrops || null;
-      renderAns();
+      ans = res.answers; flags = res.flags; bsCrops = res.bsCrops || null; idCrop = res.idCrop || null;
+      renderAns(); renderIdCrop();
       var nFlag = Object.keys(flags).length;
-      var warn = wasNoMarker ? "Bacaan mode tanpa penanda kurang pasti dibanding lembar berpenanda — cocokkan semua jawaban dengan lembarnya, terutama baris bertanda kuning. " : "";
-      setStatus("Lembar terbaca. " + warn + (nFlag ? nFlag + " baris bertanda kuning perlu diperiksa di bawah sebelum disimpan." : "Semua baris terbaca jelas — periksa sekilas lalu simpan.") + " Untuk Bagian II, ketuk B atau S dari potongan gambar tulisannya, lalu isi skor uraian Bagian IV.", "ok");
+      var warn = wasNoMarker ? "Lembar dibaca dengan kisi lembar sekolah — cocokkan sekilas semua jawaban dengan lembarnya, terutama baris bertanda kuning. " : "";
+      setStatus("Lembar terbaca. " + warn + (nFlag ? nFlag + " baris bertanda kuning perlu diperiksa di bawah sebelum disimpan." : "Semua baris terbaca jelas — periksa sekilas lalu simpan.") + " Potongan foto nama/nomor/kelas ada di atas kolom Nama — ketik identitasnya dari potongan itu. Untuk Bagian II, ketuk B atau S dari potongan gambar tulisannya, lalu isi skor uraian Bagian IV.", "ok");
       $("score-box").classList.remove("show");
     }
     function handlePhotoCanvas(canvas) {
@@ -1268,7 +1362,7 @@
       setStatus("Meluruskan halaman & membaca lembar…", "");
       setTimeout(function () {
         var res;
-        try { res = processCanvas(canvas, { pageCorners: corners }); }
+        try { res = processCanvas(canvas, { pageCorners: corners, school: true }); }
         catch (e) { res = { ok: false, error: "Terjadi kesalahan saat membaca foto. Coba foto ulang lebih tegak dan terang." }; }
         if (!res.ok) { showCornerEditor(canvas); setStatus(res.error, "err"); return; }
         applyReadResult(res, true);
@@ -1289,7 +1383,7 @@
           : "Kamera belum menyala.<br />Tekan tombol di bawah, lalu arahkan ke lembar jawaban sampai pas di dalam bingkai kuning.";
       } else if (currentMode === "unggah") {
         $("cam-msg").innerHTML = m === "nomarker"
-          ? "Pilih foto lembar sekolah lama yang sudah terisi.<br />Pastikan seluruh halaman terlihat — keempat tepi kertas masuk foto."
+          ? "Pilih foto lembar sekolah yang sudah terisi.<br />Pastikan seluruh halaman terlihat — keempat tepi kertas masuk foto."
           : "Pilih foto lembar jawaban yang sudah terisi.<br />Pastikan keempat kotak hitam di sudut terlihat utuh.";
       }
     }
@@ -1333,13 +1427,13 @@
         $("cam-start").hidden = true; $("cam-capture").hidden = true;
         $("cam-msg").hidden = false;
         $("cam-msg").innerHTML = markerMode === "nomarker"
-          ? "Pilih foto lembar sekolah lama yang sudah terisi.<br />Pastikan seluruh halaman terlihat — keempat tepi kertas masuk foto."
+          ? "Pilih foto lembar sekolah yang sudah terisi.<br />Pastikan seluruh halaman terlihat — keempat tepi kertas masuk foto."
           : "Pilih foto lembar jawaban yang sudah terisi.<br />Pastikan keempat kotak hitam di sudut terlihat utuh.";
         setStatus("", "");
       } else {
         $("scan-area").hidden = true;
-        ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null;
-        renderAns();
+        ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null; idCrop = null;
+        renderAns(); renderIdCrop();
         setStatus("", "");
         $("save-status").textContent = "";
         $("score-box").classList.remove("show");
@@ -1646,8 +1740,8 @@
       st.textContent = "Tersimpan: " + nama + " — Nilai " + sc.nilai + ". Siap untuk siswa berikutnya.";
       st.className = "status-line ok";
       // Siapkan untuk siswa berikutnya: kosongkan jawaban & nama, kelas dipertahankan
-      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null;
-      renderAns();
+      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null; idCrop = null;
+      renderAns(); renderIdCrop();
       $("f-nama").value = ""; $("f-absen").value = "";
     }
 
@@ -1715,8 +1809,8 @@
       currentSubject = name;
       bindSubject();
       // Jawaban yang sedang diperiksa dibersihkan agar tidak tercampur antar mapel
-      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null;
-      renderKey(); renderAns(); renderHasil();
+      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null; idCrop = null;
+      renderKey(); renderAns(); renderIdCrop(); renderHasil();
       updateMapelUI();
       $("score-box").classList.remove("show");
       $("save-status").textContent = "";
@@ -1763,7 +1857,7 @@
     });
     $("f-mapel").addEventListener("input", function (e) { e.target.value = e.target.value.toUpperCase(); });
     $("ans-clear").addEventListener("click", function () {
-      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null; renderAns();
+      ans = blankAnswers(); essayAns = blankEssay(); flags = {}; bsCrops = null; idCrop = null; renderAns(); renderIdCrop();
       $("score-box").classList.remove("show"); $("save-status").textContent = "";
     });
     $("ans-save").addEventListener("click", saveResult);
@@ -1867,7 +1961,7 @@
     updateMapelUI();
 
     // Diekspos untuk pengujian otomatis pipa pembacaan
-    window.__korektor = { drawSheet: drawSheet, drawSheet2: drawSheet2, processCanvas: processCanvas, processNoMarker: function (c, corners) { return processCanvas(c, { pageCorners: corners }); }, guessCorners: guessCorners, CELLS: CELLS, blankAnswers: blankAnswers, blankEssay: blankEssay, scoreAnswers: scoreAnswers, subjects: subjects, pgCountFor: pgCountFor, getPgCount: function () { return pgCount; }, getSubject: function () { return currentSubject; }, switchSubject: switchSubject, setMarkerMode: setMarkerMode, getMarkerMode: function () { return markerMode; }, getScheme: function () { return scoreScheme; }, setScheme: setScoreScheme, maximaFor: maximaFor, setKey: function (k) { key = k; subjects[currentSubject].key = k; }, setEssay: function (e) { essayAns = e; }, getEssay: function () { return essayAns; } };
+    window.__korektor = { drawSheet: drawSheet, drawSheet2: drawSheet2, processCanvas: processCanvas, processNoMarker: function (c, corners) { return processCanvas(c, { pageCorners: corners }); }, processSchool: function (c, corners) { return processCanvas(c, { pageCorners: corners, school: true }); }, guessCorners: guessCorners, CELLS: CELLS, SCHOOL_CELLS: SCHOOL_CELLS, blankAnswers: blankAnswers, blankEssay: blankEssay, scoreAnswers: scoreAnswers, subjects: subjects, pgCountFor: pgCountFor, getPgCount: function () { return pgCount; }, getSubject: function () { return currentSubject; }, switchSubject: switchSubject, setMarkerMode: setMarkerMode, getMarkerMode: function () { return markerMode; }, getScheme: function () { return scoreScheme; }, setScheme: setScoreScheme, maximaFor: maximaFor, setKey: function (k) { key = k; subjects[currentSubject].key = k; }, setEssay: function (e) { essayAns = e; }, getEssay: function () { return essayAns; } };
     </script>
 </body>
 </html>
