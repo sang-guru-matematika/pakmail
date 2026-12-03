@@ -1,24 +1,70 @@
-PAKMAIL.WEB.ID — PAKET v26: GAME BAHASA INGGRIS DI MENU BELAJAR BAHASA INGGRIS
-============================================================================
-Isi: 2 berkas + panduan ini.
+CARA UNGGAH — ZIP v27 (3 Paket Baru: ASAS IPS Kelas IX, ASTS PJOK Kelas IX, ASAS Bahasa Jawa Kelas VIII)
+====================================================================================================
+Repo: sang-guru-matematika/pakmail (GitHub Pages, pakmail.web.id)
+Isi ZIP ini (8 berkas):
+  1. paket-soal/smp/kelas-9/ips/index.html
+       -> PAKET BARU: ASAS IPS Kelas IX (SMP Negeri 4 Ungaran)
+          40 soal (25 PG + 5 Benar/Salah + 5 MCMA + 5 Uraian), total skor 65,
+          Simulasi ASAS 90 menit.
+  2. paket-soal/smp/kelas-9/pjok/index.html
+       -> PAKET BARU: ASTS PJOK Kelas IX (SMP Negeri 4 Ungaran)
+          35 soal (35 Pilihan Ganda; No. 26-35 satu pernyataan Benar/Salah),
+          total skor 35, Simulasi ASTS 90 menit.
+          Judul memakai ASTS sesuai kisi-kisi (Sumatif Tengah Semester).
+  3. paket-soal/smp/kelas-8/bahasa-jawa/index.html
+       -> PAKET BARU: ASAS Bahasa Jawa Kelas VIII (SMP Islam Plus Assalamah)
+          45 soal (40 Pilihan Ganda + 5 Uraian), total skor 65,
+          Simulasi ASAS 90 menit. Materi: karangan eksposisi, tembang macapat
+          (Pangkur), tembung rura basa & yogyaswara, legendha Ajisaka, cerkak,
+          unggah-ungguh basa.
+  4. paket-soal/smp/kelas-8/index.html
+       -> KATALOG Kelas 8: 1 kartu baru (Bahasa Jawa); Menyusul tinggal PJOK + Seni Budaya.
+  5. paket-soal/smp/kelas-9/index.html
+       -> KATALOG Kelas 9: 2 kartu baru (IPS, PJOK); kartu Menyusul IPS & PJOK dihapus,
+          tinggal PAI, Bahasa Inggris, Seni Budaya, Informatika.
+  6. paket-soal/smp/index.html
+       -> KATALOG SMP: Kelas 8 "9 paket tersedia" -> "10 paket tersedia";
+          Kelas 9 "4 paket tersedia" -> "6 paket tersedia".
+  7. paket-soal/index.html
+       -> KATALOG root: badge SMP 13 -> 16 paket tersedia + teks info diperbarui.
+  8. CARA-UNGGAH.txt (berkas ini).
 
-1. Di repo pakmail (GitHub), unggah berkas ini ke path yang sama:
-   - belajar-bahasa-inggris/index.html
-     (TIMPA/REPLACE berkas lama di folder yang sama)
-   - belajar-bahasa-inggris/game-pemula-sampai-ahli/index.html
-     (berkas BARU, di folder baru game-pemula-sampai-ahli/)
-2. Commit changes, tunggu 1-3 menit, lalu cek:
-   - https://pakmail.web.id/belajar-bahasa-inggris/
-     (harus tampil 2 kartu: Percakapan Sehari-hari + Game Bahasa Inggris)
-   - https://pakmail.web.id/belajar-bahasa-inggris/game-pemula-sampai-ahli/
-     (game 6 level A1-C2, 30 misi, 180 soal)
+Setelah unggah, toko jadi 62 paket (SD 46 + SMP 16); Kelas 8 jadi 10 paket, Kelas 9 jadi 6 paket.
+MAPEL_LIST di ketiga berkas paket sudah disamakan: 63 entri (60 lama + 3 baru).
 
-Yang baru di v26:
-- Kartu ke-2 di menu Belajar Bahasa Inggris:
-  "Game Bahasa Inggris — Pemula sampai Ahli"
-  (A1-C2 · 30 Misi · 180 Soal).
-- Kartu Percakapan tidak berubah isinya; subjudul halaman dan
-  Cara Memakai diperbarui supaya mencakup kedua aplikasi
-  (percakapan + game).
-- Berkas game disalin utuh dari ekspor terbaru
-  (materi lengkap bergambar + suara).
+LANGKAH UNGGAH (satu per satu, konfirmasi tiap langkah):
+  1. Buka repo pakmail di GitHub -> Add file -> Upload files.
+  2. Seret ke-8 berkas di atas SESUAI FOLDER-nya (jangan diubah namanya).
+     - ips/index.html masuk ke folder paket-soal/smp/kelas-9/ips/
+     - pjok/index.html masuk ke folder paket-soal/smp/kelas-9/pjok/
+     - bahasa-jawa/index.html masuk ke folder paket-soal/smp/kelas-8/bahasa-jawa/
+     - kelas-8/index.html menimpa berkas lama di paket-soal/smp/kelas-8/
+     - kelas-9/index.html menimpa berkas lama di paket-soal/smp/kelas-9/
+     - smp/index.html menimpa berkas lama di paket-soal/smp/
+     - index.html menimpa berkas lama di paket-soal/
+  3. Klik "Commit changes". Tunggu 1-3 menit (GitHub Pages).
+  4. Cek live: https://pakmail.web.id/paket-soal/smp/kelas-9/
+     (kartu IPS + PJOK ada; Kelas 9 "6 paket tersedia"; badge SMP jadi 16).
+
+SETELAH UNGGAH — DEPLOY #19-21 (Apps Script Daftar Pembeli):
+  Buka Code.gs. Sisipkan KETIGA BARIS ini, masing-masing SATU BARIS,
+  tepat di bawah baris jangkarnya (tiga tempat berbeda):
+  1. Di bawah baris
+       { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)" },
+     sisipkan:
+       { id: "smp-kelas-9-pjok", label: "PJOK Kelas IX (SMP)" },
+  2. Di bawah baris
+       { id: "smp-kelas-8-bahasa-inggris", label: "Bahasa Inggris Kelas VIII (SMP)" },
+     sisipkan:
+       { id: "smp-kelas-8-bahasa-jawa", label: "Bahasa Jawa Kelas VIII (SMP)" },
+  3. Di bawah baris
+       { id: "smp-kelas-9-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IX (SMP)" },
+     sisipkan:
+       { id: "smp-kelas-9-ips", label: "IPS Kelas IX (SMP)" },
+  Lalu Ctrl+S -> Deploy -> Manage deployments -> pensil -> New version -> Deploy.
+  (URL /exec TIDAK berubah. JANGAN sentuh baris PIN_ADMIN.)
+
+  Deploy #16-18 sudah selesai (tiga paket K8 v22, 2026-12-01),
+  jadi deploy ini adalah #19-21 (sekaligus 3 baris).
+  Uji alur penuh setelah deploy: daftar nama tes via Admin -> buka salah satu
+  paket baru (seperti uji v18 dulu).

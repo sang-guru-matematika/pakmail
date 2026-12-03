@@ -1,0 +1,1840 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Paket ASAS Bahasa Jawa Kelas VIII</title>
+    <style>
+      :root{
+        --bg:#dcf0fd; --bg2:#eef8ff; --card:#ffffff; --ink:#17384f; --muted:#51708499;
+        --muted2:#47687e; --primary:#0f7bd4; --primary-d:#0a5ea3; --accent:#ffb020;
+        --good:#1d9e62; --good-bg:#e2f7ec; --bad:#df463a; --bad-bg:#fdecea;
+        --warn:#e9a400; --warn-bg:#fff6da; --line:#b9dcf3; --chip:#eaf5fe;
+        --bab1:#f08c00; --bab2:#1d9e62; --bab3:#d6337f; --bab4:#0f7bd4; --bab5:#7c3aed; --bab6:#0891b2; --bab7:#b45309; --bab8:#be185d; --bab9:#0f766e;
+        --shadow:0 4px 14px rgba(23,90,140,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c2233; --bg2:#0f2a3f; --card:#17384f; --ink:#ecf7ff; --muted2:#a9c6d8;
+          --primary:#3aa0ec; --primary-d:#7cc0f5; --accent:#ffb020;
+          --good:#43d68a; --good-bg:#123d2a; --bad:#ff7a6e; --bad-bg:#4a2320;
+          --warn:#ffcf4d; --warn-bg:#4a3a10; --line:#2c5878; --chip:#1d425f;
+          --shadow:0 4px 14px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 320px,var(--bg2));color:var(--ink);
+        font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+      .wrap{max-width:880px;margin:0 auto;padding:0 16px 40px}
+      button{font-family:inherit;cursor:pointer}
+      button,[role="button"],select,input,textarea{font-family:inherit}
+
+      /* ---------- Navigasi ---------- */
+      nav.topnav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:3px solid var(--accent);
+        box-shadow:0 2px 10px rgba(23,90,140,.15)}
+      .topnav .in{max-width:880px;margin:0 auto;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap}
+      .navbtn{flex:1 1 auto;min-height:48px;border:2px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:14px;font-size:16px;font-weight:700;padding:8px 10px}
+      .navbtn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+      .view{display:none}
+      .view.active{display:block}
+
+      /* ---------- Beranda ---------- */
+      .hero{text-align:center;padding:30px 10px 8px}
+      .hero .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;
+        padding:6px 16px;border-radius:999px;font-size:15px;letter-spacing:.3px}
+      .hero h1{font-size:clamp(28px,6vw,42px);margin:14px 0 6px;line-height:1.2;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hero h1{color:#a8d8ff}}
+      .hero p.sub{font-size:clamp(16px,3.6vw,20px);color:var(--muted2);margin:4px 0 10px;font-weight:600}
+      .disclaimer{max-width:620px;margin:14px auto 0;background:var(--warn-bg);border:2px dashed var(--warn);
+        border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px}
+      .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0 8px}
+      .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+      .stat .big{font-size:34px;font-weight:900;color:var(--primary-d);line-height:1.1}
+      @media (prefers-color-scheme: dark){.stat .big{color:#a8d8ff}}
+      .stat .lbl{font-weight:700;color:var(--muted2);margin-top:4px}
+      .babgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+      .babcard{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);border-top:8px solid var(--line)}
+      .babcard h3{margin:0 0 6px;font-size:19px}
+      .babcard p{margin:0;color:var(--muted2);font-size:15.5px}
+      .babcard.b1{border-top-color:var(--bab1)} .babcard.b2{border-top-color:var(--bab2)}
+      .babcard.b3{border-top-color:var(--bab3)} .babcard.b4{border-top-color:var(--bab4)}
+      .babcard.b5{border-top-color:var(--bab5)} .babcard.b6{border-top-color:var(--bab6)}
+      .babcard.b7{border-top-color:var(--bab7)} .babcard.b8{border-top-color:var(--bab8)}
+      .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px}
+      .btn{min-height:52px;border:none;border-radius:16px;font-size:18px;font-weight:800;padding:12px 26px;
+        background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+      .btn:hover{background:var(--primary-d)}
+      .btn.orange{background:#f08c00}.btn.orange:hover{background:#c77400}
+      .btn.ghost{background:var(--card);color:var(--primary-d);border:2px solid var(--primary)}
+      .btn.small{min-height:48px;font-size:16px;padding:10px 18px;border-radius:13px}
+      a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+      .btn:disabled{opacity:.45;cursor:not-allowed}
+      .howto{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:22px;box-shadow:var(--shadow)}
+      .howto h2{margin:0 0 8px;font-size:21px}
+      .howto li{margin:5px 0}
+
+      /* ---------- Ringkasan ---------- */
+      .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 6px}
+      .sec-head h2{margin:0;font-size:clamp(23px,5vw,30px);color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.sec-head h2{color:#a8d8ff}}
+      .babsec{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:18px 0;padding:20px 22px;border-left:10px solid var(--line)}
+      .babsec.b1{border-left-color:var(--bab1)} .babsec.b2{border-left-color:var(--bab2)}
+      .babsec.b3{border-left-color:var(--bab3)} .babsec.b4{border-left-color:var(--bab4)}
+      .babsec.b5{border-left-color:var(--bab5)} .babsec.b6{border-left-color:var(--bab6)}
+      .babsec.b7{border-left-color:var(--bab7)} .babsec.b8{border-left-color:var(--bab8)}
+      .babsec h3{margin:0 0 4px;font-size:23px}
+      .babsec .tema{color:var(--muted2);font-weight:600;margin:0 0 10px}
+      .konsep{margin:0;padding:0;list-style:none}
+      .konsep li{padding:9px 0;border-bottom:1px dashed var(--line)}
+      .konsep li:last-child{border-bottom:none}
+      .konsep b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.konsep b{color:#a8d8ff}}
+      .contoh{display:block;margin-top:3px;background:var(--chip);border-radius:10px;padding:7px 12px;font-size:16px}
+      .contoh::before{content:"Contoh: ";font-weight:800}
+
+      /* ---------- Soal ---------- */
+      .qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+      .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+      .qno{background:var(--primary);color:#fff;font-weight:900;border-radius:10px;padding:3px 12px;font-size:16px}
+      .qtype{font-weight:800;font-size:13.5px;padding:4px 11px;border-radius:999px;background:var(--chip);color:var(--muted2);border:1.5px solid var(--line)}
+      .qtype.pg{background:#e3f0ff;color:#0a5ea3}.qtype.isian{background:#fff0d6;color:#8a5a00}.qtype.uraian{background:#ffe3f0;color:#9c1c58}
+      @media (prefers-color-scheme: dark){.qtype.pg{background:#173a55;color:#a8d8ff}.qtype.isian{background:#4a3a10;color:#ffcf4d}.qtype.uraian{background:#47203a;color:#ff9ec7}}
+      .qskor{margin-left:auto;font-weight:700;color:var(--muted2);font-size:14.5px}
+      .stimulus{background:var(--chip);border-left:6px solid var(--accent);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:17px}
+      .qtext{font-size:18px;font-weight:600;margin:8px 0}
+      .opts{display:grid;gap:9px;margin-top:10px}
+      .opt{min-height:52px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);
+        border-radius:13px;padding:11px 15px;font-size:17px;font-weight:600;width:100%}
+      .opt .huruf{display:inline-block;background:var(--chip);border:1.5px solid var(--line);border-radius:8px;
+        font-weight:900;padding:1px 9px;margin-right:9px}
+      .opt.sel{border-color:var(--primary);background:var(--chip)}
+      .opt.benar{border-color:var(--good);background:var(--good-bg)}
+      .opt.salah{border-color:var(--bad);background:var(--bad-bg)}
+      .opt:disabled{cursor:default;opacity:1}
+      .explain{display:none;margin-top:12px;border-radius:12px;padding:12px 15px;font-size:16px}
+      .explain.show{display:block}
+      .explain.ok{background:var(--good-bg);border:1.5px solid var(--good)}
+      .explain.no{background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .explain.info{background:var(--chip);border:1.5px solid var(--line)}
+      .explain .verdict{font-weight:900}
+      .fillin{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      .fillin input{flex:1 1 220px;min-height:52px;font-size:18px;padding:10px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink)}
+      textarea.essay{width:100%;min-height:110px;font-size:17px;padding:12px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink);resize:vertical;line-height:1.5}
+      .modelans{display:none;margin-top:12px;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 15px;font-size:16px}
+      .modelans.show{display:block}
+      .modelans h4{margin:0 0 6px}
+      .svgbox{text-align:center;margin:10px 0}
+      .svgbox svg{max-width:100%;height:auto}
+      .qimg{text-align:center;margin:10px 0 4px}
+      .qimg img{max-width:480px;width:100%;height:auto;border:2px solid #bfe6fb;border-radius:12px;background:#fff}
+      sup{font-size:.72em;line-height:0}
+      .frac{display:inline-block;vertical-align:middle;text-align:center;line-height:1.12;font-size:.86em;margin:0 .12em}
+      .frac .fnum{display:block;border-bottom:1.5px solid currentColor;padding:0 .3em}
+      .frac .fden{display:block;padding:0 .3em}
+      .sqrt{display:inline-block;white-space:nowrap}
+      .sqrt .srad{font-size:1.08em}
+      .sqrt .sbody{border-top:1.5px solid currentColor;padding:0 .12em}
+      table.ring-tab{border-collapse:collapse;margin:8px 0;width:100%}
+      table.ring-tab td,table.ring-tab th{border:1.5px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+      table.ring-tab th{background:var(--chip)}
+      .qcard{scroll-margin-top:150px}
+
+      /* ---------- Kisi-kisi ---------- */
+      .kisi-title{text-align:center;font-weight:900;font-size:clamp(18px,4.4vw,23px);line-height:1.35;margin:6px 0 14px}
+      .kisi-meta{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);margin:0 0 16px}
+      .kisi-meta table{border-collapse:collapse}
+      .kisi-meta td{padding:3.5px 14px 3.5px 0;font-size:16px;vertical-align:top}
+      .kisi-meta td:first-child{font-weight:800;white-space:nowrap}
+      table.kisi{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+      table.kisi th,table.kisi td{border:1.5px solid var(--line);padding:8px 11px;text-align:left;font-size:15.5px;vertical-align:top}
+      table.kisi thead th{background:var(--primary);color:#fff;font-size:15px}
+      table.kisi td.c{text-align:center;white-space:nowrap;font-weight:700}
+      table.kisi tr.kisi-bab td{background:var(--chip);font-weight:900;font-size:16.5px;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){table.kisi tr.kisi-bab td{color:#a8d8ff}}
+      table.kisi tr.kisi-total td{background:var(--warn-bg);font-weight:800}
+      @media (max-width:640px){
+        table.kisi thead{display:none}
+        table.kisi,table.kisi tbody,table.kisi tr,table.kisi td{display:block;width:100%}
+        table.kisi tr{border-bottom:2.5px solid var(--line)}
+        table.kisi td{border:none;padding:4px 13px}
+        table.kisi td.c{text-align:left}
+        table.kisi td[data-l]::before{content:attr(data-l)": ";font-weight:800;color:var(--muted2)}
+        table.kisi tr.kisi-bab td,table.kisi tr.kisi-total td{padding:9px 13px}
+        .kisi-meta td:first-child{white-space:normal}
+      }
+
+      /* ---------- Simulasi ---------- */
+      .simbar{position:sticky;top:70px;z-index:40;background:var(--card);border:2px solid var(--line);border-radius:16px;
+        box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+      .timer{font-size:22px;font-weight:900;background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:4px 14px;font-variant-numeric:tabular-nums}
+      .timer.kritis{color:#fff;background:var(--bad);border-color:var(--bad)}
+      .prog{flex:1 1 140px}
+      .progbar{height:12px;background:var(--chip);border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+      .progbar i{display:block;height:100%;background:var(--primary);width:0%}
+      .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin:14px 0}
+      .pal{min-height:46px;border-radius:11px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:16px;padding:4px}
+      .pal.terjawab{background:var(--good);border-color:var(--good);color:#fff}
+      .pal.ragu{background:var(--warn);border-color:var(--warn);color:#4a2f00}
+      .pal.terjawab.ragu{background:linear-gradient(135deg,var(--good) 55%,var(--warn) 55%)}
+      .pal.kini{outline:3.5px solid var(--primary);outline-offset:1px}
+      .simnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+      .simnav .btn{flex:1 1 auto}
+      .btn.ragu-on{background:var(--warn);color:#4a2f00}
+      .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--muted2);font-weight:600;margin:6px 0}
+      .legenda .kotak{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--line)}
+
+      /* ---------- Hasil ---------- */
+      .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:16px 0}
+      .scorecard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px;text-align:center;box-shadow:var(--shadow)}
+      .scorecard .angka{font-size:30px;font-weight:900;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.scorecard .angka{color:#a8d8ff}}
+      .scorecard .ket{font-weight:700;color:var(--muted2);font-size:15px}
+      .nilai-besar{background:var(--primary);color:#fff;border-radius:20px;text-align:center;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+      .nilai-besar .n{font-size:56px;font-weight:900;line-height:1}
+      .nilai-besar .p{font-size:21px;font-weight:800;margin-top:6px}
+      .selfscore{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+      .selfscore .ss{min-height:48px;min-width:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);
+        color:var(--ink);font-size:18px;font-weight:900}
+      .selfscore .ss.pick{background:var(--primary);border-color:var(--primary);color:#fff}
+      .jawaban-siswa{background:var(--chip);border-radius:10px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;font-size:16px}
+      table.rekap{width:100%;border-collapse:collapse;margin:10px 0;background:var(--card);border-radius:14px;overflow:hidden}
+      table.rekap th,table.rekap td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;font-size:16px}
+      table.rekap th{background:var(--chip)}
+
+      /* ---------- Modal ---------- */
+      .modal{display:none;position:fixed;inset:0;background:rgba(10,35,55,.55);z-index:100;align-items:center;justify-content:center;padding:18px}
+      .modal.show{display:flex}
+      .modal .box{background:var(--card);color:var(--ink);border-radius:20px;max-width:440px;width:100%;padding:24px;box-shadow:var(--shadow)}
+      .modal h3{margin:0 0 8px;font-size:22px}
+      .modal .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+      .modal .row .btn{flex:1}
+
+      @media (max-width:760px){ .simbar{top:128px} }
+      footer{text-align:center;color:var(--muted2);font-weight:700;padding:26px 16px 34px;font-size:15.5px}
+      .hidden{display:none!important}
+
+      /* ---------- Layar Kunci Nama ---------- */
+      .gate{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;align-items:center;justify-content:center;padding:20px 16px;overflow-y:auto}
+      .gate.hidden{display:none!important}
+      .gate-card{background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);max-width:480px;width:100%;padding:28px 24px;text-align:center}
+      .gate-card .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;padding:6px 16px;border-radius:999px;font-size:14px;letter-spacing:.3px}
+      .gate-card h1{font-size:clamp(24px,5.5vw,32px);margin:14px 0 8px;line-height:1.25;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.gate-card h1{color:#a8d8ff}}
+      .gate-card .gate-sub{font-size:17px;font-weight:600;margin:6px 0 4px}
+      .gate-card .gate-note{font-size:15px;color:var(--muted2);font-weight:600;margin:0 0 20px}
+      .gate-field{text-align:left;margin:0 0 6px}
+      .gate-field label{display:block;font-weight:800;font-size:16px;margin-bottom:7px}
+      .gate-field input{width:100%;min-height:54px;font-size:18px;padding:12px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+      .gate-field input:focus{outline:3px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+      #gate-nama,#admin-new-nama,#admin-new-ket{text-transform:uppercase}
+      #gate-nama::placeholder,#admin-new-nama::placeholder,#admin-new-ket::placeholder{text-transform:none}
+      .owner-bar .milik b,.hasil-nama b,.admin-row .info b{text-transform:uppercase}
+      .gate-error{display:none;text-align:left;color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad);border-radius:12px;padding:10px 13px;font-weight:700;font-size:15.5px;margin:10px 0 0}
+      .gate-error.show{display:block}
+      .gate-card .btn{width:100%;margin-top:16px}
+      body.locked{overflow:hidden}
+
+      /* ---------- Bar Pemilik Paket ---------- */
+      .owner-bar{max-width:880px;margin:0 auto;padding:10px 16px 0}
+      .owner-bar .in{background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .owner-bar .milik{font-weight:700;font-size:16px;flex:1 1 180px;min-width:0;overflow-wrap:break-word}
+      .owner-bar .milik b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.owner-bar .milik b{color:#a8d8ff}}
+      .btn-ganti{min-height:44px;border:2px solid var(--primary);background:var(--card);color:var(--primary-d);border-radius:11px;font-size:15px;font-weight:800;padding:8px 16px}
+      .hasil-nama{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700;font-size:17px;margin:14px 0 0;box-shadow:var(--shadow)}
+      .hasil-nama b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hasil-nama b{color:#a8d8ff}}
+      .gate-system-msg{display:none;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 14px;font-weight:700;font-size:15.5px;margin:0 0 14px;text-align:left}
+      .gate-system-msg.show{display:block}
+      .btn-admin-footer{min-height:52px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:999px;font-size:16.5px;font-weight:800;padding:12px 30px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-footer{color:#0c2233}}
+      .btn-admin-footer:hover{opacity:.88}
+      .btn-admin-gate{width:100%;min-height:54px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:16px;font-size:18px;font-weight:800;padding:12px 20px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-gate{color:#0c2233}}
+      .btn-admin-gate:hover{opacity:.88}
+      .gate-admin-note{font-size:14px;color:var(--muted2);font-weight:600;margin:8px 0 0}
+      #modal-admin{z-index:400}
+      .admin-modal .box{max-width:560px;max-height:88vh;overflow-y:auto}
+      .admin-field{margin:12px 0;text-align:left}
+      .admin-field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+      .admin-field input,.admin-field select{width:100%;min-height:50px;font-size:16px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+      .admin-msg{display:none;border-radius:11px;padding:10px 13px;font-weight:700;font-size:15px;margin:12px 0 0;text-align:left}
+      .admin-msg.show{display:block}
+      .admin-msg.err{color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .admin-msg.ok{color:var(--good);background:var(--good-bg);border:1.5px solid var(--good)}
+      .admin-msg.info{background:var(--chip);border:1.5px solid var(--line)}
+      .admin-list{margin:14px 0 0;display:grid;gap:9px}
+      .admin-row{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;text-align:left}
+      .admin-row .info{flex:1;min-width:0;overflow-wrap:break-word}
+      .admin-row .info b{display:block;font-size:16px}
+      .admin-row .info span{display:block;font-size:13.5px;color:var(--muted2);font-weight:600}
+      .btn-hapus{min-height:40px;border:1.5px solid var(--bad);background:var(--card);color:var(--bad);border-radius:10px;font-size:14px;font-weight:800;padding:6px 12px;white-space:nowrap}
+      .admin-empty{font-weight:600;color:var(--muted2);background:var(--chip);border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center}
+      .ringkasan-print-nama{display:none}
+
+      /* ---------- Area Cetak Soal & Kunci (hanya tampil saat print) ---------- */
+      .print-area{display:none}
+      .print-area .p-head{text-align:center;border-bottom:3px double #000;padding-bottom:12px;margin-bottom:14px}
+      .print-area .p-head h1{font-size:20px;margin:0 0 4px;line-height:1.25}
+      .print-area .p-head p{margin:2px 0;font-size:13.5px}
+      .print-area .p-ident{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 18px;font-size:14px;font-weight:700}
+      .print-area .p-ident span{flex:1 1 180px;border-bottom:1.5px dotted #000;padding-bottom:6px;white-space:nowrap}
+      .print-area .p-petunjuk{border:1.5px solid #000;border-radius:8px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+      .print-area .p-bab{font-size:16px;font-weight:900;margin:20px 0 8px;border-bottom:2px solid #000;padding-bottom:4px}
+      .print-area .pq{break-inside:avoid;margin:0 0 16px}
+      .print-area .pq-no{font-weight:900}
+      .print-area .pq-stim{border:1.5px solid #888;border-left:6px solid #888;padding:8px 12px;margin:6px 0;font-size:13.5px;background:#f7f7f7}
+      .print-area .pq-opts{margin:6px 0 0 18px;padding:0;list-style:none}
+      .print-area .pq-opts li{margin:4px 0;font-size:14px}
+      .print-area .pq-blank{border-bottom:1.5px solid #000;height:28px;margin:8px 0 2px}
+      .print-area .pq-lines{margin-top:8px}
+      .print-area .pq-lines i{display:block;height:26px;border-bottom:1.5px solid #999}
+      .print-area .pk-item{break-inside:avoid;border:1.5px solid #888;border-radius:8px;padding:10px 14px;margin:0 0 12px}
+      .print-area .pk-item h4{margin:0 0 6px;font-size:14.5px}
+      .print-area .pk-ans{background:#f2f2f2;border:1px solid #bbb;padding:8px 10px;border-radius:6px;font-weight:700;margin:6px 0}
+      .print-area .pk-exp{font-size:13.5px;margin:4px 0}
+      .print-area .pk-model{white-space:pre-wrap;font-size:13.5px;background:#fafafa;border:1px solid #ddd;padding:8px 10px;border-radius:6px;margin:6px 0}
+
+      @media print{
+        nav.topnav,footer,.no-print,.modal,.gate,.owner-bar{display:none!important}
+        .ringkasan-print-nama{display:block!important;font-size:14px;font-weight:700;border:1.5px solid #000;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+        body{background:#fff!important;color:#000!important;font-size:13.5px}
+        .wrap{max-width:none;padding:0}
+        .babsec{box-shadow:none;border:1.5px solid #888;border-left:8px solid #888;break-inside:avoid;margin:10px 0;padding:12px 16px}
+        .contoh{background:#f2f2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        .print-area .pq-stim,.print-area .pk-ans{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        /* Mode Ringkasan (default) */
+        body:not([data-print]) #view-home,body:not([data-print]) #view-latihan,body:not([data-print]) #view-kisi,body:not([data-print]) #view-simulasi,body:not([data-print]) #view-hasil,
+        body[data-print="ringkasan"] #view-home,body[data-print="ringkasan"] #view-latihan,body[data-print="ringkasan"] #view-kisi,body[data-print="ringkasan"] #view-simulasi,body[data-print="ringkasan"] #view-hasil{display:none!important}
+        body:not([data-print]) #view-ringkasan,body[data-print="ringkasan"] #view-ringkasan{display:block!important}
+        body:not([data-print]) .print-area,body[data-print="ringkasan"] .print-area{display:none!important}
+        /* Mode Soal */
+        body[data-print="soal"] .wrap{display:none!important}
+        body[data-print="soal"] #print-soal{display:block!important}
+        body[data-print="soal"] #print-kunci{display:none!important}
+        /* Mode Kunci */
+        body[data-print="kunci"] .wrap{display:none!important}
+        body[data-print="kunci"] #print-kunci{display:block!important}
+        body[data-print="kunci"] #print-soal{display:none!important}
+        @page{margin:16mm 14mm}
+      }
+      .qtype.mcma{background:#e3f0ff;color:#0a5ea3}.qtype.bs{background:#e2f7ec;color:#0f6b3d}
+      @media (prefers-color-scheme: dark){.qtype.mcma{background:#173a55;color:#a8d8ff}.qtype.bs{background:#123d2a;color:#43d68a}}
+      .babcard.b9{border-top-color:var(--bab9)} .babsec.b9{border-left-color:var(--bab9)}
+      .bs-wrap{display:flex;flex-direction:column;gap:10px}
+      .bs-row{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+      .bs-stmt{font-size:16px;line-height:1.5;margin-bottom:10px}
+      .bs-btns{display:flex;gap:8px;flex-wrap:wrap}
+      .bs-btn{min-width:110px}
+      .bs-jawab{font-size:15px;margin:8px 0}
+      .bs-ex{margin-top:8px}
+    </style>
+  </head>
+  <body class="locked">
+    <!-- ================= LAYAR KUNCI NAMA ================= -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <span class="badge">PAKET BELAJAR ASAS</span>
+        <h1 id="gate-title">Paket ASAS Bahasa Jawa Kelas VIII</h1>
+        <p class="gate-sub">Masukkan nama lengkap Anda untuk membuka paket ini.</p>
+        <p class="gate-note">Hanya nama pembeli yang terdaftar yang dapat membuka paket. Nama ini tercantum di paket dan hasil latihan Anda.</p>
+        <p class="gate-system-msg" id="gate-system-msg" role="alert"></p>
+        <form id="gate-form" novalidate>
+          <div class="gate-field">
+            <label for="gate-nama">Nama Lengkap</label>
+            <input type="text" id="gate-nama" placeholder="Tulis nama lengkap di sini…" autocomplete="name" autocapitalize="characters" maxlength="80">
+          </div>
+          <p class="gate-error" id="gate-error" role="alert"></p>
+          <button type="submit" class="btn" id="btn-buka-paket">🔓 Buka Paket</button>
+        </form>
+        <button type="button" class="btn-admin-gate" id="btn-admin-open-gate">🔐 Admin</button>
+      </div>
+    </div>
+
+    <nav class="topnav no-print">
+      <div class="in">
+        <button class="navbtn active" data-nav="home">🏠 Beranda</button>
+        <button class="navbtn" data-nav="ringkasan">📖 Ringkasan</button>
+        <button class="navbtn" data-nav="kisi">🗂️ Kisi-kisi</button>
+        <button class="navbtn" data-nav="latihan">✏️ Latihan Soal</button>
+        <button class="navbtn" data-nav="simulasi">📝 Simulasi ASAS</button>
+      </div>
+    </nav>
+
+    <div class="owner-bar hidden no-print" id="owner-bar">
+      <div class="in">
+        <span class="milik">👤 Paket milik: <b id="owner-name">—</b></span>
+        <button type="button" class="btn-ganti" id="btn-ganti-nama">Ganti Nama</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ================= BERANDA ================= -->
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <span class="badge">PAKET BELAJAR ASAS</span>
+          <h1>Paket ASAS Bahasa Jawa Kelas VIII</h1>
+          <p class="sub">Kelas VIII (Delapan) SMP • Semester 1 (Ganjil) • Kurikulum Merdeka • 45 Soal</p>
+          <p class="sub" style="font-weight:500">SMP Islam Plus Assalamah</p>
+          <p class="sub" style="font-weight:500">Tahun Ajaran 2026/2027</p>
+          <div class="disclaimer">⚠️ Paket latihan berdasarkan kisi-kisi, bukan soal ujian asli.</div>
+        </div>
+
+        <div class="cards">
+          <div class="stat"><div class="big">8</div><div class="lbl">Bab Ringkasan Materi</div></div>
+          <div class="stat"><div class="big">45</div><div class="lbl">Soal Latihan &amp; Simulasi</div></div>
+          <div class="stat"><div class="big">65</div><div class="lbl">Total Skor Maksimal</div></div>
+          <div class="stat"><div class="big">90</div><div class="lbl">Menit Waktu Simulasi</div></div>
+        </div>
+
+        <div class="babgrid">
+          <div class="babcard b1"><h3>Bab 1 • Karangan Eksposisi</h3><p>Nerangake utawa menehi informasi adhedhasar fakta.</p></div>
+          <div class="babcard b2"><h3>Bab 2 • Wacan Eksposisi Teknologi</h3><p>Manfaat teknologi lan tegese tembung ing wacan.</p></div>
+          <div class="babcard b3"><h3>Bab 3 • Tembung Rura Basa</h3><p>Tembung kang salah kaprah nanging wis lumrah dianggo.</p></div>
+          <div class="babcard b4"><h3>Bab 4 • Serat Wulangreh lan Tembang Macapat</h3><p>Pangkur, paugeran tembang, lan piwelinge.</p></div>
+          <div class="babcard b5"><h3>Bab 5 • Tembung Yogyaswara</h3><p>Tembung loro a-i kang tegese lanang wadon.</p></div>
+          <div class="babcard b6"><h3>Bab 6 • Crita Rakyat Legendha</h3><p>Asal-usuling papan, kalebu legendha Ajisaka.</p></div>
+          <div class="babcard b7"><h3>Bab 7 • Cerkak</h3><p>Crita cekak: tema, alur, latar, tokoh, amanat.</p></div>
+          <div class="babcard b8"><h3>Bab 8 • Unggah-Ungguh Basa</h3><p>Ngoko, krama madya, lan krama inggil.</p></div>
+        </div>
+
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Jumlah</th><th>Skor per Soal</th><th>Total Skor</th></tr>
+          <tr><td>Pilihan Ganda (PG)</td><td>40 soal (No. 1–40)</td><td>1</td><td>40</td></tr>
+          <tr><td>Uraian</td><td>5 soal (No. 41–45)</td><td>5</td><td>25</td></tr>
+          <tr><th colspan="3">Nilai Akhir = Total Skor ÷ 65 × 100</th><th>65 → 100</th></tr>
+        </table>
+
+        <div class="cta">
+          <button class="btn" data-go="ringkasan">📖 Mulai Belajar</button>
+          <button class="btn ghost" data-go="kisi">🗂️ Kisi-kisi</button>
+          <button class="btn orange" data-go="simulasi">📝 Simulasi ASAS</button>
+        </div>
+
+        <div class="howto">
+          <h2>Cara Menggunakan Paket Ini</h2>
+          <ol>
+            <li><b>Ringkasan</b> — Baca ringkasan materi 8 bab terlebih dahulu. Ada tombol <b>Cetak Ringkasan</b> bila ingin mencetaknya.</li>
+            <li><b>Kisi-kisi</b> — Lihat kisi-kisi penulisan naskah ASAS selengkapnya, supaya bisa dibandingkan dengan kisi-kisi dari gurumu di sekolah.</li>
+            <li><b>Latihan Soal</b> — Kerjakan 45 soal yang dikelompokkan per bab. Kunci dan pembahasan langsung muncul setelah kamu menjawab. Di bagian ini juga ada tombol <b>Cetak Soal</b> (lembar kerja siswa tanpa kunci) dan <b>Cetak Kunci &amp; Pembahasan</b> (untuk guru/orang tua).</li>
+            <li><b>Simulasi ASAS</b> — Uji kemampuanmu seperti ujian sungguhan: 45 soal, waktu 90 menit, ada palet nomor dan tombol ragu-ragu. Setelah selesai, ada tombol <b>← Pilih Mapel</b> di layar hasil untuk kembali ke pilihan mata pelajaran.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= RINGKASAN ================= -->
+      <section id="view-ringkasan" class="view">
+        <div class="ringkasan-print-nama" id="ringkasan-print-nama">Nama: —</div>
+        <div class="sec-head">
+          <h2>📖 Ringkasan Materi</h2>
+          <button class="btn small no-print" id="btn-print">🖨️ Cetak Ringkasan</button>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Baca baik-baik ya! Satu baris = satu konsep penting, lengkap dengan contohnya.</p>
+
+        <div class="babsec b1">
+          <h3>Bab 1 • Karangan Eksposisi</h3>
+          <p class="tema">Nerangake utawa menehi informasi adhedhasar fakta</p>
+          <ul class="konsep">
+            <li><b>Karangan eksposisi</b> yaiku karangan kang isine nerangake utawa menehi informasi babagan sawijining bab, kanthi ancas supaya kang maca dadi mangerteni.<span class="contoh">Tuladhane: teks babagan manfaat teknologi, teks babagan gotong royong.</span></li>
+            <li><b>Tujuwane teks eksposisi:</b> menehi informasi lan kawruh marang kang maca.</li>
+            <li><b>Ciri basane:</b> basa baku, lugas (cetha), denotatif (tegese salugune), objektif, lan adhedhasar fakta.</li>
+            <li><b>Eksposisi kalebu teks nonfiksi</b> amarga isine adhedhasar kasunyatan lan fakta kang nyata, dudu rekaan utawa khayalan.</li>
+            <li><b>Langkah nulis karangan eksposisi:</b> (1) nemtokake topik, (2) nglumpukake data lan fakta kang bisa dipercaya, (3) nyusun kerangka karangan, (4) nulis karangan, (5) nyunting lan mriksa maneh.</li>
+            <li><b>Bedane karo karangan liya:</b> deskripsi nggambarake, narasi nyritakake kedadeyan, argumentasi ngajak manut panemu, persuasi ngajak nindakake.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b2">
+          <h3>Bab 2 • Wacan Eksposisi Teknologi</h3>
+          <p class="tema">Manfaat teknologi lan tegese tembung ing wacan</p>
+          <ul class="konsep">
+            <li><b>Manfaat teknologi:</b> materi pelajaran bisa digoleki kanthi cepet lan praktis; layang elektronik (surel) tekan ing wektu sawetara detik; among tani bisa ngukur kahanan lemah lan cuaca supaya panene luwih apik.</li>
+            <li><b>Tembung 'praktis'</b> tegese gampang lan ora ribet.<span class="contoh">Materi pelajaran bisa digoleki kanthi cepet lan praktis.</span></li>
+            <li><b>Tembung 'efisien'</b> tegese ngirit wektu lan tenaga.<span class="contoh">Teknologi ndadekake pagawean dadi luwih efisien.</span></li>
+            <li><b>Tembung 'inovasi'</b> tegese panemuan anyar.<span class="contoh">Saben taun ana piranti anyar kang luwih canggih amarga inovasi kang terus owah.</span></li>
+            <li><b>Jinis teknologi:</b> teknologi komunikasi (telpun pinter), teknologi informasi (komputer, internet), teknologi tetanen (ngukur lemah lan cuaca), layang elektronik (surel).</li>
+            <li><b>Teknologi kudu dienggo kanthi wicaksana:</b> aja nganti ndadekake kita lali sinau, lali srawung karo kulawarga, utawa lali marang kewajiban.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b3">
+          <h3>Bab 3 • Tembung Rura Basa</h3>
+          <p class="tema">Tembung kang salah kaprah nanging wis lumrah dianggo</p>
+          <ul class="konsep">
+            <li><b>Tembung rura basa</b> asale saka tembung 'rura' (rusak/salah) lan 'basa'. Tegese: tembung kang salah kaprah nanging wis lumrah dianggo ing bebrayan, nganti yen dibenerake malah krasa salah.</li>
+            <li><b>Tuladha tembung rura basa:</b>
+              <table class="ring-tab">
+                <tr><th>Tembung Rura Basa</th><th>Tegese</th><th>Kang Bener</th></tr>
+                <tr><td>adang sega</td><td>masak sega</td><td>adang beras</td></tr>
+                <tr><td>nggodhog wedhang</td><td>nggodhog wedhang</td><td>nggodhog banyu</td></tr>
+                <tr><td>njait klambi</td><td>njait klambi</td><td>njait kain</td></tr>
+                <tr><td>mangan awan</td><td>mangan wayah awan</td><td>mangan sega wayah awan</td></tr>
+                <tr><td>negor gedhang</td><td>negor gedhang</td><td>negor wit gedhang</td></tr>
+                <tr><td>nunggu manuk</td><td>nunggu manuk</td><td>nunggu sawah supaya parine ora dipangan manuk</td></tr>
+                <tr><td>tangi turu</td><td>tangi sawise turu</td><td>melek sawise turu</td></tr>
+                <tr><td>nulis layang</td><td>nulis layang</td><td>nulis dluwang (kertas) supaya dadi layang</td></tr>
+              </table>
+            </li>
+            <li><b>Elinga:</b> rura basa iku dudu tembung kang tegese ora salugune (iku tembung entar), lan dudu tembung loro kang dirangkep (iku tembung camboran).</li>
+          </ul>
+        </div>
+
+        <div class="babsec b4">
+          <h3>Bab 4 • Serat Wulangreh lan Tembang Macapat</h3>
+          <p class="tema">Pangkur, paugeran tembang, lan piwelinge</p>
+          <ul class="konsep">
+            <li><b>Serat Wulangreh</b> anggitane Sri Susuhunan Pakubuwana IV, ratu Karaton Kasunanan Surakarta. Isine piwulang luhur babagan budi pekerti kang ditulis ing wangun tembang macapat.<span class="contoh">Aja keliru: Serat Wedhatama iku anggitane Mangkunegara IV.</span></li>
+            <li><b>Paugeran tembang macapat</b> yaiku pathokan utawa aturane tembang, kang dumadi saka telung perangan: <b>guru gatra</b> (cacahing gatra/larik ing saben pada), <b>guru wilangan</b> (cacahing wanda/suku kata ing saben gatra), lan <b>guru lagu</b> (tibaning swara ing pungkasaning gatra).</li>
+            <li><b>Tabel paugeran tembang macapat:</b>
+              <table class="ring-tab">
+                <tr><th>Tembang</th><th>Gatra</th><th>Guru Wilangan</th><th>Guru Lagu</th></tr>
+                <tr><td>Maskumambang</td><td>4</td><td>12, 6, 8, 8</td><td>i, a, i, a</td></tr>
+                <tr><td>Mijil</td><td>6</td><td>10, 6, 10, 10, 6, 6</td><td>i, o, e, i, i, u</td></tr>
+                <tr><td>Sinom</td><td>9</td><td>8, 8, 8, 8, 7, 8, 7, 8, 12</td><td>a, i, a, i, i, u, a, i, a</td></tr>
+                <tr><td>Kinanthi</td><td>6</td><td>8, 8, 8, 8, 8, 8</td><td>u, i, a, i, a, i</td></tr>
+                <tr><td>Asmaradana</td><td>7</td><td>8, 8, 8, 8, 7, 8, 8</td><td>i, a, e, a, a, u, a</td></tr>
+                <tr><td>Gambuh</td><td>5</td><td>7, 10, 12, 8, 8</td><td>u, u, i, u, o</td></tr>
+                <tr><td>Dhandhanggula</td><td>10</td><td>10, 10, 8, 7, 9, 7, 6, 8, 12, 7</td><td>i, a, e, u, i, a, u, a, i, a</td></tr>
+                <tr><td>Durma</td><td>7</td><td>12, 7, 6, 7, 8, 5, 7</td><td>a, i, a, a, i, a, i</td></tr>
+                <tr><td>Pangkur</td><td>7</td><td>8, 11, 8, 7, 12, 8, 8</td><td>a, i, u, a, u, a, i</td></tr>
+                <tr><td>Megatruh</td><td>5</td><td>12, 8, 8, 8, 8</td><td>u, i, u, i, o</td></tr>
+                <tr><td>Pocung</td><td>4</td><td>12, 6, 8, 12</td><td>u, a, i, a</td></tr>
+              </table>
+              <span class="contoh">Paugeran ing ndhuwur iku kang lumrah dianggo ing buku-buku pelajaran; ing sawijining serat, paugeran bisa beda sathithik manut pakeme.</span>
+            </li>
+            <li><b>Tembang Pangkur, Serat Wulangreh, pada 1:</b>
+              <div class="stimulus">Mingkar-mingkuring angkara,<br>Akarana karenan mardi siwi,<br>Sinawung resmining kidung,<br>Sinuba sinukarta,<br>Mrih kertarto, pakartining ngelmu luhung,<br>Kang tumrap neng tanah Jawa,<br>Agama-ageming aji.</div>
+            </li>
+            <li><b>Arti tembung ing tembang Pangkur:</b>
+              <table class="ring-tab">
+                <tr><th>Tembung</th><th>Tegese</th></tr>
+                <tr><td>angkara</td><td>hawa nafsu</td></tr>
+                <tr><td>mingkar-mingkuring</td><td>ngadohi, nyingkiri</td></tr>
+                <tr><td>mardi siwi</td><td>mulang bocah (mardi = mulang, siwi = bocah/murid)</td></tr>
+                <tr><td>sinawung</td><td>diselingi, disertai</td></tr>
+                <tr><td>resmining kidung</td><td>kaendahaning tembang</td></tr>
+                <tr><td>sinuba sinukarta</td><td>dihias lan digawe kanthi endah</td></tr>
+                <tr><td>kertarto</td><td>jelas, nyata</td></tr>
+                <tr><td>pakartining ngelmu luhung</td><td>patraping ilmu kang luhur</td></tr>
+                <tr><td>tumrap</td><td>kanggo, tumrap (bagi)</td></tr>
+                <tr><td>ageming aji</td><td>pegangan kang aji (berharga)</td></tr>
+              </table>
+            </li>
+            <li><b>Piweling saka tembang Pangkur:</b> wong kudu ngendhaleni hawa nafsu (angkara), gelem sinau lan ngugemi ilmu kang luhur minangka pegangan urip, lan ilmu iku kudu dimulangake kanthi cara kang endah (kidung) supaya gampang dimangerteni lan ditindakake.</li>
+            <li><b>Tata krama</b> dumadi saka perangan: basa (unggah-ungguh), solah bawa (tingkah laku), busana (pakaian), lan papan (panggonan).</li>
+            <li><b>Watak kang ora trep</b> miturut Wulangreh: adigang, adigung, adiguna (kumingsun/sombong). Watak kang becik: andhap asor, tepa slira, subasita.</li>
+            <li><b>Akibat srawung karo wong kang wateke ala:</b> bisa katularan watek ala lan kejurung tumindak ala. Mula kudu milih kanca lan lingkungan kang becik.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b5">
+          <h3>Bab 5 • Tembung Yogyaswara</h3>
+          <p class="tema">Tembung loro a-i kang tegese lanang wadon</p>
+          <ul class="konsep">
+            <li><b>Tembung yogyaswara</b> yaiku tembung loro sing dirangkep dadi siji, sing ngarep tiba swara 'a' lan sing mburi tiba swara 'i', duweni teges lanang wadon. 'Yogya' tegese becik, 'swara' tegese uni (swara).</li>
+            <li><b>Tuladha tembung yogyaswara:</b>
+              <table class="ring-tab">
+                <tr><th>Tembung</th><th>Tegese</th></tr>
+                <tr><td>dewa-dewi</td><td>dewa lanang lan dewi wadon</td></tr>
+                <tr><td>putra-putri</td><td>anak lanang lan anak wadon</td></tr>
+                <tr><td>pemudha-pemudhi</td><td>pemuda lanang lan pemudi wadon</td></tr>
+                <tr><td>siswa-siswi</td><td>murid lanang lan murid wadon</td></tr>
+                <tr><td>hapsara-hapsari</td><td>bidadara lanang lan bidadari wadon</td></tr>
+                <tr><td>widadara-widadari</td><td>dewa lanang lan dewi wadon</td></tr>
+                <tr><td>yaksa-yaksi</td><td>raksasa lanang lan raksasa wadon</td></tr>
+                <tr><td>kedhana-kedhini</td><td>wong lanang kang sugih lan wong wadon kang sugih</td></tr>
+                <tr><td>mahasiswa-mahasiswi</td><td>mahasiswa lanang lan mahasiswi wadon</td></tr>
+                <tr><td>bathara-bathari</td><td>dewa lanang lan dewi wadon</td></tr>
+              </table>
+            </li>
+            <li><b>Bedane karo tembung saroja:</b> tembung saroja iku tembung loro kang padha utawa meh padha tegese dirangkep kanggo mbangetake (tuladhane: guyup rukun, sanak sedulur, tandang grayang). Yogyaswara iku a-i lan tegese lanang wadon.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b6">
+          <h3>Bab 6 • Crita Rakyat Legendha</h3>
+          <p class="tema">Asal-usuling papan, kalebu legendha Ajisaka</p>
+          <ul class="konsep">
+            <li><b>Crita legendha</b> yaiku crita rakyat kang nyritakake asal-usuling papan, barang, utawa jeneng, kang dianggep dening masyarakat tau kedadeyan tenan.</li>
+            <li><b>Jinise crita rakyat:</b> legendha (asal-usul papan/barang), mite (crita babagan dewa lan alam gaib), fabel (crita kewan kang bisa guneman), sage (crita kepahlawanan).</li>
+            <li><b>Unsur crita legendha:</b> tokoh, latar (papan lan wektu), alur, lan amanat. Kewan kang bisa guneman kaya manungsa iku unure fabel, dudu legendha.</li>
+            <li><b>Legendha Ajisaka (ringkesan):</b> Prabu Dewata Cengkar, ratu Medhang Kamulan kang seneng mangan manungsa, dikalahake dening Ajisaka. Ajisaka ngutus Dora lan Sembada njupuk keris pusaka ing Majethi. Loro-lorone padha ngugemi dhawuh (keris ora kena dipasrahake kajaba marang Ajisaka), nganti padha kerengan lan tiwas. Saka prastawa iku, Ajisaka nitahake aksara Jawa: ha-na-ca-ra-ka (ana utusan loro), da-ta-sa-wa-la (padha kerengan), pa-dha-ja-ya-nya (padha digdaya), ma-ga-ba-tha-nga (padha dadi bathang).</li>
+            <li><b>Tuladha crita rakyat legendha:</b> Legendha Ajisaka, Legendha Rawa Pening, Legendha Tangkuban Parahu, Legendha Banyuwangi, Legendha Malin Kundang.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b7">
+          <h3>Bab 7 • Cerkak</h3>
+          <p class="tema">Crita cekak: tema, alur, latar, tokoh, amanat</p>
+          <ul class="konsep">
+            <li><b>Cerkak (crita cekak)</b> yaiku crita fiksi kang ringkes lan mung nduweni sawijining konflik. Tokoh ing cerkak sithik, kedadeyane mung siji, lan critane langsung menyang pungkasan.</li>
+            <li><b>Unsur intrinsik cerkak:</b> tema (pikiran pokok), alur (urut-urutan kedadeyan), latar (papan lan wektu), tokoh/penokohan (wong ing crita lan watake), sudut pandang (sapa kang nyritakake), lan amanat (pesan kang arep diandharake).</li>
+            <li><b>Unsur ekstrinsik cerkak:</b> biografi lan latar belakange panganggit, kahanan masyarakat nalika crita ditulis.</li>
+            <li><b>Latar</b> dumadi saka latar papan (panggonan) lan latar wektu (wayah). Tuladhane: latar papan pasar Gede, latar wektu esuk-esuk.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b8">
+          <h3>Bab 8 • Unggah-Ungguh Basa</h3>
+          <p class="tema">Ngoko, krama madya, lan krama inggil</p>
+          <ul class="konsep">
+            <li><b>Unggah-ungguh basa</b> yaiku tataran basa Jawa kang dienggo manut sapa kang diajak guneman: <b>ngoko</b> kanggo kanca sebaya utawa wong kang luwih enom, <b>krama madya</b> kanggo awake dhewe nalika matur marang wong tuwa, <b>krama inggil</b> kanggo wong kang dihormati.</li>
+            <li><b>Krama inggil ora kena kanggo awake dhewe</b> — mung kanggo wong kang dihormati utawa kang diomongake.</li>
+            <li><b>Tabel tembung ngoko, krama madya, lan krama inggil:</b>
+              <table class="ring-tab">
+                <tr><th>Ngoko</th><th>Krama Madya</th><th>Krama Inggil</th><th>Tegese</th></tr>
+                <tr><td>mangan</td><td>nedha</td><td>dhahar</td><td>makan</td></tr>
+                <tr><td>turu</td><td>tilem</td><td>sare</td><td>tidur</td></tr>
+                <tr><td>lunga</td><td>kesah</td><td>tindak</td><td>pergi</td></tr>
+                <tr><td>omah</td><td>griya</td><td>dalem</td><td>rumah</td></tr>
+                <tr><td>tuku</td><td>tumbas</td><td>mundhut</td><td>membeli</td></tr>
+                <tr><td>teka</td><td>dhateng</td><td>rawuh</td><td>datang</td></tr>
+                <tr><td>mulih</td><td>wangsul</td><td>kondur</td><td>pulang</td></tr>
+                <tr><td>ngombe</td><td>ngunjuk</td><td>ngunjuk</td><td>minum</td></tr>
+                <tr><td>maca</td><td>maos</td><td>maos</td><td>membaca</td></tr>
+                <tr><td>nulis</td><td>nyerat</td><td>nyerat</td><td>menulis</td></tr>
+                <tr><td>kowe</td><td>sampeyan</td><td>panjenengan</td><td>kamu (orang kedua)</td></tr>
+              </table>
+            </li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- ================= LATIHAN SOAL ================= -->
+      <section id="view-latihan" class="view">
+        <div class="sec-head">
+          <h2>✏️ Latihan Soal</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <button class="btn small" id="btn-print-soal">🖨️ Cetak Soal</button>
+            <button class="btn small ghost" id="btn-print-kunci">🖨️ Cetak Kunci &amp; Pembahasan</button>
+          </div>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0">45 soal dikelompokkan per bab. Jawab dulu, kunci dan pembahasan akan langsung muncul. Semangat! Tombol <b>Cetak Soal</b> untuk lembar kerja siswa (tanpa kunci), tombol <b>Cetak Kunci &amp; Pembahasan</b> untuk pegangan guru/orang tua.</p>
+        <div id="latihan-list"></div>
+        <div class="cta">
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn orange" data-go="simulasi">📝 Siap? Coba Simulasi ASAS</button>
+        </div>
+      </section>
+
+      <!-- ================= KISI-KISI ================= -->
+      <section id="view-kisi" class="view">
+        <div class="sec-head"><h2>🗂️ Kisi-kisi ASAS</h2></div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 10px">Kisi-kisi di bawah ini ditampilkan apa adanya, agar dapat dibandingkan dengan kisi-kisi yang diberikan guru di sekolah — sama atau tidak.</p>
+        <div class="kisi-title">KISI-KISI PENULISAN NASKAH<br>ASESMEN SUMATIF AKHIR SEMESTER GANJIL</div>
+        <div class="kisi-meta">
+          <table>
+            <tr><td>Mata Pelajaran</td><td>: Bahasa Jawa</td></tr>
+            <tr><td>Kurikulum</td><td>: Kurikulum Merdeka</td></tr>
+            <tr><td>Jumlah Soal</td><td>: 45</td></tr>
+            <tr><td>Bentuk Soal</td><td>: PG, Uraian</td></tr>
+            <tr><td>Kelas</td><td>: VIII (Delapan)</td></tr>
+            <tr><td>Semester</td><td>: 1 (Ganjil)</td></tr>
+            <tr><td>Tahun Ajaran</td><td>: 2026/2027</td></tr>
+            <tr><td>Bank Soal</td><td>: SMP Islam Plus Assalamah</td></tr>
+          </table>
+        </div>
+        <div id="kisi-table"></div>
+        <div class="howto" style="margin-top:18px">
+          <h4>📝 Catatan tentang kisi-kisi ini</h4>
+          <ol>
+            <li><b>Sumber soal paket ini adalah dokumen kisi-kisi kiriman guru</b> (Kisi-Kisi Soal Bahasa Jawa Kelas 8, Tahun Ajaran 2026/2027), tanpa teks soal dan tanpa kunci jawaban. Soal-soal ditulis baru berdasarkan indikator kisi-kisi tersebut; kunci diperiksa ulang dari isi materi.</li>
+            <li><b>Kunci jawaban PG diacak</b> agar distribusinya merata (A10/B10/C10/D10).</li>
+            <li><b>Skor tidak tertulis di kisi-kisi sumber.</b> Paket ini memakai skor yang ditetapkan guru: Pilihan Ganda 1 poin, Uraian 5 poin (rubrik 0–5, dinilai sendiri dengan membandingkan jawabanmu dengan jawaban model). Total skor maksimal 65 (40 × 1 + 5 × 5).</li>
+            <li><b>Penomoran paket mengikuti nomor kisi-kisi sumber</b> (PG No. 1–40, Uraian No. 41–45).</li>
+            <li><b>Paket ini disusun untuk SMP Islam Plus Assalamah (Ungaran), Kelas VIII.</b></li>
+          </ol>
+        </div>
+        <div class="cta">
+          <button class="btn" data-go="latihan">✏️ Ke Latihan Soal</button>
+        </div>
+      </section>
+
+      <!-- ================= SIMULASI ASAS ================= -->
+      <section id="view-simulasi" class="view">
+        <div id="sim-start">
+          <div class="sec-head"><h2>📝 Simulasi ASAS</h2></div>
+          <div class="qcard">
+            <h3 style="margin-top:0">Petunjuk Pengerjaan</h3>
+            <ul style="margin:0;padding-left:22px">
+              <li>Jumlah soal <b>45</b>: PG No. 1–40, Uraian No. 41–45.</li>
+              <li>Waktu pengerjaan <b>90 menit</b>. Jika waktu habis, simulasi otomatis selesai.</li>
+              <li>Gunakan <b>palet nomor</b> untuk berpindah soal. Hijau = sudah dijawab, kuning = ragu-ragu.</li>
+              <li>Tombol <b>Ragu-ragu</b> menandai soal yang belum yakin jawabannya.</li>
+              <li>PG dinilai otomatis. Uraian dinilai olehmu sendiri (0–5) di layar hasil dengan membandingkan jawabanmu dengan jawaban model.</li>
+              <li>Total skor maksimal 65. Nilai = total skor ÷ 65 × 100.</li>
+            </ul>
+            <h3 style="margin:18px 0 4px">Identitas Peserta</h3>
+            <div class="admin-field">
+              <label for="sim-nama">Nama Siswa</label>
+              <input type="text" id="sim-nama" placeholder="Tulis nama lengkap siswa…" autocomplete="off" autocapitalize="characters" maxlength="80">
+            </div>
+            <div class="admin-field">
+              <label for="sim-kelas">Kelas</label>
+              <input type="text" id="sim-kelas" placeholder="Contoh: VIII A" autocomplete="off" maxlength="40">
+            </div>
+            <div class="admin-field">
+              <label for="sim-sekolah">Nama Sekolah</label>
+              <input type="text" id="sim-sekolah" placeholder="Contoh: SMP Islam Plus Assalamah" autocomplete="off" maxlength="80">
+            </div>
+            <div class="cta" style="justify-content:flex-start">
+              <button class="btn" id="btn-start-sim">▶️ Mulai Simulasi</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-quiz" class="hidden">
+          <div class="simbar">
+            <div class="timer" id="sim-timer">⏱️ 90:00</div>
+            <div class="prog">
+              <div style="font-weight:800;font-size:15px;margin-bottom:3px"><span id="sim-prog-text">Soal 1 dari 25</span> • Terjawab: <span id="sim-answered">0</span>/25</div>
+              <div class="progbar"><i id="sim-prog-bar"></i></div>
+            </div>
+            <button class="btn small" id="btn-finish-top" style="background:var(--bad)">✔ Selesai</button>
+          </div>
+          <div class="palette" id="sim-palette"></div>
+          <div class="legenda">
+            <span><span class="kotak" style="background:var(--good)"></span>Sudah dijawab</span>
+            <span><span class="kotak" style="background:var(--warn)"></span>Ragu-ragu</span>
+            <span><span class="kotak" style="background:var(--card)"></span>Belum dijawab</span>
+          </div>
+          <div id="sim-question"></div>
+          <div class="simnav">
+            <button class="btn ghost" id="btn-prev">⬅️ Sebelumnya</button>
+            <button class="btn ghost" id="btn-flag">🚩 Ragu-ragu</button>
+            <button class="btn" id="btn-next">Berikutnya ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HASIL ================= -->
+      <section id="view-hasil" class="view">
+        <div class="sec-head"><h2>🏆 Hasil Simulasi ASAS</h2></div>
+        <div class="hasil-nama" id="hasil-nama">👤 Nama: <b id="hasil-nama-val">—</b></div>
+        <div class="nilai-besar">
+          <div style="font-weight:800;font-size:18px">Nilai Akhir</div>
+          <div class="n" id="hasil-nilai">0</div>
+          <div class="p" id="hasil-predikat">—</div>
+          <div style="font-weight:700;opacity:.92">Total Skor: <span id="hasil-total">0</span> / 50</div>
+        </div>
+        <div class="scoregrid">
+          <div class="scorecard"><div class="angka"><span id="skor-pg">0</span>/40</div><div class="ket">Pilihan Ganda (40 soal × 1)</div></div>
+          <div class="scorecard"><div class="angka"><span id="skor-uraian">0</span>/25</div><div class="ket">Uraian (5 soal × 5, nilai sendiri)</div></div>
+        </div>
+        <div id="uraian-self"></div>
+        <h3 style="margin:24px 0 4px;font-size:22px">📚 Pembahasan Semua Soal</h3>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Pelajari pembahasan tiap soal ya, supaya makin paham!</p>
+        <div id="hasil-review"></div>
+        <h3 style="margin:24px 0 4px;font-size:22px">🧾 Rekap Skor</h3>
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Skor Kamu</th><th>Skor Maksimal</th></tr>
+          <tr><td>Pilihan Ganda (40 soal × 1)</td><td><b id="rekap-pg">0</b></td><td>40</td></tr>
+          <tr><td>Uraian (5 soal × 5)</td><td><b id="rekap-uraian">0</b></td><td>25</td></tr>
+          <tr><th>Total Skor</th><th><span id="rekap-total">0</span> / 50</th><th>Nilai: <span id="rekap-nilai">0</span></th></tr>
+        </table>
+        <div class="cta">
+          <button class="btn" id="btn-retry">🔁 Ulangi Simulasi</button>
+          <button class="btn orange" id="btn-unduh-rekap">📥 Unduh Rekap Hari Ini (Excel)</button>
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn ghost" data-go="ringkasan">📖 Baca Ringkasan Lagi</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== AREA CETAK: LEMBAR SOAL (tanpa kunci) ===== -->
+    <div id="print-soal" class="print-area" aria-hidden="true"></div>
+    <!-- ===== AREA CETAK: KUNCI & PEMBAHASAN ===== -->
+    <div id="print-kunci" class="print-area" aria-hidden="true"></div>
+
+    <footer>Dikembangkan oleh Abid Khoirul Ismail, S.Pd<br><button type="button" class="btn-admin-footer" id="btn-admin-open">🔐 Admin</button></footer>
+
+    <!-- Modal Admin -->
+    <div class="modal admin-modal" id="modal-admin" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="box">
+        <h3 id="admin-title">Panel Admin</h3>
+        <p style="margin:0;font-size:15.5px;color:var(--muted2);font-weight:600">Kelola daftar nama pembeli yang dapat membuka paket ini.</p>
+        <p class="admin-msg" id="admin-system-msg" role="alert"></p>
+        <div id="admin-login">
+          <div class="admin-field">
+            <label for="admin-pin">PIN Admin</label>
+            <input type="password" id="admin-pin" placeholder="Masukkan PIN" autocomplete="current-password">
+          </div>
+          <p class="admin-msg" id="admin-login-msg" role="alert"></p>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-close">Tutup</button>
+            <button type="button" class="btn" id="btn-admin-login">Masuk</button>
+          </div>
+        </div>
+        <div id="admin-content" class="hidden">
+          <p class="admin-msg" id="admin-msg" role="alert"></p>
+          <div class="admin-field">
+            <label for="admin-new-nama">Nama pembeli baru</label>
+            <input type="text" id="admin-new-nama" placeholder="Tulis nama lengkap pembeli…" autocomplete="off" autocapitalize="characters" maxlength="80">
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-mapel">Mapel</label>
+            <select id="admin-new-mapel">
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-ket">Keterangan (opsional)</label>
+            <input type="text" id="admin-new-ket" placeholder="Contoh: WA, Kelas IX A, dsb." autocomplete="off" autocapitalize="characters" maxlength="120">
+          </div>
+          <button type="button" class="btn" id="btn-admin-add" style="width:100%">＋ Tambah</button>
+          <h4 style="margin:20px 0 4px;font-size:17px">Daftar Nama Pembeli</h4>
+          <div class="admin-list" id="admin-list"></div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-refresh">↻ Muat Ulang Daftar</button>
+            <button type="button" class="btn ghost" id="btn-admin-done">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal konfirmasi selesai -->
+    <div class="modal" id="modal-finish">
+      <div class="box">
+        <h3>Selesaikan Simulasi?</h3>
+        <p id="modal-finish-text" style="margin:0;font-size:16.5px"></p>
+        <div class="row">
+          <button class="btn ghost" id="btn-modal-back">Kembali Mengerjakan</button>
+          <button class="btn" id="btn-modal-yes" style="background:var(--bad)">Ya, Selesai ✔</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       TEMPEL URL /exec APPS SCRIPT DI SINI
+       Contoh: var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfyc.../exec";
+       Biarkan kosong ("") bila Apps Script belum dipasang —
+       gerbang akan terkunci dan menampilkan pesan hubungi penjual.
+       ============================================================ */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRi3IkD-9nmjKvU_luHZ1QqGcWijJ5NgDYAiBUJTK8Tss_EnQ4oqRYFQGLtDix2XLDGg/exec";
+    /* Identitas mapel paket ini — setiap mapel dibeli terpisah,
+       jadi pemeriksaan nama dan daftar pembeli selalu per mapel. */
+    var MAPEL_ID = "smp-kelas-8-bahasa-jawa";
+    var MAPEL_LABEL = "Bahasa Jawa Kelas VIII (SMP)";
+    var MAPEL_LIST = [
+      { id: "sd-kelas-4-bahasa-indonesia", label: "B. Indonesia Kelas IV (SD)" },
+      { id: "sd-kelas-4-matematika", label: "Matematika Kelas IV (SD)" },
+      { id: "sd-kelas-4-ipas", label: "IPAS Kelas IV (SD)" },
+      { id: "sd-kelas-4-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IV (SD)" },
+      { id: "sd-kelas-4-pai", label: "PAI Kelas IV (SD)" },
+      { id: "sd-kelas-4-btq", label: "BTQ Kelas IV (SD)" },
+      { id: "sd-kelas-4-seni-rupa", label: "Seni Rupa Kelas IV (SD)" },
+      { id: "sd-kelas-4-basa-jawa", label: "Basa Jawa Kelas IV (SD)" },
+      { id: "sd-kelas-4-bahasa-inggris", label: "B. Inggris Kelas IV (SD)" },
+      { id: "sd-kelas-2-bahasa-indonesia", label: "B. Indonesia Kelas II (SD)" },
+      { id: "sd-kelas-2-matematika", label: "Matematika Kelas II (SD)" },
+      { id: "sd-kelas-2-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas II (SD)" },
+      { id: "sd-kelas-2-pai", label: "PAI Kelas II (SD)" },
+      { id: "sd-kelas-2-btq", label: "BTQ Kelas II (SD)" },
+      { id: "sd-kelas-2-basa-jawa", label: "Basa Jawa Kelas II (SD)" },
+      { id: "sd-kelas-2-seni-rupa", label: "Seni Rupa Kelas II (SD)" },
+      { id: "sd-kelas-2-bahasa-inggris", label: "B. Inggris Kelas II (SD)" },
+      { id: "sd-kelas-2-pjok", label: "PJOK Kelas II (SD)" },
+      { id: "sd-kelas-5-bahasa-indonesia", label: "B. Indonesia Kelas V (SD)" },
+      { id: "sd-kelas-5-matematika", label: "Matematika Kelas V (SD)" },
+      { id: "sd-kelas-5-ipas", label: "IPAS Kelas V (SD)" },
+      { id: "sd-kelas-5-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas V (SD)" },
+      { id: "sd-kelas-5-pai", label: "PAI Kelas V (SD)" },
+      { id: "sd-kelas-5-btq", label: "BTQ Kelas V (SD)" },
+      { id: "sd-kelas-5-basa-jawa", label: "Basa Jawa Kelas V (SD)" },
+      { id: "sd-kelas-5-bahasa-inggris", label: "B. Inggris Kelas V (SD)" },
+      { id: "sd-kelas-5-seni-rupa", label: "Seni Rupa Kelas V (SD)" },
+      { id: "sd-kelas-6-bahasa-indonesia", label: "B. Indonesia Kelas VI (SD)" },
+      { id: "sd-kelas-6-matematika", label: "Matematika Kelas VI (SD)" },
+      { id: "sd-kelas-6-ipas", label: "IPAS Kelas VI (SD)" },
+      { id: "sd-kelas-6-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VI (SD)" },
+      { id: "sd-kelas-6-pai", label: "PAI Kelas VI (SD)" },
+      { id: "sd-kelas-6-btq", label: "BTQ Kelas VI (SD)" },
+      { id: "sd-kelas-6-basa-jawa", label: "Basa Jawa Kelas VI (SD)" },
+      { id: "sd-kelas-6-bahasa-inggris", label: "B. Inggris Kelas VI (SD)" },
+      { id: "sd-kelas-6-seni-rupa", label: "Seni Rupa Kelas VI (SD)" },
+      { id: "sd-kelas-3-bahasa-indonesia", label: "B. Indonesia Kelas III (SD)" },
+      { id: "sd-kelas-3-matematika", label: "Matematika Kelas III (SD)" },
+      { id: "sd-kelas-3-ipas", label: "IPAS Kelas III (SD)" },
+      { id: "sd-kelas-3-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas III (SD)" },
+      { id: "sd-kelas-3-pai", label: "PAI Kelas III (SD)" },
+      { id: "sd-kelas-3-btq", label: "BTQ Kelas III (SD)" },
+      { id: "sd-kelas-3-basa-jawa", label: "Basa Jawa Kelas III (SD)" },
+      { id: "sd-kelas-3-bahasa-inggris", label: "B. Inggris Kelas III (SD)" },
+      { id: "sd-kelas-4-pjok", label: "PJOK Kelas IV (SD)" },
+      { id: "sd-kelas-3-pjok", label: "PJOK Kelas III (SD)" },
+      { id: "smp-kelas-8-bahasa-indonesia", label: "Bahasa Indonesia Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pai", label: "PAI Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-bahasa-indonesia", label: "Bahasa Indonesia Kelas IX (SMP)" },
+      { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)" },
+      { id: "smp-kelas-9-pjok", label: "PJOK Kelas IX (SMP)" },
+      { id: "smp-kelas-9-ipa", label: "IPA Kelas IX (SMP)" },
+      { id: "smp-kelas-8-informatika", label: "Informatika Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-ips", label: "IPS Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-matematika", label: "Matematika Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-arab", label: "Bahasa Arab Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-ipa", label: "IPA Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-inggris", label: "Bahasa Inggris Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-jawa", label: "Bahasa Jawa Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IX (SMP)" },
+      { id: "smp-kelas-9-ips", label: "IPS Kelas IX (SMP)" },
+      { id: "semua", label: "Semua Mapel" }
+    ];
+    (function(){
+      var sel = document.getElementById("admin-new-mapel");
+      if(!sel) return;
+      MAPEL_LIST.forEach(function(m){
+        var o = document.createElement("option");
+        o.value = m.id; o.textContent = m.label;
+        if(m.id === MAPEL_ID) o.selected = true;
+        sel.appendChild(o);
+      });
+    })();
+
+    /* =============== BANK SOAL (sesuai nomor kisi-kisi) =============== */
+    /* =============== GAMBAR (SVG digambar sendiri) =============== */
+
+    var QUESTIONS = [
+      {"no": 1, "bab": 1, "type": "pg", "q": "Karangan kang isine nerangake utawa menehi informasi babagan sawijining bab, kanthi ancas supaya kang maca dadi mangerteni, diarani karangan ....", "options": ["deskripsi", "eksposisi", "narasi", "argumentasi"], "answer": 1, "explain": "Karangan eksposisi iku karangan kang isine nerangake utawa menehi informasi babagan sawijining bab kanthi ancas supaya kang maca dadi mangerteni. Deskripsi nggambarake, narasi nyritakake, argumentasi ngajak manut panemu."},
+      {"no": 2, "bab": 1, "type": "pg", "q": "Ing ngisor iki kang ORA kalebu langkah nulis karangan eksposisi yaiku ....", "options": ["nemtokake topik kang arep ditulis", "nglumpukake data lan fakta kang bisa dipercaya", "nyusun kerangka karangan sadurunge nulis", "ngarang crita rekaan kang ora nyata"], "answer": 3, "explain": "Langkah nulis eksposisi: nemtokake topik, nglumpukake data/fakta, nyusun kerangka, nulis, banjur nyunting. Ngarang crita rekaan dudu langkah eksposisi, amarga eksposisi kudu adhedhasar kasunyatan."},
+      {"no": 3, "bab": 1, "type": "pg", "q": "Ancasing teks eksposisi yaiku ....", "options": ["menehi informasi lan kawruh marang kang maca", "nglipur kang maca kanthi crita kang lucu", "ngajak kang maca supaya manut pamikire panulis", "nggambarake sawijining papan kanthi rinci"], "answer": 0, "explain": "Ancasing teks eksposisi yaiku menehi informasi lan kawruh marang kang maca, supaya kang maca dadi mangerteni bab kang diandharake."},
+      {"no": 4, "bab": 1, "type": "pg", "q": "Ciri basane teks eksposisi yaiku ....", "options": ["nganggo basa kang endah lan kebak lelewaning basa", "nganggo basa kang angel dimangerteni", "nganggo basa baku, lugas, lan adhedhasar fakta", "nganggo basa kang kebak tembung entar"], "answer": 2, "explain": "Basane teks eksposisi iku baku, lugas (cetha), lan adhedhasar fakta. Basa kang endah lan kebak tembung entar iku cirine teks sastra, dudu eksposisi."},
+      {"no": 5, "bab": 1, "type": "pg", "q": "Eksposisi kalebu teks nonfiksi amarga ....", "options": ["isine crita rekaan kang digawe-gawe", "isine adhedhasar kasunyatan lan fakta kang nyata", "isine crita kang lucu lan nglipur", "isine mung panemune panulis tanpa bukti"], "answer": 1, "explain": "Eksposisi kalebu teks nonfiksi amarga isine adhedhasar kasunyatan lan fakta kang nyata, dudu rekaan utawa khayalan."},
+      {"no": 6, "bab": 1, "type": "pg", "stimulus": "Paragraf 1: 'Esuk iku, Rina mlaku menyang sekolah kanthi ati kang bungah. Langite biru, manuk-manuk padha nyanyi ing wit-witan.'\nParagraf 2: 'Gotong royong iku budaya kang wis ana wiwit biyen ing masyarakat Jawa. Ing sawijining desa, warga padha-padha gotong royong ndandani dalan kang rusak supaya bisa diliwati maneh.'", "q": "Paragraf kang kalebu karangan eksposisi yaiku ....", "options": ["Paragraf 2, amarga menehi informasi babagan gotong royong adhedhasar kasunyatan", "Paragraf 1, amarga nggambarake kahanan esuk kang endah", "Paragraf 1 lan 2, amarga loro-lorone nerangake", "Ora ana kang bener, amarga loro-lorone crita rekaan"], "answer": 0, "explain": "Paragraf 2 iku eksposisi amarga menehi informasi babagan gotong royong kang nyata. Paragraf 1 iku deskripsi/narasi amarga nggambarake kahanan lan rasa, dudu menehi informasi."},
+      {"no": 7, "bab": 2, "type": "pg", "stimulus": "Teknologi ing Jaman Saiki\n\nTeknologi wis dadi peranganing urip saben dina. Saben esuk, wong-wong padha nggunakake telpun pinter kanggo ndeleng wektu, maca warta, lan ngirim pesen marang kulawarga. Ing sekolah, guru lan murid nggunakake komputer lan internet kanggo sinau. Materi pelajaran bisa digoleki kanthi cepet lan praktis, tanpa kudu mbukak buku kang kandel-kandel.\n\nTeknologi uga ndadekake pagawean dadi luwih efisien. Dhek biyen, wong kudu lunga menyang kantor pos kanggo ngirim layang lan ngenteni pirang-pirang dina supaya layange tekan. Saiki, layang elektronik utawa surel bisa tekan ing wektu sawetara detik wae. Para among tani uga wis nggunakake teknologi kanggo ngukur kahanan lemah lan cuaca, supaya panene luwih apik.\n\nNanging, teknologi uga nduweni inovasi kang terus owah. Saben taun ana piranti anyar kang luwih canggih: telpun kang kamerane luwih bening, komputer kang luwih cepet, lan program kang bisa nulungi manungsa nulis, nggambar, lan ngitung. Mula, kita kudu sinau terus supaya ora ketinggalan jaman.\n\nSanajan mangkono, teknologi kudu dienggo kanthi wicaksana. Aja nganti teknologi ndadekake kita lali sinau, lali srawung karo kulawarga, utawa lali marang kewajiban. Teknologi iku piranti kanggo nulungi urip, dudu kanggo ngganteni budi pekerti kang becik.", "q": "Miturut wacan ing ndhuwur, apa mupangate teknologi kanggo para siswa?", "options": ["Teknologi ndadekake siswa lali sinau", "Teknologi mung kanggo dolanan", "Materi pelajaran bisa digoleki kanthi cepet lan praktis", "Teknologi ngganteni budi pekerti kang becik"], "answer": 2, "explain": "Ing wacan disebutake: 'Materi pelajaran bisa digoleki kanthi cepet lan praktis, tanpa kudu mbukak buku kang kandel-kandel.' Teknologi iku piranti kanggo nulungi, dudu kanggo ngganteni budi pekerti."},
+      {"no": 8, "bab": 2, "type": "pg", "stimulus": "Teknologi ing Jaman Saiki\n\nTeknologi wis dadi peranganing urip saben dina. Saben esuk, wong-wong padha nggunakake telpun pinter kanggo ndeleng wektu, maca warta, lan ngirim pesen marang kulawarga. Ing sekolah, guru lan murid nggunakake komputer lan internet kanggo sinau. Materi pelajaran bisa digoleki kanthi cepet lan praktis, tanpa kudu mbukak buku kang kandel-kandel.\n\nTeknologi uga ndadekake pagawean dadi luwih efisien. Dhek biyen, wong kudu lunga menyang kantor pos kanggo ngirim layang lan ngenteni pirang-pirang dina supaya layange tekan. Saiki, layang elektronik utawa surel bisa tekan ing wektu sawetara detik wae. Para among tani uga wis nggunakake teknologi kanggo ngukur kahanan lemah lan cuaca, supaya panene luwih apik.\n\nNanging, teknologi uga nduweni inovasi kang terus owah. Saben taun ana piranti anyar kang luwih canggih: telpun kang kamerane luwih bening, komputer kang luwih cepet, lan program kang bisa nulungi manungsa nulis, nggambar, lan ngitung. Mula, kita kudu sinau terus supaya ora ketinggalan jaman.\n\nSanajan mangkono, teknologi kudu dienggo kanthi wicaksana. Aja nganti teknologi ndadekake kita lali sinau, lali srawung karo kulawarga, utawa lali marang kewajiban. Teknologi iku piranti kanggo nulungi urip, dudu kanggo ngganteni budi pekerti kang becik.", "q": "Gagasan pokoke wacan ing ndhuwur yaiku ....", "options": ["Teknologi mung kanggo wong kang sugih", "Teknologi migunani banget ing urip saben dina, nanging kudu dienggo kanthi wicaksana", "Teknologi ndadekake wong lali marang kulawarga", "Teknologi mung ana ing kutha gedhe"], "answer": 1, "explain": "Wacan ngandharake yen teknologi wis dadi peranganing urip saben dina lan migunani banget (sinau, pagawean, tetanen), nanging kudu dienggo kanthi wicaksana."},
+      {"no": 9, "bab": 2, "type": "pg", "stimulus": "Teknologi ing Jaman Saiki\n\nTeknologi wis dadi peranganing urip saben dina. Saben esuk, wong-wong padha nggunakake telpun pinter kanggo ndeleng wektu, maca warta, lan ngirim pesen marang kulawarga. Ing sekolah, guru lan murid nggunakake komputer lan internet kanggo sinau. Materi pelajaran bisa digoleki kanthi cepet lan praktis, tanpa kudu mbukak buku kang kandel-kandel.\n\nTeknologi uga ndadekake pagawean dadi luwih efisien. Dhek biyen, wong kudu lunga menyang kantor pos kanggo ngirim layang lan ngenteni pirang-pirang dina supaya layange tekan. Saiki, layang elektronik utawa surel bisa tekan ing wektu sawetara detik wae. Para among tani uga wis nggunakake teknologi kanggo ngukur kahanan lemah lan cuaca, supaya panene luwih apik.\n\nNanging, teknologi uga nduweni inovasi kang terus owah. Saben taun ana piranti anyar kang luwih canggih: telpun kang kamerane luwih bening, komputer kang luwih cepet, lan program kang bisa nulungi manungsa nulis, nggambar, lan ngitung. Mula, kita kudu sinau terus supaya ora ketinggalan jaman.\n\nSanajan mangkono, teknologi kudu dienggo kanthi wicaksana. Aja nganti teknologi ndadekake kita lali sinau, lali srawung karo kulawarga, utawa lali marang kewajiban. Teknologi iku piranti kanggo nulungi urip, dudu kanggo ngganteni budi pekerti kang becik.", "q": "Tembung 'praktis' ing wacan tegese ....", "options": ["larang regane", "angel lan ribet", "kudu nganggo buku kandel", "gampang lan ora ribet"], "answer": 3, "explain": "'Praktis' tegese gampang lan ora ribet. Ing wacan: materi pelajaran bisa digoleki kanthi cepet lan praktis, tanpa kudu mbukak buku kang kandel-kandel."},
+      {"no": 10, "bab": 2, "type": "pg", "stimulus": "Teknologi ing Jaman Saiki\n\nTeknologi wis dadi peranganing urip saben dina. Saben esuk, wong-wong padha nggunakake telpun pinter kanggo ndeleng wektu, maca warta, lan ngirim pesen marang kulawarga. Ing sekolah, guru lan murid nggunakake komputer lan internet kanggo sinau. Materi pelajaran bisa digoleki kanthi cepet lan praktis, tanpa kudu mbukak buku kang kandel-kandel.\n\nTeknologi uga ndadekake pagawean dadi luwih efisien. Dhek biyen, wong kudu lunga menyang kantor pos kanggo ngirim layang lan ngenteni pirang-pirang dina supaya layange tekan. Saiki, layang elektronik utawa surel bisa tekan ing wektu sawetara detik wae. Para among tani uga wis nggunakake teknologi kanggo ngukur kahanan lemah lan cuaca, supaya panene luwih apik.\n\nNanging, teknologi uga nduweni inovasi kang terus owah. Saben taun ana piranti anyar kang luwih canggih: telpun kang kamerane luwih bening, komputer kang luwih cepet, lan program kang bisa nulungi manungsa nulis, nggambar, lan ngitung. Mula, kita kudu sinau terus supaya ora ketinggalan jaman.\n\nSanajan mangkono, teknologi kudu dienggo kanthi wicaksana. Aja nganti teknologi ndadekake kita lali sinau, lali srawung karo kulawarga, utawa lali marang kewajiban. Teknologi iku piranti kanggo nulungi urip, dudu kanggo ngganteni budi pekerti kang becik.", "q": "Tembung 'efisien' ing wacan tegese ....", "options": ["ngirit wektu lan tenaga", "larang lan angel", "alus lan endah", "cepet rusak"], "answer": 0, "explain": "'Efisien' tegese ngirit wektu lan tenaga. Tuladhane ing wacan: surel bisa tekan ing wektu sawetara detik, dene layang biyen kudu ngenteni pirang-pirang dina."},
+      {"no": 11, "bab": 2, "type": "pg", "stimulus": "Teknologi ing Jaman Saiki\n\nTeknologi wis dadi peranganing urip saben dina. Saben esuk, wong-wong padha nggunakake telpun pinter kanggo ndeleng wektu, maca warta, lan ngirim pesen marang kulawarga. Ing sekolah, guru lan murid nggunakake komputer lan internet kanggo sinau. Materi pelajaran bisa digoleki kanthi cepet lan praktis, tanpa kudu mbukak buku kang kandel-kandel.\n\nTeknologi uga ndadekake pagawean dadi luwih efisien. Dhek biyen, wong kudu lunga menyang kantor pos kanggo ngirim layang lan ngenteni pirang-pirang dina supaya layange tekan. Saiki, layang elektronik utawa surel bisa tekan ing wektu sawetara detik wae. Para among tani uga wis nggunakake teknologi kanggo ngukur kahanan lemah lan cuaca, supaya panene luwih apik.\n\nNanging, teknologi uga nduweni inovasi kang terus owah. Saben taun ana piranti anyar kang luwih canggih: telpun kang kamerane luwih bening, komputer kang luwih cepet, lan program kang bisa nulungi manungsa nulis, nggambar, lan ngitung. Mula, kita kudu sinau terus supaya ora ketinggalan jaman.\n\nSanajan mangkono, teknologi kudu dienggo kanthi wicaksana. Aja nganti teknologi ndadekake kita lali sinau, lali srawung karo kulawarga, utawa lali marang kewajiban. Teknologi iku piranti kanggo nulungi urip, dudu kanggo ngganteni budi pekerti kang becik.", "q": "Tembung 'inovasi' ing wacan tegese ....", "options": ["barang kang wis lawas", "panemuan anyar", "cara kang angel", "piranti kang rusak"], "answer": 2, "explain": "'Inovasi' tegese panemuan anyar. Ing wacan: saben taun ana piranti anyar kang luwih canggih, kayata telpun kang kamerane luwih bening lan program kang bisa nulungi manungsa."},
+      {"no": 12, "bab": 3, "type": "pg", "q": "Tembung rura basa yaiku ....", "options": ["tembung kang tegese ora salugune", "tembung kang salah kaprah nanging wis lumrah dianggo ing bebrayan", "tembung loro kang dirangkep dadi siji", "tembung kang asale saka basa manca"], "answer": 1, "explain": "Rura basa asale saka tembung 'rura' (rusak/salah) lan 'basa'. Dadi, tembung rura basa yaiku tembung kang salah kaprah nanging wis lumrah dianggo ing bebrayan, nganti yen dibenerake malah krasa salah."},
+      {"no": 13, "bab": 3, "type": "pg", "q": "Ing ngisor iki kang kalebu tembung rura basa yaiku ....", "options": ["adang sega", "adang beras", "ngombe banyu", "mangan sega"], "answer": 0, "explain": "'Adang sega' iku rura basa: kang diadang iku sejatine beras, dudu sega (sega iku asil sawise diadang). Nanging ukara 'adang sega' wis lumrah dianggo ing bebrayan."},
+      {"no": 14, "bab": 4, "type": "pg", "q": "Serat Wulangreh iku anggitane ....", "options": ["Ranggawarsita", "Yasadipura", "Mangkunegara IV", "Pakubuwana IV"], "answer": 3, "explain": "Serat Wulangreh anggitane Sri Susuhunan Pakubuwana IV, ratu Karaton Kasunanan Surakarta. Mangkunegara IV iku panganggit Serat Wedhatama, dudu Wulangreh; Ranggawarsita anggit Serat Kalatidha."},
+      {"no": 15, "bab": 4, "type": "pg", "q": "Paugeran tembang macapat yaiku ....", "options": ["cacahing pada ing saben pupuh", "watak lan isine tembang", "pathokaning tembang kang dumadi saka guru gatra, guru wilangan, lan guru lagu", "jeneng-jenenge tembang macapat"], "answer": 2, "explain": "Paugeran tembang macapat iku pathokan utawa aturane tembang, kang dumadi saka telung perangan: guru gatra, guru wilangan, lan guru lagu."},
+      {"no": 16, "bab": 4, "type": "pg", "q": "Guru gatra yaiku ....", "options": ["cacahing wanda ing saben gatra", "cacahing gatra (larik) ing saben pada", "tibaning swara ing pungkasaning gatra", "cacahing pada ing saben pupuh"], "answer": 1, "explain": "Guru gatra yaiku cacahing gatra utawa larik ing saben pada. Tuladhane: tembang Pangkur guru gatrane 7, tegese saben sapada dumadi saka 7 gatra."},
+      {"no": 17, "bab": 4, "type": "pg", "q": "Guru wilangan yaiku ....", "options": ["cacahing wanda (suku kata) ing saben gatra", "cacahing gatra ing saben pada", "tibaning swara ing pungkasaning gatra", "jinise swara ing saben tembang"], "answer": 0, "explain": "Guru wilangan yaiku cacahing wanda utawa suku kata ing saben gatra. Tuladhane: gatra kapisan tembang Pangkur ('Mingkar-mingkuring angkara') guru wilangane 8."},
+      {"no": 18, "bab": 4, "type": "pg", "q": "Ing ngisor iki kang ORA kalebu tembang macapat yaiku ....", "options": ["Pangkur", "Sinom", "Kinanthi", "Cublak-cublak Suweng"], "answer": 3, "explain": "Pangkur, Sinom, lan Kinanthi iku tembang macapat. 'Cublak-cublak Suweng' iku tembang dolanan (tembang bocah), dudu tembang macapat."},
+      {"no": 19, "bab": 4, "type": "pg", "stimulus": "Mingkar-mingkuring angkara,\nAkarana karenan mardi siwi,\nSinawung resmining kidung,\nSinuba sinukarta,\nMrih kertarto, pakartining ngelmu luhung,\nKang tumrap neng tanah Jawa,\nAgama-ageming aji.", "q": "Tembung 'angkara' ing gatra kapisan tegese ....", "options": ["ilmu kang luhur", "kidung kang endah", "hawa nafsu", "agama kang suci"], "answer": 2, "explain": "'Angkara' tegese hawa nafsu. 'Mingkar-mingkuring angkara' tegese ngadohi utawa nyingkiri hawa nafsu, supaya ati dadi tentrem."},
+      {"no": 20, "bab": 4, "type": "pg", "stimulus": "Mingkar-mingkuring angkara,\nAkarana karenan mardi siwi,\nSinawung resmining kidung,\nSinuba sinukarta,\nMrih kertarto, pakartining ngelmu luhung,\nKang tumrap neng tanah Jawa,\nAgama-ageming aji.", "q": "Gatra kaping lima tembang ing ndhuwur guru wilangane ... lan guru lagune ....", "options": ["8 lan a", "12 lan u", "11 lan i", "7 lan a"], "answer": 1, "explain": "Gatra kaping lima: 'Mrih kertarto, pakartining ngelmu luhung' — dietung wandane ana 12 (mrih-ker-tar-to-pa-kar-ti-ning-ngel-mu-lu-hung) lan pungkasaning gatra tiba swara 'u' (luhung)."},
+      {"no": 21, "bab": 4, "type": "pg", "stimulus": "Mingkar-mingkuring angkara,\nAkarana karenan mardi siwi,\nSinawung resmining kidung,\nSinuba sinukarta,\nMrih kertarto, pakartining ngelmu luhung,\nKang tumrap neng tanah Jawa,\nAgama-ageming aji.", "q": "Tembung 'mardi siwi' ing gatra kaping loro tegese ....", "options": ["mulang bocah", "nggolek ilmu", "nyanyi kidung", "ngibadah marang Gusti"], "answer": 0, "explain": "'Mardi' tegese mulang utawa ndhidhik, dene 'siwi' tegese bocah utawa murid. Dadi 'mardi siwi' tegese mulang bocah. 'Akarana karenan mardi siwi' tegese amarga (kanthi seneng) arep mulang bocah."},
+      {"no": 22, "bab": 4, "type": "pg", "stimulus": "Mingkar-mingkuring angkara,\nAkarana karenan mardi siwi,\nSinawung resmining kidung,\nSinuba sinukarta,\nMrih kertarto, pakartining ngelmu luhung,\nKang tumrap neng tanah Jawa,\nAgama-ageming aji.", "q": "Isi tembang ing ndhuwur yaiku ....", "options": ["panganggit seneng nembang ing wayah wengi", "panganggit crita babagan lelungan menyang tanah Jawa", "panganggit ngajak dolanan kidung karo kanca-kancane", "panganggit nulis Serat Wulangreh kanggo mulang bocah kanthi kidung kang endah, supaya ilmu luhur bisa dimangerteni lan dadi pegangan urip"], "answer": 3, "explain": "Isine pada kapisan: panganggit ngadohi hawa nafsu lan nulis piwulang (Serat Wulangreh) kanthi kidung kang endah, supaya ilmu luhur kang tumrap ing tanah Jawa bisa dimangerteni lan dadi pegangan urip (ageming aji)."},
+      {"no": 23, "bab": 4, "type": "pg", "q": "Tata krama iku dumadi saka perangan ....", "options": ["guru gatra, guru wilangan, lan guru lagu", "tema, alur, lan latar", "basa, solah bawa, busana, lan papan", "mangan, ngombe, lan turu"], "answer": 2, "explain": "Tata krama iku dumadi saka perangan: basa (unggah-ungguh), solah bawa (tingkah laku), busana (pakaian), lan papan (panggonan). Kabeh perangan iku kudu dijaga supaya tumindake manungsa katon sopan."},
+      {"no": 24, "bab": 4, "type": "pg", "q": "Yagene kudu mangerteni tegese tembung ing tembang? Amarga ....", "options": ["supaya bisa nembang kanthi swara kang endah", "supaya bisa mangerteni piweling lan nindakake ing urip saben dina", "supaya bisa ngapalake tembang kanthi cepet", "supaya bisa nulis tembang kang dawa"], "answer": 1, "explain": "Tembang macapat iku isine piwulang luhur. Yen ora mangerteni tegese tembunge, piwulange ora bisa dimangerteni lan ora bisa ditindakake ing urip saben dina."},
+      {"no": 25, "bab": 4, "type": "pg", "q": "Salah siji pugeran tembang Pangkur yaiku ....", "options": ["dumadi saka 7 gatra", "dumadi saka 4 gatra", "dumadi saka 10 gatra", "dumadi saka 5 gatra"], "answer": 0, "explain": "Tembang Pangkur dumadi saka 7 gatra, kanthi guru wilangan 8, 11, 8, 7, 12, 8, 8 lan guru lagu a, i, u, a, u, a, i."},
+      {"no": 26, "bab": 4, "type": "pg", "stimulus": "Mingkar-mingkuring angkara,\nAkarana karenan mardi siwi,\nSinawung resmining kidung,\nSinuba sinukarta,\nMrih kertarto, pakartining ngelmu luhung,\nKang tumrap neng tanah Jawa,\nAgama-ageming aji.", "q": "Tembung 'sinawung' ing gatra kaping telu tegese ....", "options": ["diilangi", "ditinggalake", "diwulangake", "diselingi (disertai)"], "answer": 3, "explain": "'Sinawung' tegese diselingi utawa disertai. 'Sinawung resmining kidung' tegese piwulang iku disertai kanthi kaendahaning kidung (tembang)."},
+      {"no": 27, "bab": 4, "type": "pg", "q": "Miturut piwulange Serat Wulangreh, apa akibate yen srawung karo wong kang wateke ala?", "options": ["dadi wong kang sugih", "dadi wong kang pinter", "katularan watek ala lan bisa kejurung tumindak ala", "dadi wong kang disegani"], "answer": 2, "explain": "Serat Wulangreh mulangake supaya milih kanca lan lingkungan kang becik. Yen srawung karo wong kang wateke ala, awake dhewe bisa katularan watek ala lan kejurung tumindak ala."},
+      {"no": 28, "bab": 4, "type": "pg", "q": "Watak ing ngisor iki kang ora trep miturut piwulange Serat Wulangreh yaiku ....", "options": ["andhap asor", "adigang, adigung, adiguna", "tepa slira", "subasita"], "answer": 1, "explain": "'Adigang, adigung, adiguna' tegese kumingsun utawa sombong (ngandelake kekuwatan, kaluhuran, lan kapinteran). Watak iki ora trep lan kudu diadohi. Andhap asor, tepa slira, lan subasita iku watak kang becik."},
+      {"no": 29, "bab": 5, "type": "pg", "q": "Ing ngisor iki kang kalebu tembung yogyaswara yaiku ....", "options": ["dewa-dewi", "guyup rukun", "sanak sedulur", "tandang grayang"], "answer": 0, "explain": "Tembung yogyaswara yaiku tembung loro sing dirangkep, ngarep tiba swara 'a' lan mburi tiba swara 'i', tegese lanang wadon. 'Dewa-dewi' = dewa lanang lan dewi wadon. 'Guyup rukun', 'sanak sedulur', lan 'tandang grayang' iku tembung saroja."},
+      {"no": 30, "bab": 5, "type": "pg", "q": "Ing ngisor iki kang ORA kalebu tembung yogyaswara yaiku ....", "options": ["putra-putri", "siswa-siswi", "pemudha-pemudhi", "guyup rukun"], "answer": 3, "explain": "'Putra-putri', 'siswa-siswi', lan 'pemudha-pemudhi' iku yogyaswara (a-i, tegese lanang wadon). 'Guyup rukun' iku tembung saroja (tembung loro kang meh padha tegese dirangkep kanggo mbangetake), dudu yogyaswara."},
+      {"no": 31, "bab": 5, "type": "pg", "q": "Tembung 'siswa-siswi' tegese ....", "options": ["murid kang pinter", "guru lan murid", "murid lanang lan murid wadon", "murid kang sregep sinau"], "answer": 2, "explain": "'Siswa' tegese murid lanang, 'siswi' tegese murid wadon. Dadi 'siswa-siswi' tegese murid lanang lan murid wadon."},
+      {"no": 32, "bab": 6, "type": "pg", "q": "Crita legendha yaiku ....", "options": ["crita kang tokoh-tokohne kewan kang bisa guneman", "crita rakyat kang nyritakake asal-usuling papan, barang, utawa jeneng, kang dianggep tau kedadeyan", "crita kang isine piwulang agama", "crita cekak kang mung nduweni sawijining konflik"], "answer": 1, "explain": "Crita legendha iku crita rakyat kang nyritakake asal-usuling papan, barang, utawa jeneng, lan dianggep dening masyarakat tau kedadeyan tenan. Tuladhane legendha Ajisaka lan Rawa Pening."},
+      {"no": 33, "bab": 6, "type": "pg", "q": "Crita rakyat kang nyritakake asal-usuling sawijining papan kalebu jinise crita ....", "options": ["legendha", "fabel", "mite", "sage"], "answer": 0, "explain": "Crita babagan asal-usuling papan kalebu legendha. Fabel iku crita kewan, mite iku crita babagan dewa lan alam gaib, sage iku crita kepahlawanan."},
+      {"no": 34, "bab": 6, "type": "pg", "q": "Ing ngisor iki unsur kang ORA ana ing crita legendha yaiku ....", "options": ["tokoh", "latar", "amanat", "kewan kang bisa guneman kaya manungsa"], "answer": 3, "explain": "Crita legendha nduweni tokoh, latar, lan amanat kaya crita liyane. 'Kewan kang bisa guneman kaya manungsa' iku unure crita fabel, dudu legendha."},
+      {"no": 35, "bab": 6, "type": "pg", "stimulus": "Legendha Ajisaka\n\nIng jaman biyen, ing tanah Jawa ana karajan Medhang Kamulan kang dipimpin dening Prabu Dewata Cengkar. Prabu Dewata Cengkar iku ratu kang seneng mangan manungsa, mula rakyat padha wedi lan nandhang sangsara.\n\nSawijining dina, teka priya sakti jenenge Ajisaka saka tanah sabrang. Ajisaka banjur ngadhepi Prabu Dewata Cengkar lan kasil ngalahake ratu kang kejem iku. Sawise dadi ratu, Ajisaka ngutus abdi loro kang setya, yaiku Dora lan Sembada, supaya njupuk keris pusaka ing Majethi.\n\nSadurunge budhal, Ajisaka dhawuh marang Dora lan Sembada: keris pusaka iku aja dipasrahake marang sapa wae kajaba marang Ajisaka dhewe. Loro-lorone padha ngugemi dhawuh iku. Nalika Dora wis njupuk keris lan bali, Sembada ora gelem nampa keris saka tangane Dora, amarga dhawuhe Ajisaka. Akhire, Dora lan Sembada padha kerengan nganti loro-lorone tiwas.\n\nSaka prastawa iku, Ajisaka banjur nitahake aksara Jawa kang cacahe rong puluh: ha-na-ca-ra-ka, da-ta-sa-wa-la, pa-dha-ja-ya-nya, ma-ga-ba-tha-nga. 'Ha-na-ca-ra-ka' tegese ana utusan loro; 'da-ta-sa-wa-la' tegese padha kerengan; 'pa-dha-ja-ya-nya' tegese padha digdaya; 'ma-ga-ba-tha-nga' tegese padha dadi bathang.", "q": "Tembung 'pusaka' ing wacan tegese ....", "options": ["barang kang anyar", "barang kang larang regane", "barang kang keramat lan diwarisake", "barang kang ilang"], "answer": 2, "explain": "'Pusaka' tegese barang kang keramat lan diwarisake turun-temurun. Ing wacan, keris pusaka iku barang kang dijaga dening Ajisaka lan ora kena dipasrahake marang sapa wae."},
+      {"no": 36, "bab": 6, "type": "pg", "stimulus": "Legendha Ajisaka\n\nIng jaman biyen, ing tanah Jawa ana karajan Medhang Kamulan kang dipimpin dening Prabu Dewata Cengkar. Prabu Dewata Cengkar iku ratu kang seneng mangan manungsa, mula rakyat padha wedi lan nandhang sangsara.\n\nSawijining dina, teka priya sakti jenenge Ajisaka saka tanah sabrang. Ajisaka banjur ngadhepi Prabu Dewata Cengkar lan kasil ngalahake ratu kang kejem iku. Sawise dadi ratu, Ajisaka ngutus abdi loro kang setya, yaiku Dora lan Sembada, supaya njupuk keris pusaka ing Majethi.\n\nSadurunge budhal, Ajisaka dhawuh marang Dora lan Sembada: keris pusaka iku aja dipasrahake marang sapa wae kajaba marang Ajisaka dhewe. Loro-lorone padha ngugemi dhawuh iku. Nalika Dora wis njupuk keris lan bali, Sembada ora gelem nampa keris saka tangane Dora, amarga dhawuhe Ajisaka. Akhire, Dora lan Sembada padha kerengan nganti loro-lorone tiwas.\n\nSaka prastawa iku, Ajisaka banjur nitahake aksara Jawa kang cacahe rong puluh: ha-na-ca-ra-ka, da-ta-sa-wa-la, pa-dha-ja-ya-nya, ma-ga-ba-tha-nga. 'Ha-na-ca-ra-ka' tegese ana utusan loro; 'da-ta-sa-wa-la' tegese padha kerengan; 'pa-dha-ja-ya-nya' tegese padha digdaya; 'ma-ga-ba-tha-nga' tegese padha dadi bathang.", "q": "Sapa kang dadi utusane Ajisaka kanggo njupuk keris pusaka ing Majethi?", "options": ["Prabu Dewata Cengkar", "Dora lan Sembada", "Raden Werkudara", "Prabu Kresna"], "answer": 1, "explain": "Ajisaka ngutus abdi loro kang setya, yaiku Dora lan Sembada, supaya njupuk keris pusaka ing Majethi."},
+      {"no": 37, "bab": 6, "type": "pg", "stimulus": "Legendha Ajisaka\n\nIng jaman biyen, ing tanah Jawa ana karajan Medhang Kamulan kang dipimpin dening Prabu Dewata Cengkar. Prabu Dewata Cengkar iku ratu kang seneng mangan manungsa, mula rakyat padha wedi lan nandhang sangsara.\n\nSawijining dina, teka priya sakti jenenge Ajisaka saka tanah sabrang. Ajisaka banjur ngadhepi Prabu Dewata Cengkar lan kasil ngalahake ratu kang kejem iku. Sawise dadi ratu, Ajisaka ngutus abdi loro kang setya, yaiku Dora lan Sembada, supaya njupuk keris pusaka ing Majethi.\n\nSadurunge budhal, Ajisaka dhawuh marang Dora lan Sembada: keris pusaka iku aja dipasrahake marang sapa wae kajaba marang Ajisaka dhewe. Loro-lorone padha ngugemi dhawuh iku. Nalika Dora wis njupuk keris lan bali, Sembada ora gelem nampa keris saka tangane Dora, amarga dhawuhe Ajisaka. Akhire, Dora lan Sembada padha kerengan nganti loro-lorone tiwas.\n\nSaka prastawa iku, Ajisaka banjur nitahake aksara Jawa kang cacahe rong puluh: ha-na-ca-ra-ka, da-ta-sa-wa-la, pa-dha-ja-ya-nya, ma-ga-ba-tha-nga. 'Ha-na-ca-ra-ka' tegese ana utusan loro; 'da-ta-sa-wa-la' tegese padha kerengan; 'pa-dha-ja-ya-nya' tegese padha digdaya; 'ma-ga-ba-tha-nga' tegese padha dadi bathang.", "q": "Apa kang dadi sababe Dora lan Sembada padha kerengan?", "options": ["Loro-lorone padha ngugemi dhawuhe Ajisaka (keris ora kena dipasrahake kajaba marang Ajisaka)", "Dora lan Sembada padha-padha kepengin dadi ratu", "Dora lan Sembada rebutan bandha", "Dora lan Sembada padha-padha wedi marang Dewata Cengkar"], "answer": 0, "explain": "Dora lan Sembada loro-lorone ngugemi dhawuhe Ajisaka: keris pusaka aja dipasrahake marang sapa wae kajaba marang Ajisaka dhewe. Mula nalika Dora bali nggawa keris, Sembada ora gelem nampa, nganti loro-lorone padha kerengan."},
+      {"no": 38, "bab": 7, "type": "pg", "q": "Ing ngisor iki kang kalebu unsur intrinsik cerkak yaiku ....", "options": ["biografi panganggit", "riwayat uripe panganggit", "latar belakange panganggit", "tema"], "answer": 3, "explain": "Unsur intrinsik cerkak yaiku unsur kang ana ing njero crita: tema, alur, latar, tokoh/penokohan, sudut pandang, lan amanat. Biografi lan riwayat panganggit iku unsur ekstrinsik, dudu intrinsik."},
+      {"no": 39, "bab": 7, "type": "pg", "stimulus": "Esuk-esuk, ing pasar Gede, Siti tuku sayuran karo ibune. Pasar rame banget; swarane bakul padha srawung karo swarane para panuku. Siti sumringah amarga ibune nukokake klambi anyar kang warnane ijo. 'Matur nuwun, Bu,' ujare Siti kanthi bungah. Ibune mung mesem, banjur ngajak Siti mulih kanthi ati kang tentrem.", "q": "Tembung 'sumringah' ing pethilan tegese ....", "options": ["sedhih lan nangis", "kesel lan ngantuk", "bungah, raine katon berseri-seri", "isin lan wedi"], "answer": 2, "explain": "'Sumringah' tegese bungah kanthi raine katon berseri-seri. Ing pethilan, Siti sumringah amarga ibune nukokake klambi anyar."},
+      {"no": 40, "bab": 7, "type": "pg", "stimulus": "Esuk-esuk, ing pasar Gede, Siti tuku sayuran karo ibune. Pasar rame banget; swarane bakul padha srawung karo swarane para panuku. Siti sumringah amarga ibune nukokake klambi anyar kang warnane ijo. 'Matur nuwun, Bu,' ujare Siti kanthi bungah. Ibune mung mesem, banjur ngajak Siti mulih kanthi ati kang tentrem.", "q": "Latar papan ing pethilan cerkak ing ndhuwur yaiku ....", "options": ["ing omah", "ing sekolah", "ing sawah", "ing pasar Gede"], "answer": 3, "explain": "Latar papan (panggonan) ing pethilan yaiku pasar Gede: 'Esuk-esuk, ing pasar Gede, Siti tuku sayuran karo ibune.' Latar wektune esuk."},
+      {"no": 41, "bab": 2, "type": "uraian", "q": "Sebutna jinis teknologi kang kokweruhi saka wacan eksposisi teknologi ing ndhuwur!", "model": "Telpun pinter, komputer, internet, layang elektronik (surel), teknologi tetanen (ngukur kahanan lemah lan cuaca), piranti anyar kang luwih canggih (kamera, program).", "rubrik": "Skor 5: nyebutake 5 jinis teknologi utawa luwih kanthi bener. Skor 4: nyebutake 4 jinis teknologi kanthi bener. Skor 3: nyebutake 3 jinis teknologi kanthi bener. Skor 2: nyebutake 2 jinis teknologi kanthi bener. Skor 1: nyebutake 1 jinis teknologi kanthi bener. Skor 0: salah utawa kosong.", "explain": "Jinis teknologi ing wacan: telpun pinter, komputer, internet, layang elektronik (surel), teknologi tetanen, lan piranti anyar kang luwih canggih."},
+      {"no": 42, "bab": 8, "type": "uraian", "q": "Tulisen 5 tembung ngoko, banjur temtokna krama madya lan krama inggile saben tembung!", "model": "mangan — nedha — dhahar\nturu — tilem — sare\nlunga — kesah — tindak\nomah — griya — dalem\ntuku — tumbas — mundhut", "rubrik": "Skor 5: 5 tembung ditulis kanthi bener (krama madya lan krama inggile). Skor 4: 4 tembung bener. Skor 3: 3 tembung bener. Skor 2: 2 tembung bener. Skor 1: 1 tembung bener. Skor 0: salah utawa kosong.", "explain": "Krama madya dienggo kanggo awake dhewe nalika matur marang wong tuwa; krama inggil mung kanggo wong kang dihormati, ora kena kanggo awake dhewe. Tuladhane: mangan-nedha-dhahar, turu-tilem-sare, lunga-kesah-tindak, omah-griya-dalem, tuku-tumbas-mundhut."},
+      {"no": 43, "bab": 4, "type": "uraian", "q": "Tulisen piweling kang kinandhut ing tembang Pangkur Serat Wulangreh ing ndhuwur!", "model": "Piweling saka tembang Pangkur: wong kudu ngendhaleni hawa nafsu (angkara), gelem sinau lan ngugemi ilmu kang luhur minangka pegangan urip, lan ilmu iku kudu dimulangake kanthi cara kang endah (kidung) supaya gampang dimangerteni lan ditindakake.", "rubrik": "Skor 5: nyebutake piweling kanthi jangkep (ngendhaleni angkara, ngugemi ilmu luhur, lan mulang kanthi cara kang endah). Skor 4: nyebutake 2 piweling kanthi bener. Skor 3: nyebutake 1 piweling kanthi jangkep. Skor 2: nyebutake piweling nanging kurang trep. Skor 1: mung nulis sawetara tembung kang ana gegayutane. Skor 0: salah utawa kosong.", "explain": "Piweling ing pada kapisan: ngadohi hawa nafsu (mingkar-mingkuring angkara), mulang bocah (mardi siwi) kanthi kidung kang endah (sinawung resmining kidung), supaya ilmu luhur dadi pegangan urip (ageming aji)."},
+      {"no": 44, "bab": 6, "type": "uraian", "q": "Sebutna tuladha crita rakyat legendha kang kokweruhi!", "model": "Legendha Ajisaka, Legendha Rawa Pening, Legendha Tangkuban Parahu, Legendha Banyuwangi, Legendha Malin Kundang.", "rubrik": "Skor 5: nyebutake 5 tuladha legendha kanthi bener. Skor 4: nyebutake 4 tuladha kanthi bener. Skor 3: nyebutake 3 tuladha kanthi bener. Skor 2: nyebutake 2 tuladha kanthi bener. Skor 1: nyebutake 1 tuladha kanthi bener. Skor 0: salah utawa kosong.", "explain": "Tuladha crita rakyat legendha: Ajisaka, Rawa Pening, Tangkuban Parahu, Banyuwangi, Malin Kundang, Jaka Tarub, Nyi Roro Kidul, lan liya-liyane."},
+      {"no": 45, "bab": 7, "type": "uraian", "q": "Jelasna babagan cerkak!", "model": "Cerkak (crita cekak) yaiku crita fiksi kang ringkes lan mung nduweni sawijining konflik. Tokoh ing cerkak sithik, kedadeyane mung siji, lan diwangun saka unsur intrinsik: tema, alur, latar, tokoh/penokohan, sudut pandang, lan amanat.", "rubrik": "Skor 5: nerangake cerkak kanthi jangkep (pengertian, ciri ringkes, lan unsur-unsure). Skor 4: nerangake pengertian lan 2 unsur utawa ciri. Skor 3: nerangake pengertian kanthi bener. Skor 2: nerangake cerkak nanging kurang trep. Skor 1: mung nulis sawetara tembung kang ana gegayutane. Skor 0: salah utawa kosong.", "explain": "Cerkak = crita cekak: crita fiksi kang ringkes, mung nduweni sawijining konflik, tokoh sithik, lan diwangun saka tema, alur, latar, tokoh, sudut pandang, lan amanat."}
+    ];
+    var BAB_NAMES = {"1": "Bab 1 • Karangan Eksposisi", "2": "Bab 2 • Wacan Eksposisi Teknologi", "3": "Bab 3 • Tembung Rura Basa", "4": "Bab 4 • Serat Wulangreh lan Tembang Macapat", "5": "Bab 5 • Tembung Yogyaswara", "6": "Bab 6 • Crita Rakyat Legendha", "7": "Bab 7 • Cerkak", "8": "Bab 8 • Unggah-Ungguh Basa"};
+    var TYPE_NAMES = {pg:"Pilihan Ganda",uraian:"Uraian"};
+    var TYPE_SCORE = {pg:1,uraian:5};
+    var TOTAL_SKOR_MAKS = 65;
+    function byNo(n){ for(var i=0;i<QUESTIONS.length;i++){ if(QUESTIONS[i].no===n) return QUESTIONS[i]; } return null; }
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function nl2br(s){ return esc(s).replace(/\n/g,"<br>"); }
+    /* Penanda tebal/miring dari sumber diubah menjadi <b>/<i> SETELAH esc(),
+       jadi tidak ada tag mentah di dalam string soal. */
+    function supParen(s){ var o="",i=0; while(i<s.length){ if(s[i]==="^"&&s[i+1]==="("){ var d=0,j=i+1; while(j<s.length){ if(s[j]==="(")d++; else if(s[j]===")"){ d--; if(d===0)break; } j++; } if(d===0){ o+="<sup>"+s.slice(i+2,j)+"</sup>"; i=j+1; continue; } } o+=s[i]; i++; } return o; }
+    function fmt(s){ return supParen(esc(s)).replace(/\[\[b\]\]/g,"<b>").replace(/\[\[\/b\]\]/g,"</b>").replace(/\[\[i\]\]/g,"<i>").replace(/\[\[\/i\]\]/g,"</i>").replace(/\^\[\[(frac:[^\]]+|sqrt:[^\]]+)\]\]/g,"<sup>[[$1]]</sup>").replace(/\^([−\-]?[0-9]+)/g,"<sup>$1</sup>").replace(/\^([−\-]?[a-zA-Z])/g,"<sup>$1</sup>").replace(/\[\[frac:([^\]:]+):([^\]]+)\]\]/g,"<span class=\"frac\"><span class=\"fnum\">$1</span><span class=\"fden\">$2</span></span>").replace(/\[\[sqrt:([^\]]+)\]\]/g,"<span class=\"sqrt\"><span class=\"srad\">√</span><span class=\"sbody\">$1</span></span>"); }
+    function qImg(q){ return (q && q.img) ? '<div class="qimg"><img src="'+q.img+'" alt="Diagram soal nomor '+q.no+'"></div>' : ''; }
+    function fmtBr(s){ return fmt(s).replace(/\n/g,"<br>"); }
+    function optText(q,op){ return q.optionsHtml ? op : fmt(op); }
+    function norm(s){ return String(s==null?"":s).toLowerCase().trim().replace(/\s+/g," ").replace(/[.?!]+$/,""); }
+
+    /* =============== NAMA PEMILIK PAKET (gerbang akses) =============== */
+    var OWNER_KEY = "paket-asas-jawa8-nama";
+    var ownerName = "";
+    try{ ownerName = String(sessionStorage.getItem(OWNER_KEY) || "").trim().replace(/\s+/g, " ").toUpperCase(); }catch(e){ ownerName = ""; }
+    function saveOwnerName(n){ ownerName = String(n == null ? "" : n).trim().replace(/\s+/g, " ").toUpperCase(); try{ sessionStorage.setItem(OWNER_KEY, ownerName); }catch(e){} }
+    function forceUpperInput(el){
+      if(!el) return;
+      var applyUpper = function(){
+        var v = el.value, u = String(v == null ? "" : v).toUpperCase();
+        if(v !== u){
+          var s = el.selectionStart, en = el.selectionEnd;
+          el.value = u;
+          try{ if(s != null && en != null) el.setSelectionRange(s, en); }catch(e){}
+        }
+      };
+      el.addEventListener("input", applyUpper);
+      el.addEventListener("change", applyUpper);
+      el.addEventListener("blur", applyUpper);
+    }
+    function refreshOwnerUI(){
+      var on = document.getElementById("owner-name"); if(on) on.textContent = ownerName || "—";
+      var hv = document.getElementById("hasil-nama-val"); if(hv) hv.textContent = ownerName || "—";
+      var rp = document.getElementById("ringkasan-print-nama"); if(rp) rp.textContent = "Nama: " + (ownerName || "—") + "  •  Paket ASAS Bahasa Jawa Kelas VIII — Ringkasan Materi";
+    }
+    function isianBenar(q,val){ var v=norm(val); if(!v) return false; for(var i=0;i<q.accept.length;i++){ if(norm(q.accept[i])===v) return true; } return false; }
+    function sameSet(a,b){ if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length) return false; var x=a.slice().sort(), y=b.slice().sort(); for(var i=0;i<x.length;i++){ if(x[i]!==y[i]) return false; } return true; }
+    function isAnswered(q){
+      var a=sim.answers[q.no];
+      if(q.type==="pg") return typeof a==="number";
+      if(q.type==="mcma") return Array.isArray(a)&&a.length>0;
+      if(q.type==="bs") return Array.isArray(a)&&a.length===3&&a[0]!==null&&a[0]!==undefined&&a[1]!==null&&a[1]!==undefined&&a[2]!==null&&a[2]!==undefined;
+      if(q.type==="uraian") return typeof a==="string"&&a.trim()!=="";
+      if(q.type==="isian") return typeof a==="string"&&a.trim()!=="";
+      return a!==undefined&&a!==null&&String(a).trim()!=="";
+    }
+
+    /* =============== NAVIGASI =============== */
+    var VIEWS = ["home","ringkasan","kisi","latihan","simulasi","hasil"];
+    function showView(name){
+      for(var i=0;i<VIEWS.length;i++){
+        document.getElementById("view-"+VIEWS[i]).classList.toggle("active", VIEWS[i]===name);
+      }
+      var btns = document.querySelectorAll(".navbtn");
+      for(var j=0;j<btns.length;j++){ btns[j].classList.toggle("active", btns[j].getAttribute("data-nav")===name); }
+      window.scrollTo(0,0);
+    }
+    var navBtns = document.querySelectorAll("[data-nav]");
+    for(var nb=0; nb<navBtns.length; nb++){ navBtns[nb].addEventListener("click", function(){ showView(this.getAttribute("data-nav")); }); }
+    var goBtns = document.querySelectorAll("[data-go]");
+    for(var gb=0; gb<goBtns.length; gb++){ goBtns[gb].addEventListener("click", function(){ showView(this.getAttribute("data-go")); }); }
+    function printWithMode(mode){
+      if(typeof renderPrintAreas === "function"){ renderPrintAreas(); }
+      refreshOwnerUI();
+      document.body.setAttribute("data-print", mode);
+      setTimeout(function(){ window.print(); }, 60);
+    }
+    window.addEventListener("afterprint", function(){ document.body.removeAttribute("data-print"); });
+    document.getElementById("btn-print").addEventListener("click", function(){ printWithMode("ringkasan"); });
+
+    function renderPrintAreas(){
+      /* --- Lembar Soal (tanpa kunci & tanpa pembahasan) --- */
+      var sh = '<div class="p-head"><h1>Paket ASAS Bahasa Jawa Kelas VIII — Latihan Soal</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Jumlah soal: 45 (PG No. 1–40 • Uraian No. 41–45) • Skor maksimal: 65</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>'
+        + '<div class="p-petunjuk"><b>Petunjuk:</b> Bacalah setiap soal dengan teliti. Untuk Pilihan Ganda, beri tanda silang (×) pada huruf jawaban yang paling tepat. Untuk Uraian, tulislah jawaban dengan lengkap pada ruang yang disediakan.</div>';
+      var lastBabS = 0;
+      var sortedS = QUESTIONS.slice().sort(function(a,b){ return a.no-b.no; });
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabS){ lastBabS=q.bab; sh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        sh += '<div class="pq">';
+        if(q.stimulus){ sh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        sh += qImg(q)+'<span class="pq-no">'+q.no+'. </span><span style="font-weight:600">'+fmt(q.q)+'</span>';
+        if(q.type==="pg"){
+          sh += '<ul class="pq-opts">';
+          q.options.forEach(function(op,i){ sh += '<li><b>'+"ABCD"[i]+'.</b> '+optText(q,op)+'</li>'; });
+          sh += '</ul>';        } else if(q.type==="mcma"){
+          sh += '<ul class="pq-opts">';
+          q.options.forEach(function(op,i){ sh += '<li><b>'+"ABCDE"[i]+'.</b> '+optText(q,op)+'</li>'; });
+          sh += '</ul>';
+        } else if(q.type==="bs"){
+          q.statements.forEach(function(st,i){
+            sh += '<div style="margin:4px 0">'+(i+1)+'. '+fmt(st)+' &nbsp; ☐ Benar &nbsp; ☐ Salah</div>';
+          });
+        } else if(q.type==="isian"){
+          sh += '<div class="pq-blank"></div>';
+        } else {
+          sh += '<div class="pq-lines"><i></i><i></i><i></i><i></i><i></i></div>';
+        }
+        sh += '</div>';
+      });
+      sh += '<p style="text-align:center;font-weight:700;margin-top:20px">— Selamat mengerjakan, semoga berhasil! —</p>';
+      document.getElementById("print-soal").innerHTML = sh;
+
+      /* --- Kunci & Pembahasan (untuk guru / orang tua) --- */
+      var kh = '<div class="p-head"><h1>Paket ASAS Bahasa Jawa Kelas VIII — Kunci &amp; Pembahasan</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Pegangan guru / orang tua — kunci jawaban dan pembahasan 45 soal latihan</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>';
+      var lastBabK = 0;
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabK){ lastBabK=q.bab; kh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        kh += '<div class="pk-item"><h4>No. '+q.no+' • '+TYPE_NAMES[q.type]+' • Skor '+TYPE_SCORE[q.type]+'</h4>';
+        if(q.stimulus){ kh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        kh += qImg(q)+'<div style="font-weight:600">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+"ABCD"[q.answer]+'. '+optText(q,q.options[q.answer])+'</div>';        } else if(q.type==="mcma"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+q.answer.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ")+' (1 poin bila semua pilihan benar)</div>';
+        } else if(q.type==="bs"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+q.answer.map(function(v,i){ return (i+1)+". "+(v?"Benar":"Salah"); }).join("; ")+' (1 poin bila ketiga pernyataan benar semua)</div>';
+          q.explains.forEach(function(ex,i){
+            kh += '<p class="pk-exp"><b>Pernyataan '+(i+1)+':</b> '+fmt(ex)+'</p>';
+          });
+        } else if(q.type==="isian"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+fmt(q.model)+'</div>';
+        } else {
+          kh += '<div class="pk-ans">Jawaban Model:</div><div class="pk-model">'+fmt(q.model)+'</div>'
+            + '<p class="pk-exp"><b>Aturan Skor:</b> '+fmt(q.rubrik||"")+'</p>';
+        }
+        kh += '<p class="pk-exp"><b>Pembahasan:</b> '+fmt(q.explain)+'</p></div>';
+      });
+      document.getElementById("print-kunci").innerHTML = kh;
+    }
+    renderPrintAreas();
+
+    /* =============== GERBANG NAMA TERVERIFIKASI =============== */
+    function isBackendReady(){ return !!(APPS_SCRIPT_URL && String(APPS_SCRIPT_URL).trim() !== ""); }
+    function normalizeName(s){ return String(s == null ? "" : s).toLowerCase().trim().replace(/\s+/g, " "); }
+    function showGateError(msg){
+      var err = document.getElementById("gate-error");
+      err.textContent = msg; err.classList.add("show");
+    }
+    function hideGateError(){ document.getElementById("gate-error").classList.remove("show"); }
+    function refreshGateSystemMsg(){
+      var el = document.getElementById("gate-system-msg");
+      var btn = document.getElementById("btn-buka-paket");
+      if(!isBackendReady()){
+        el.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        el.classList.add("show");
+        if(btn){ btn.disabled = true; }
+      } else {
+        el.textContent = ""; el.classList.remove("show");
+        if(btn){ btn.disabled = false; }
+      }
+    }
+    function unlockPackage(){
+      document.getElementById("gate").classList.add("hidden");
+      document.body.classList.remove("locked");
+      document.getElementById("owner-bar").classList.remove("hidden");
+      refreshOwnerUI();
+      renderPrintAreas();
+    }
+    function lockPackage(){
+      var inp = document.getElementById("gate-nama");
+      inp.value = ownerName || "";
+      hideGateError();
+      refreshGateSystemMsg();
+      document.getElementById("gate").classList.remove("hidden");
+      document.body.classList.add("locked");
+      setTimeout(function(){ inp.focus(); inp.select(); }, 60);
+      window.scrollTo(0,0);
+    }
+    document.getElementById("gate-form").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var raw = document.getElementById("gate-nama").value;
+      var displayName = String(raw || "").trim().replace(/\s+/g, " ").toUpperCase();
+      document.getElementById("gate-nama").value = displayName;
+      if(!isBackendReady()){
+        showGateError("Sistem pemeriksaan nama belum dipasang. Hubungi penjual.");
+        var sm = document.getElementById("gate-system-msg");
+        sm.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual."; sm.classList.add("show");
+        return;
+      }
+      if(!displayName){
+        showGateError("Nama lengkap wajib diisi.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      if(displayName.length < 3){
+        showGateError("Nama lengkap minimal 3 huruf.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      hideGateError();
+      var btn = document.getElementById("btn-buka-paket");
+      var labelAsli = btn.textContent;
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa nama…";
+      var namaNorm = normalizeName(displayName);
+      var url = APPS_SCRIPT_URL + "?action=check&nama=" + encodeURIComponent(namaNorm) + "&mapel=" + encodeURIComponent(MAPEL_ID);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = labelAsli;
+          if(data && data.allowed){
+            saveOwnerName(displayName);
+            unlockPackage();
+          } else {
+            showGateError("Nama belum terdaftar. Silakan hubungi penjual.");
+            document.getElementById("gate-nama").focus();
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = labelAsli;
+          showGateError("Tidak bisa memeriksa nama. Periksa internet Anda lalu coba lagi.");
+        });
+    });
+    forceUpperInput(document.getElementById("gate-nama"));
+    forceUpperInput(document.getElementById("admin-new-nama"));
+    forceUpperInput(document.getElementById("admin-new-ket"));
+    forceUpperInput(document.getElementById("sim-nama"));
+    document.getElementById("gate-nama").addEventListener("input", function(){
+      hideGateError();
+    });
+    document.getElementById("btn-ganti-nama").addEventListener("click", lockPackage);
+    refreshGateSystemMsg();
+    if(isBackendReady() && ownerName && ownerName.length >= 3){ unlockPackage(); } else { refreshOwnerUI(); if(!isBackendReady()){ refreshGateSystemMsg(); } }
+
+    /* =============== PANEL ADMIN =============== */
+    var adminPin = "";
+    function setAdminMsg(id, msg, kind){
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(!msg){ el.textContent = ""; el.className = "admin-msg"; return; }
+      el.textContent = msg; el.className = "admin-msg show " + (kind || "info");
+    }
+    function renderAdminList(rows){
+      var host = document.getElementById("admin-list");
+      if(!rows || rows.length === 0){
+        host.innerHTML = '<div class="admin-empty">Belum ada nama pembeli terdaftar.</div>';
+        return;
+      }
+      var html = "";
+      rows.forEach(function(r){
+        var meta = [];
+        if(r.mapel) meta.push("Mapel: " + (r.mapel === "semua" ? "Semua Mapel" : (r.mapel === MAPEL_ID ? MAPEL_LABEL : esc(r.mapel))));
+        if(r.tanggal) meta.push(esc(r.tanggal));
+        if(r.ket) meta.push(esc(r.ket));
+        html += '<div class="admin-row"><div class="info"><b>' + esc(String(r.nama || "").toUpperCase()) + '</b>'
+          + (meta.length ? '<span>' + meta.join(" • ") + '</span>' : '')
+          + '</div><button type="button" class="btn-hapus" data-admin-remove="' + esc(String(r.row)) + '">Hapus</button></div>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-admin-remove]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var row = b.getAttribute("data-admin-remove");
+          removeBuyer(row, b);
+        });
+      });
+    }
+    function loadAdminList(){
+      if(!isBackendReady()){ setAdminMsg("admin-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return Promise.resolve(); }
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(adminPin);
+      return fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(!data || !data.ok){ throw new Error("pin"); }
+          renderAdminList(data.rows || []);
+        });
+    }
+    function postAdmin(payload){
+      return fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json(); });
+    }
+    function addBuyer(){
+      var namaEl = document.getElementById("admin-new-nama");
+      var ketEl = document.getElementById("admin-new-ket");
+      var mapelEl = document.getElementById("admin-new-mapel");
+      var nama = namaEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      var ket = ketEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      namaEl.value = nama; ketEl.value = ket;
+      var mapel = mapelEl ? mapelEl.value : MAPEL_ID;
+      if(!nama){ setAdminMsg("admin-msg", "Nama pembeli baru wajib diisi.", "err"); namaEl.focus(); return; }
+      var btn = document.getElementById("btn-admin-add");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan…";
+      postAdmin({ action: "add", pin: adminPin, nama: nama, ket: ket, mapel: mapel })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil ditambahkan.", "ok");
+            namaEl.value = ""; ketEl.value = "";
+            if(mapelEl) mapelEl.value = MAPEL_ID;
+            return loadAdminList();
+          } else {
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menambahkan nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function removeBuyer(row, btnEl){
+      if(btnEl){ btnEl.disabled = true; btnEl.textContent = "…"; }
+      postAdmin({ action: "remove", pin: adminPin, row: isNaN(+row) ? row : +row })
+        .then(function(data){
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil dihapus.", "ok");
+            return loadAdminList();
+          } else {
+            if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menghapus nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function openAdmin(){
+      var modal = document.getElementById("modal-admin");
+      modal.classList.add("show");
+      setAdminMsg("admin-login-msg", "", "");
+      setAdminMsg("admin-msg", "", "");
+      var sys = document.getElementById("admin-system-msg");
+      if(!isBackendReady()){
+        sys.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        sys.className = "admin-msg show err";
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        return;
+      }
+      sys.textContent = ""; sys.className = "admin-msg";
+      if(adminPin){
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.remove("hidden");
+        loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+      } else {
+        document.getElementById("admin-login").classList.remove("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        setTimeout(function(){ document.getElementById("admin-pin").focus(); }, 60);
+      }
+    }
+    function closeAdmin(){ document.getElementById("modal-admin").classList.remove("show"); }
+    document.getElementById("btn-admin-open").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-open-gate").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-close").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-done").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-login").addEventListener("click", function(){
+      var pin = document.getElementById("admin-pin").value;
+      if(!isBackendReady()){ setAdminMsg("admin-login-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return; }
+      if(!pin){ setAdminMsg("admin-login-msg", "PIN wajib diisi.", "err"); return; }
+      var btn = document.getElementById("btn-admin-login");
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa…";
+      setAdminMsg("admin-login-msg", "", "");
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(pin);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "Masuk";
+          if(data && data.ok){
+            adminPin = pin;
+            document.getElementById("admin-pin").value = "";
+            document.getElementById("admin-login").classList.add("hidden");
+            document.getElementById("admin-content").classList.remove("hidden");
+            setAdminMsg("admin-msg", "", "");
+            renderAdminList(data.rows || []);
+          } else {
+            setAdminMsg("admin-login-msg", "PIN salah.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "Masuk";
+          setAdminMsg("admin-login-msg", "Tidak bisa memeriksa PIN. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    });
+    document.getElementById("admin-pin").addEventListener("keydown", function(ev){
+      if(ev.key === "Enter"){ ev.preventDefault(); document.getElementById("btn-admin-login").click(); }
+    });
+    document.getElementById("btn-admin-add").addEventListener("click", addBuyer);
+    document.getElementById("btn-admin-refresh").addEventListener("click", function(){
+      setAdminMsg("admin-msg", "", "");
+      loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+    });
+
+    var btnPS = document.getElementById("btn-print-soal");
+    if(btnPS){ btnPS.addEventListener("click", function(){ printWithMode("soal"); }); }
+    var btnPK = document.getElementById("btn-print-kunci");
+    if(btnPK){ btnPK.addEventListener("click", function(){ printWithMode("kunci"); }); }
+
+    function qHeadHtml(q){
+      return '<div class="qhead"><span class="qno">No. '+q.no+'</span>'
+        +'<span class="qtype '+q.type+'">'+TYPE_NAMES[q.type]+'</span>'
+        +'<span class="qtype">'+BAB_NAMES[q.bab]+'</span>'
+        +'<span class="qskor">Skor: '+TYPE_SCORE[q.type]+'</span></div>';
+    }
+
+    /* =============== LATIHAN SOAL =============== */
+    function renderLatihan(){
+      var host = document.getElementById("latihan-list");
+      var html = "", lastBab = 0;
+      var order = [];
+      QUESTIONS.forEach(function(q){ order.push(q); });
+      order.sort(function(a,b){ if(a.bab!==b.bab) return a.bab-b.bab; return a.no-b.no; });
+      order.forEach(function(q){
+        if(q.bab!==lastBab){ lastBab=q.bab; html += '<h3 style="margin:26px 0 4px;font-size:22px">'+BAB_NAMES[q.bab]+'</h3>'; }
+        html += '<div class="qcard" id="lat-'+q.no+'">'+qHeadHtml(q);
+        if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        html += qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          html += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            html += '<button class="opt" data-lat-pg="'+q.no+'" data-idx="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+          });
+          html += '</div><div class="explain" id="lat-ex-'+q.no+'"></div>';        } else if(q.type==="mcma"){
+          html += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            html += '<button class="opt" data-lat-mcma="'+q.no+'" data-idx="'+i+'"><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+'</button>';
+          });
+          html += '</div><p style="color:var(--muted2);font-weight:600;margin:8px 0 0">Pilih semua jawaban yang benar, lalu tekan Periksa.</p>'
+            +'<div style="margin-top:10px"><button class="btn small" data-lat-mcma-check="'+q.no+'">✔ Periksa</button></div>'
+            +'<div class="explain" id="lat-ex-'+q.no+'"></div>';
+        } else if(q.type==="bs"){
+          html += '<div class="bs-wrap">';
+          q.statements.forEach(function(st,i){
+            html += '<div class="bs-row" data-bs-row="'+q.no+'-'+i+'"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+              +'<div class="bs-btns"><button class="opt bs-btn" data-lat-bs="'+q.no+'" data-idx="'+i+'" data-val="true">✔ Benar</button>'
+              +'<button class="opt bs-btn" data-lat-bs="'+q.no+'" data-idx="'+i+'" data-val="false">✖ Salah</button></div>'
+              +'<div class="explain bs-ex" id="lat-bs-ex-'+q.no+'-'+i+'"></div></div>';
+          });
+          html += '</div>';
+        } else if(q.type==="isian"){
+          html += '<div class="fillin"><input type="text" id="lat-in-'+q.no+'" placeholder="Tulis jawabanmu di sini…" autocomplete="off">'
+            +'<button class="btn small" data-lat-check="'+q.no+'">✔ Periksa</button></div>'
+            +'<div class="explain" id="lat-ex-'+q.no+'"></div>';
+        } else {
+          html += '<textarea class="essay" placeholder="Tulis jawabanmu di sini…"></textarea>'
+            +'<div style="margin-top:10px"><button class="btn small ghost" data-lat-model="'+q.no+'">👀 Lihat Contoh Jawaban</button></div>'
+            +'<div class="modelans" id="lat-model-'+q.no+'"><h4>Contoh Jawaban:</h4>'+fmtBr(q.model)
+            +'<h4 style="margin-top:10px">Aturan Skor:</h4>'+fmt(q.rubrik)
+            +'<h4 style="margin-top:10px">Pembahasan:</h4>'+fmt(q.explain)+'</div>';
+        }
+        html += '</div>';
+      });
+      host.innerHTML = html;
+
+      var pgBtns = host.querySelectorAll("[data-lat-pg]");
+      pgBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-pg"), idx = +btn.getAttribute("data-idx"), q = byNo(no);
+          var card = document.getElementById("lat-"+no);
+          var opts = card.querySelectorAll(".opt");
+          opts.forEach(function(o,i){ o.disabled = true; o.classList.toggle("benar", i===q.answer); o.classList.remove("sel"); });
+          if(idx!==q.answer){ btn.classList.add("salah"); }
+          var ex = document.getElementById("lat-ex-"+no);
+          ex.className = "explain show " + (idx===q.answer ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(idx===q.answer ? "🎉 Benar! Kerja bagus." : "Belum tepat. Jawaban yang benar: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      host.querySelectorAll("[data-lat-mcma]").forEach(function(btn){
+        btn.addEventListener("click", function(){ btn.classList.toggle("sel"); });
+      });
+      host.querySelectorAll("[data-lat-mcma-check]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-mcma-check"), q = byNo(no);
+          var card = document.getElementById("lat-"+no);
+          var picked = [];
+          card.querySelectorAll("[data-lat-mcma]").forEach(function(o){ if(o.classList.contains("sel")) picked.push(+o.getAttribute("data-idx")); });
+          var ok = sameSet(picked, q.answer);
+          card.querySelectorAll("[data-lat-mcma]").forEach(function(o){
+            var i = +o.getAttribute("data-idx");
+            o.disabled = true;
+            if(q.answer.indexOf(i)>=0) o.classList.add("benar");
+            else if(o.classList.contains("sel")) o.classList.add("salah");
+            o.classList.remove("sel");
+          });
+          btn.disabled = true;
+          var ex = document.getElementById("lat-ex-"+no);
+          ex.className = "explain show " + (ok ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(ok ? "🎉 Benar! Semua jawaban tepat." : "Belum tepat. Jawaban yang benar: "+q.answer.map(function(i){ return "ABCDE"[i]; }).join(", ")+".")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      host.querySelectorAll("[data-lat-bs]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-bs"), i = +btn.getAttribute("data-idx"), q = byNo(no);
+          var val = btn.getAttribute("data-val")==="true";
+          var card = document.getElementById("lat-"+no);
+          var row = card.querySelector('[data-bs-row="'+no+'-'+i+'"]');
+          row.querySelectorAll("[data-lat-bs]").forEach(function(o){ o.disabled = true; });
+          var benar = val===q.answer[i];
+          if(benar) btn.classList.add("benar"); else btn.classList.add("salah");
+          var ex = document.getElementById("lat-bs-ex-"+no+"-"+i);
+          ex.className = "explain bs-ex show " + (benar ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(benar ? "🎉 Benar!" : "Belum tepat. Jawaban yang benar: "+(q.answer[i]?"Benar":"Salah")+".")+'</span><br>'+fmt(q.explains[i]);
+        });
+      });
+      var chkBtns = host.querySelectorAll("[data-lat-check]");
+      chkBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-check"), q = byNo(no);
+          var val = document.getElementById("lat-in-"+no).value;
+          var ex = document.getElementById("lat-ex-"+no);
+          if(!norm(val)){ ex.className="explain show info"; ex.innerHTML='<span class="verdict">Isi dulu jawabanmu ya!</span>'; return; }
+          var ok = isianBenar(q,val);
+          ex.className = "explain show " + (ok ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(ok ? "🎉 Benar! Hebat." : "Belum tepat. Jawaban yang benar: <b>"+fmt(q.model)+"</b>.")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      var mdlBtns = host.querySelectorAll("[data-lat-model]");
+      mdlBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-model");
+          var box = document.getElementById("lat-model-"+no);
+          var show = box.classList.toggle("show");
+          btn.textContent = show ? "🙈 Sembunyikan Contoh Jawaban" : "👀 Lihat Contoh Jawaban";
+        });
+      });
+    }
+    renderLatihan();
+
+    /* =============== KISI-KISI (sesuai berkas kisi-kisi ASAS) =============== */
+    var KISI = [{"bab": 1, "rows": [["Peserta didik dapat menentukan jenis karangan berdasarkan ciri-cirinya", "PG", 1, 1], ["Peserta didik dapat membedakan langkah yang termasuk dan tidak termasuk dalam menulis karangan eksposisi", "PG", 2, 1], ["Peserta didik dapat menyebutkan tujuan teks eksposisi", "PG", 3, 1], ["Peserta didik dapat menentukan ciri bahasa yang digunakan dalam teks eksposisi", "PG", 4, 1], ["Peserta didik dapat menjelaskan alasan eksposisi termasuk teks nonfiksi", "PG", 5, 1], ["Peserta didik dapat mengidentifikasi paragraf eksposisi", "PG", 6, 1]]}, {"bab": 2, "rows": [["Peserta didik dapat menemukan informasi manfaat teknologi", "PG", 7, 1], ["Peserta didik dapat menentukan gagasan pokok", "PG", 8, 1], ["Peserta didik dapat menentukan makna tembung sesuai konteks", "PG", 9, 1], ["Peserta didik dapat menentukan makna tembung sesuai konteks", "PG", 10, 1], ["Peserta didik dapat menentukan makna tembung sesuai konteks", "PG", 11, 1], ["Peserta didik dapat menyebutkan jenis teknologi yang diketahui", "Uraian", 41, 5]]}, {"bab": 3, "rows": [["Peserta didik dapat menyebutkan pengertian tembung rura basa", "PG", 12, 1], ["Peserta didik dapat mengidentifikasi tembung rura basa", "PG", 13, 1]]}, {"bab": 4, "rows": [["Peserta didik dapat menyebutkan pengarang Serat Wulangreh", "PG", 14, 1], ["Peserta didik dapat menyebutkan pengertian paugeran tembang macapat", "PG", 15, 1], ["Peserta didik dapat menyebutkan pengertian paugeran tembang macapat", "PG", 16, 1], ["Peserta didik dapat menyebutkan pengertian paugeran tembang macapat", "PG", 17, 1], ["Peserta didik dapat membedakan tembang macapat dan bukan macapat", "PG", 18, 1], ["Peserta didik dapat menjelaskan arti tembung dalam tembang (Pangkur)", "PG", 19, 1], ["Peserta didik dapat menentukan guru lagu lan guru wilangan dari tembang Pangkur", "PG", 20, 1], ["Peserta didik dapat menjelaskan arti tembung dari tembang Pangkur", "PG", 21, 1], ["Peserta didik dapat menafsirkan isi tembang (Pangkur)", "PG", 22, 1], ["Peserta didik dapat menyebutkan perangan tata krama (Pangkur)", "PG", 23, 1], ["Peserta didik dapat menalar alasan pentingnya memahami makna dalam tembang (Pangkur)", "PG", 24, 1], ["Peserta didik dapat menyebutkan salah satu pugeran tentang tembang Pangkur", "PG", 25, 1], ["Peserta didik dapat menjelaskan arti tembung pada tembang Pangkur", "PG", 26, 1], ["Peserta didik dapat menyimpulkan akibat srawung karo wong kang wateke kurang patut (Pangkur)", "PG", 27, 1], ["Peserta didik dapat menentukan watak kang ora trep (Pangkur)", "PG", 28, 1], ["Peserta didik dapat menyimpulkan piweling saka tembang Pangkur", "Uraian", 43, 5]]}, {"bab": 5, "rows": [["Peserta didik dapat mengidentifikasi tembung yogyaswara", "PG", 29, 1], ["Peserta didik dapat membedakan tembung kang kalebu lan ora kalebu yogyaswara", "PG", 30, 1], ["Peserta didik dapat menjelaskan arti tembung", "PG", 31, 1]]}, {"bab": 6, "rows": [["Peserta didik dapat menyebutkan pengertian crita legendha", "PG", 32, 1], ["Peserta didik dapat menentukan jenis crita rakyat", "PG", 33, 1], ["Peserta didik dapat menentukan unsur kang ora ana ing crita legendha", "PG", 34, 1], ["Peserta didik dapat menentukan makna tembung sesuai konteks wacan (legendha Ajisaka)", "PG", 35, 1], ["Peserta didik dapat menemukan isi berdasarkan wacan (legendha Ajisaka)", "PG", 36, 1], ["Peserta didik dapat menemukan isi berdasarkan wacan (legendha Ajisaka)", "PG", 37, 1], ["Peserta didik dapat menyebutkan tuladha crita rakyat legendha", "Uraian", 44, 5]]}, {"bab": 7, "rows": [["Peserta didik dapat menentukan unsur nulis cerkak", "PG", 38, 1], ["Peserta didik dapat menentukan makna tembung sesuai konteks pethilan", "PG", 39, 1], ["Peserta didik dapat menemukan latar ing pethilan cerkak", "PG", 40, 1], ["Peserta didik dapat menjelaskan tentang cerkak", "Uraian", 45, 5]]}, {"bab": 8, "rows": [["Peserta didik dapat menulis 5 tembung lan menentukan krama madya lan krama inggile", "Uraian", 42, 5]]}];
+    function renderKisi(){
+      var html = '<table class="kisi"><thead><tr><th>Bab</th><th>Uraian Materi</th><th>Bentuk Soal</th><th>No. Soal</th><th>Skor</th></tr></thead><tbody>';
+      KISI.forEach(function(g){
+        html += '<tr class="kisi-bab"><td colspan="5">'+esc(BAB_NAMES[g.bab])+'</td></tr>';
+        g.rows.forEach(function(r){
+          html += '<tr><td data-l="Bab">'+esc(BAB_NAMES[g.bab].split("•")[1].trim())+'</td>'
+            + '<td data-l="Uraian Materi">'+fmt(r[0])+'</td>'
+            + '<td class="c" data-l="Bentuk Soal">'+esc(r[1])+'</td>'
+            + '<td class="c" data-l="No. Soal">'+r[2]+'</td>'
+            + '<td class="c" data-l="Skor">'+r[3]+'</td></tr>';
+        });
+      });
+      html += '<tr class="kisi-total"><td colspan="2">Total Skor: PG 40 × 1 + Uraian 5 × 5</td><td class="c" colspan="2">45 soal</td><td class="c">65</td></tr>';
+      html += '</tbody></table>';
+      document.getElementById("kisi-table").innerHTML = html;
+    }
+    renderKisi();
+
+    /* =============== SIMULASI ASAS =============== */
+    var sim = { aktif:false, idx:0, answers:{}, flags:{}, sisa:90*60, timerId:null, selesai:false, selfScore:{} };
+    var simIdent = { nama:"", kelas:"", sekolah:"" };
+
+    function renderPalette(){
+      var host = document.getElementById("sim-palette");
+      var html = "";
+      QUESTIONS.forEach(function(q,i){
+        var cls = "pal";
+        if(isAnswered(q)) cls += " terjawab";
+        if(sim.flags[q.no]) cls += " ragu";
+        if(i===sim.idx) cls += " kini";
+        html += '<button class="'+cls+'" data-pal="'+i+'">'+q.no+'</button>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-pal]").forEach(function(b){
+        b.addEventListener("click", function(){ sim.idx = +b.getAttribute("data-pal"); renderSimQuestion(); });
+      });
+      var terjawab = 0;
+      QUESTIONS.forEach(function(q){ if(isAnswered(q)) terjawab++; });
+      document.getElementById("sim-answered").textContent = terjawab;
+      document.getElementById("sim-prog-bar").style.width = (terjawab/QUESTIONS.length*100)+"%";
+    }
+
+    function renderSimQuestion(){
+      var q = QUESTIONS[sim.idx];
+      document.getElementById("sim-prog-text").textContent = "Soal "+(sim.idx+1)+" dari "+QUESTIONS.length;
+      var host = document.getElementById("sim-question");
+      var html = '<div class="qcard">'+qHeadHtml(q);
+      if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+      html += qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>';
+      if(q.type==="pg"){
+        html += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          var sel = sim.answers[q.no]===i ? " sel" : "";
+          html += '<button class="opt'+sel+'" data-sim-pg="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+        });
+        html += '</div>';      } else if(q.type==="mcma"){
+        if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[];
+        html += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          var sel = sim.answers[q.no].indexOf(i)>=0 ? " sel" : "";
+          html += '<button class="opt'+sel+'" data-sim-mcma="'+i+'"><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+'</button>';
+        });
+        html += '</div><p style="color:var(--muted2);font-weight:600;margin:8px 0 0">Pilih semua jawaban yang benar (bisa lebih dari satu).</p>';
+      } else if(q.type==="bs"){
+        if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[null,null,null];
+        html += '<div class="bs-wrap">';
+        q.statements.forEach(function(st,i){
+          var a = sim.answers[q.no][i];
+          html += '<div class="bs-row" data-bs-row="'+q.no+'-'+i+'"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+            +'<div class="bs-btns"><button class="opt bs-btn'+(a===true?" sel":"")+'" data-sim-bs="'+i+'" data-val="true">✔ Benar</button>'
+            +'<button class="opt bs-btn'+(a===false?" sel":"")+'" data-sim-bs="'+i+'" data-val="false">✖ Salah</button></div></div>';
+        });
+        html += '</div>';
+      } else if(q.type==="isian"){
+        html += '<div class="fillin"><input type="text" id="sim-in" placeholder="Tulis jawabanmu di sini…" autocomplete="off" value="'+esc(sim.answers[q.no]||"")+'"></div>';
+      } else {
+        html += '<textarea class="essay" id="sim-in" placeholder="Tulis jawabanmu dengan lengkap di sini…">'+esc(sim.answers[q.no]||"")+'</textarea>';
+      }
+      html += '</div>';
+      host.innerHTML = html;
+
+      host.querySelectorAll("[data-sim-pg]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sim.answers[q.no] = +b.getAttribute("data-sim-pg");
+          renderSimQuestion();
+        });
+      });
+      host.querySelectorAll("[data-sim-mcma]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-sim-mcma");
+          if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[];
+          var pos = sim.answers[q.no].indexOf(i);
+          if(pos>=0) sim.answers[q.no].splice(pos,1); else sim.answers[q.no].push(i);
+          renderSimQuestion();
+        });
+      });
+      host.querySelectorAll("[data-sim-bs]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-sim-bs");
+          var val = b.getAttribute("data-val")==="true";
+          if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[null,null,null];
+          sim.answers[q.no][i]=val;
+          renderSimQuestion();
+        });
+      });
+      var inp = document.getElementById("sim-in");
+      if(inp){
+        inp.addEventListener("input", function(){ sim.answers[q.no] = inp.value; renderPaletteSoft(); });
+      }
+      var flagBtn = document.getElementById("btn-flag");
+      flagBtn.classList.toggle("ragu-on", !!sim.flags[q.no]);
+      flagBtn.textContent = sim.flags[q.no] ? "🚩 Ragu-ragu (Aktif)" : "🚩 Ragu-ragu";
+      document.getElementById("btn-prev").disabled = sim.idx===0;
+      document.getElementById("btn-next").disabled = sim.idx===QUESTIONS.length-1;
+      renderPalette();
+    }
+    function renderPaletteSoft(){ renderPalette(); }
+
+    function fmtTime(s){ var m=Math.floor(s/60), d=s%60; return (m<10?"0":"")+m+":"+(d<10?"0":"")+d; }
+    function tickTimer(){
+      sim.sisa--;
+      var el = document.getElementById("sim-timer");
+      el.textContent = "⏱️ " + fmtTime(Math.max(sim.sisa,0));
+      el.classList.toggle("kritis", sim.sisa<=300);
+      if(sim.sisa<=0){ finishSim(true); }
+    }
+    function startSim(){
+      var nmEl = document.getElementById("sim-nama");
+      if(nmEl && !nmEl.value.trim()){ nmEl.value = ownerName || ""; }
+      simIdent = {
+        nama: (nmEl ? nmEl.value : "").trim().replace(/\s+/g, " ").toUpperCase() || ownerName || "",
+        kelas: (document.getElementById("sim-kelas").value || "").trim(),
+        sekolah: (document.getElementById("sim-sekolah").value || "").trim()
+      };
+      sim.aktif = true; sim.selesai = false; sim.idx = 0; sim.answers = {}; sim.flags = {}; sim.selfScore = {}; sim.sisa = 90*60;
+      document.getElementById("sim-start").classList.add("hidden");
+      document.getElementById("sim-quiz").classList.remove("hidden");
+      document.getElementById("sim-timer").textContent = "⏱️ 90:00";
+      document.getElementById("sim-timer").classList.remove("kritis");
+      if(sim.timerId) clearInterval(sim.timerId);
+      sim.timerId = setInterval(tickTimer, 1000);
+      renderSimQuestion();
+      window.scrollTo(0,0);
+    }
+    document.getElementById("btn-start-sim").addEventListener("click", startSim);
+    document.getElementById("btn-prev").addEventListener("click", function(){ if(sim.idx>0){ sim.idx--; renderSimQuestion(); } });
+    document.getElementById("btn-next").addEventListener("click", function(){ if(sim.idx<QUESTIONS.length-1){ sim.idx++; renderSimQuestion(); } });
+    document.getElementById("btn-flag").addEventListener("click", function(){
+      var q = QUESTIONS[sim.idx]; sim.flags[q.no] = !sim.flags[q.no]; renderSimQuestion();
+    });
+    function askFinish(){
+      var terjawab=0, ragu=0;
+      QUESTIONS.forEach(function(q){
+        if(isAnswered(q)) terjawab++;
+        if(sim.flags[q.no]) ragu++;
+      });
+      document.getElementById("modal-finish-text").innerHTML =
+        "Kamu sudah menjawab <b>"+terjawab+"</b> dari "+QUESTIONS.length+" soal. Belum dijawab: <b>"+(QUESTIONS.length-terjawab)+"</b> soal. Ditandai ragu-ragu: <b>"+ragu+"</b> soal.<br><br>Setelah selesai, kamu tidak dapat mengubah jawaban PG. Soal uraian akan kamu nilai sendiri di layar hasil.";
+      document.getElementById("modal-finish").classList.add("show");
+    }
+    document.getElementById("btn-finish-top").addEventListener("click", askFinish);
+    document.getElementById("btn-modal-back").addEventListener("click", function(){ document.getElementById("modal-finish").classList.remove("show"); });
+    document.getElementById("btn-modal-yes").addEventListener("click", function(){
+      document.getElementById("modal-finish").classList.remove("show"); finishSim(false);
+    });
+
+    function hitungSkor(){
+      var pg=0, bs=0, mcma=0, uraian=0;
+      QUESTIONS.forEach(function(q){
+        if(q.type==="pg"){ if(sim.answers[q.no]===q.answer) pg += 1; }
+        else if(q.type==="bs"){ var a=sim.answers[q.no]; if(Array.isArray(a) && a.length===3 && a[0]===q.answer[0] && a[1]===q.answer[1] && a[2]===q.answer[2]) bs += 1; }
+        else if(q.type==="mcma"){ if(sameSet(sim.answers[q.no], q.answer)) mcma += 1; }
+        else { uraian += (sim.selfScore[q.no]||0); }
+      });
+      return {pg:pg, bs:bs, mcma:mcma, uraian:uraian, total:pg+bs+mcma+uraian};
+    }
+    function updateHasil(){
+      var s = hitungSkor();
+      var nilai = Math.round(s.total/TOTAL_SKOR_MAKS*100);
+      document.getElementById("skor-pg").textContent = s.pg;
+      var _sb=document.getElementById("skor-bs"); if(_sb) _sb.textContent = s.bs;
+      var _sm=document.getElementById("skor-mcma"); if(_sm) _sm.textContent = s.mcma;
+      document.getElementById("skor-uraian").textContent = s.uraian;
+      document.getElementById("hasil-total").textContent = s.total;
+      document.getElementById("hasil-nilai").textContent = nilai;
+      var predikat, pesan;
+      if(nilai>=90){ predikat="🌟 Sangat Baik — Luar Biasa!"; }
+      else if(nilai>=75){ predikat="👍 Baik — Hebat!"; }
+      else if(nilai>=60){ predikat="🙂 Cukup — Terus Berlatih!"; }
+      else { predikat="💪 Perlu Berlatih Lagi — Kamu Pasti Bisa!"; }
+      document.getElementById("hasil-predikat").textContent = predikat;
+      var rp1=document.getElementById("rekap-pg"); if(rp1) rp1.textContent = s.pg;
+      var rp2=document.getElementById("rekap-bs"); if(rp2) rp2.textContent = s.bs;
+      var rp3=document.getElementById("rekap-mcma"); if(rp3) rp3.textContent = s.mcma;
+      var rp4=document.getElementById("rekap-uraian"); if(rp4) rp4.textContent = s.uraian;
+      var rp5=document.getElementById("rekap-total"); if(rp5) rp5.textContent = s.total;
+      var rp6=document.getElementById("rekap-nilai"); if(rp6) rp6.textContent = nilai;
+    }
+    function finishSim(karenaWaktu){
+      if(sim.selesai) return;
+      sim.selesai = true; sim.aktif = false;
+      if(sim.timerId) clearInterval(sim.timerId);
+      document.getElementById("sim-quiz").classList.add("hidden");
+      document.getElementById("sim-start").classList.remove("hidden");
+      renderHasil(karenaWaktu);
+      showView("hasil");
+    }
+    function renderHasil(karenaWaktu){
+      var hn = document.getElementById("hasil-nama");
+      if(hn){ hn.innerHTML = "👤 Nama: <b>"+esc(simIdent.nama || ownerName || "—")+"</b> • Kelas: <b>"+esc(simIdent.kelas || "—")+"</b> • Sekolah: <b>"+esc(simIdent.sekolah || "—")+"</b>"; }
+      /* --- Penilaian uraian oleh siswa --- */
+      var uh = "";
+      if(karenaWaktu){ uh += '<div class="disclaimer" style="margin:0 0 14px">⏰ Waktu habis! Simulasi otomatis diselesaikan.</div>'; }
+      uh += '<div class="qcard"><h3 style="margin-top:0">✍️ Nilai Sendiri Soal Uraianmu</h3>'
+        +'<p style="margin:0 0 6px">Bandingkan jawabanmu dengan <b>jawaban model</b>, lalu pilih skor untuk tiap soal uraian sesuai aturan skor:</p>'
+        +'<ul style="margin:0;padding-left:22px"><li><b>Skor 5</b> = jawaban lengkap dan tepat.</li><li><b>Skor 4</b> = jawaban benar, ada kekurangan sathithik.</li><li><b>Skor 3</b> = jawaban benar sebagian besar.</li><li><b>Skor 2</b> = jawaban benar sebagian.</li><li><b>Skor 1</b> = jawaban hanya benar sathithik.</li><li><b>Skor 0</b> = jawaban salah atau kosong.</li></ul>'
+        +'<p style="margin:6px 0 0">Jujur ya saat menilai, supaya hasil belajarmu benar-benar terlihat!</p></div>';
+      QUESTIONS.forEach(function(q){
+        if(q.type!=="uraian") return;
+        var jawab = sim.answers[q.no];
+        uh += '<div class="qcard">'+qHeadHtml(q)
+          +qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>'
+          +'<div style="font-weight:800;margin-top:8px">Jawabanmu:</div>'
+          +'<div class="jawaban-siswa">'+(jawab && String(jawab).trim() ? esc(jawab) : "(tidak dijawab)")+'</div>'
+          +'<div class="modelans show"><h4>Jawaban Model:</h4>'+fmtBr(q.model)
+          +'<h4 style="margin-top:10px">Aturan Skor:</h4>'+fmt(q.rubrik)+'</div>'
+          +'<div class="selfscore"><span style="font-weight:800">Skor saya:</span>';
+        for(var s=0;s<=5;s++){ uh += '<button class="ss'+((sim.selfScore[q.no]||0)===s?" pick":"")+'" data-ss="'+q.no+'" data-val="'+s+'">'+s+'</button>'; }
+        uh += '</div></div>';
+      });
+      document.getElementById("uraian-self").innerHTML = uh;
+      document.querySelectorAll("[data-ss]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sim.selfScore[+b.getAttribute("data-ss")] = +b.getAttribute("data-val");
+          var grup = b.parentElement.querySelectorAll(".ss");
+          grup.forEach(function(x){ x.classList.toggle("pick", x===b); });
+          updateHasil();
+        });
+      });
+
+      /* --- Pembahasan semua soal --- */
+      var rh = "";
+      QUESTIONS.forEach(function(q){
+        rh += '<div class="qcard">'+qHeadHtml(q);
+        if(q.stimulus){ rh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        rh += qImg(q)+'<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          var pilih = sim.answers[q.no];
+          rh += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            var cls = "opt";
+            if(i===q.answer) cls += " benar";
+            else if(pilih===i) cls += " salah";
+            rh += '<button class="'+cls+'" disabled><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+(pilih===i ? ' <b>(jawabanmu)</b>' : '')+'</button>';
+          });
+          rh += '</div>';
+          var ok = pilih===q.answer;
+          rh += '<div class="explain show '+(ok?"ok":"no")+'"><span class="verdict">'+(ok?"🎉 Benar!":"Jawabanmu belum tepat. Kunci jawaban: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain)+'</div>';        } else if(q.type==="mcma"){
+          var pick = sim.answers[q.no]||[];
+          rh += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            var cls = "opt";
+            if(q.answer.indexOf(i)>=0) cls += " benar";
+            else if(pick.indexOf(i)>=0) cls += " salah";
+            rh += '<button class="'+cls+'" disabled><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+(pick.indexOf(i)>=0 ? ' <b>(kamu pilih)</b>' : '')+'</button>';
+          });
+          rh += '</div>';
+          var okm = sameSet(pick, q.answer);
+          rh += '<div class="explain show '+(okm?"ok":"no")+'"><span class="verdict">'+(okm?"🎉 Benar! Semua pilihan tepat.":"Jawaban yang benar: "+q.answer.map(function(i){ return "ABCDE"[i]; }).join(", ")+".")+'</span><br>'+fmt(q.explain)+'</div>';
+        } else if(q.type==="bs"){
+          var ansBs = sim.answers[q.no]||[];
+          var skorBs = 0;
+          q.answer.forEach(function(k,i){ if(ansBs[i]===k) skorBs++; });
+          rh += '<div class="bs-wrap">';
+          q.statements.forEach(function(st,i){
+            var v = ansBs[i];
+            var benarS = v===q.answer[i];
+            rh += '<div class="bs-row"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+              +'<div class="bs-jawab">Jawabanmu: <b>'+(v===true?"Benar":v===false?"Salah":"(belum dijawab)")+'</b> • Kunci: <b>'+(q.answer[i]?"Benar":"Salah")+'</b> '+(benarS?"✅":"❌")+'</div>'
+              +'<div class="explain show '+(benarS?"ok":"no")+'">'+fmt(q.explains[i])+'</div></div>';
+          });
+          rh += '</div>';
+        } else if(q.type==="isian"){
+          var val = sim.answers[q.no];
+          var ok2 = isianBenar(q, val);
+          rh += '<div class="jawaban-siswa">Jawabanmu: <b>'+(val && String(val).trim() ? esc(val) : "(tidak dijawab)")+'</b></div>';
+          rh += '<div class="explain show '+(ok2?"ok":"no")+'"><span class="verdict">'+(ok2?"🎉 Benar!":"Jawaban yang benar: "+fmt(q.model)+".")+'</span><br>'+fmt(q.explain)+'</div>';
+        } else {
+          rh += '<div class="modelans show"><h4>Jawaban Model:</h4>'+fmtBr(q.model)+'<h4 style="margin-top:10px">Pembahasan:</h4>'+fmt(q.explain)+'</div>';
+          rh += '<div class="explain show info">Skor uraian yang kamu berikan untuk soal ini: <b>'+(sim.selfScore[q.no]||0)+'</b> dari 5.</div>';
+        }
+        rh += '</div>';
+      });
+      document.getElementById("hasil-review").innerHTML = rh;
+      updateHasil();
+    }
+    document.getElementById("btn-retry").addEventListener("click", function(){
+      showView("simulasi"); startSim();
+    });
+    document.getElementById("btn-unduh-rekap").addEventListener("click", function(){
+      var sc = hitungSkor();
+      var nilai = Math.round(sc.total/TOTAL_SKOR_MAKS*100);
+      var predikat = document.getElementById("hasil-predikat").textContent;
+      var tgl = new Date();
+      var tglStr = tgl.getFullYear()+"-"+("0"+(tgl.getMonth()+1)).slice(-2)+"-"+("0"+tgl.getDate()).slice(-2);
+      var rows = "";
+      QUESTIONS.forEach(function(q){
+        var jwb = "", kunci = "", skor = 0;
+        if(q.type==="pg"){
+          kunci = "ABCD"[q.answer]+". "+(q.optionsHtml ? q.options[q.answer].replace(/<[^>]+>/g,"") : q.options[q.answer]);
+          jwb = (sim.answers[q.no]===undefined) ? "(tidak dijawab)" : "ABCD"[sim.answers[q.no]]+". "+(q.optionsHtml ? q.options[sim.answers[q.no]].replace(/<[^>]+>/g,"") : q.options[sim.answers[q.no]]);
+          skor = (sim.answers[q.no]===q.answer) ? 1 : 0;        } else if(q.type==="mcma"){
+          kunci = q.answer.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ");
+          var pk = sim.answers[q.no]||[];
+          jwb = pk.length ? pk.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ") : "(tidak dijawab)";
+          skor = sameSet(sim.answers[q.no], q.answer) ? 1 : 0;
+        } else if(q.type==="bs"){
+          kunci = q.answer.map(function(v,i){ return (i+1)+". "+(v?"Benar":"Salah"); }).join("; ");
+          var ab = sim.answers[q.no]||[];
+          jwb = q.statements.map(function(st,i){ return (i+1)+". "+(ab[i]===true?"Benar":ab[i]===false?"Salah":"(belum dijawab)"); }).join("; ");
+          skor = (ab.length===3 && ab[0]===q.answer[0] && ab[1]===q.answer[1] && ab[2]===q.answer[2]) ? 1 : 0;
+        } else if(q.type==="isian"){
+          kunci = q.model;
+          jwb = sim.answers[q.no] ? String(sim.answers[q.no]) : "(tidak dijawab)";
+          skor = isianBenar(q, sim.answers[q.no]) ? 2 : 0;
+        } else {
+          kunci = String(q.model).replace(/\n/g," ");
+          jwb = sim.answers[q.no] ? String(sim.answers[q.no]) : "(tidak dijawab)";
+          skor = sim.selfScore[q.no]||0;
+        }
+        rows += "<tr><td>"+q.no+"</td><td>"+TYPE_NAMES[q.type]+"</td><td>"+esc(jwb)+"</td><td>"+esc(kunci)+"</td><td>"+skor+"</td><td>"+TYPE_SCORE[q.type]+"</td></tr>";
+      });
+      var html = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>"
+        + "<h3>Rekap Hasil Simulasi ASAS — Bahasa Jawa Kelas VIII (SMP)</h3>"
+        + "<table border='1'>"
+        + "<tr><td><b>Nama</b></td><td>"+esc(simIdent.nama||ownerName||"—")+"</td></tr>"
+        + "<tr><td><b>Kelas</b></td><td>"+esc(simIdent.kelas||"—")+"</td></tr>"
+        + "<tr><td><b>Nama Sekolah</b></td><td>"+esc(simIdent.sekolah||"—")+"</td></tr>"
+        + "<tr><td><b>Mapel</b></td><td>Bahasa Jawa Kelas VIII (SMP) — SMP Islam Plus Assalamah</td></tr>"
+        + "<tr><td><b>Tanggal</b></td><td>"+tglStr+"</td></tr>"
+        + "<tr><td><b>Skor Pilihan Ganda</b></td><td>"+sc.pg+" / 40</td></tr>"
+        + "<tr><td><b>Skor Uraian</b></td><td>"+sc.uraian+" / 25</td></tr>"
+        + "<tr><td><b>Total Skor</b></td><td>"+sc.total+" / 50</td></tr>"
+        + "<tr><td><b>Nilai Akhir</b></td><td>"+nilai+"</td></tr>"
+        + "<tr><td><b>Predikat</b></td><td>"+esc(predikat)+"</td></tr>"
+        + "</table><br><table border='1'><tr><th>No.</th><th>Jenis</th><th>Jawaban Siswa</th><th>Kunci</th><th>Skor</th><th>Skor Maks.</th></tr>"
+        + rows + "</table></body></html>";
+      var blob = new Blob(["\ufeff"+html], {type:"application/vnd.ms-excel"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Rekap-Simulasi-ASAS-Bahasa-Jawa-Kelas-VIII-"+tglStr+".xls";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Paket ASAS IPS Kelas IX</title>
+    <style>
+      :root{
+        --bg:#dcf0fd; --bg2:#eef8ff; --card:#ffffff; --ink:#17384f; --muted:#51708499;
+        --muted2:#47687e; --primary:#0f7bd4; --primary-d:#0a5ea3; --accent:#ffb020;
+        --good:#1d9e62; --good-bg:#e2f7ec; --bad:#df463a; --bad-bg:#fdecea;
+        --warn:#e9a400; --warn-bg:#fff6da; --line:#b9dcf3; --chip:#eaf5fe;
+        --bab1:#f08c00; --bab2:#1d9e62; --bab3:#d6337f; --bab4:#0f7bd4; --bab5:#7c3aed; --bab6:#0891b2; --bab7:#b45309; --bab8:#be185d; --bab9:#0f766e;
+        --shadow:0 4px 14px rgba(23,90,140,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c2233; --bg2:#0f2a3f; --card:#17384f; --ink:#ecf7ff; --muted2:#a9c6d8;
+          --primary:#3aa0ec; --primary-d:#7cc0f5; --accent:#ffb020;
+          --good:#43d68a; --good-bg:#123d2a; --bad:#ff7a6e; --bad-bg:#4a2320;
+          --warn:#ffcf4d; --warn-bg:#4a3a10; --line:#2c5878; --chip:#1d425f;
+          --shadow:0 4px 14px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 320px,var(--bg2));color:var(--ink);
+        font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+      .wrap{max-width:880px;margin:0 auto;padding:0 16px 40px}
+      button{font-family:inherit;cursor:pointer}
+      button,[role="button"],select,input,textarea{font-family:inherit}
+
+      /* ---------- Navigasi ---------- */
+      nav.topnav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:3px solid var(--accent);
+        box-shadow:0 2px 10px rgba(23,90,140,.15)}
+      .topnav .in{max-width:880px;margin:0 auto;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap}
+      .navbtn{flex:1 1 auto;min-height:48px;border:2px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:14px;font-size:16px;font-weight:700;padding:8px 10px}
+      .navbtn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+      .view{display:none}
+      .view.active{display:block}
+
+      /* ---------- Beranda ---------- */
+      .hero{text-align:center;padding:30px 10px 8px}
+      .hero .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;
+        padding:6px 16px;border-radius:999px;font-size:15px;letter-spacing:.3px}
+      .hero h1{font-size:clamp(28px,6vw,42px);margin:14px 0 6px;line-height:1.2;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hero h1{color:#a8d8ff}}
+      .hero p.sub{font-size:clamp(16px,3.6vw,20px);color:var(--muted2);margin:4px 0 10px;font-weight:600}
+      .disclaimer{max-width:620px;margin:14px auto 0;background:var(--warn-bg);border:2px dashed var(--warn);
+        border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px}
+      .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0 8px}
+      .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+      .stat .big{font-size:34px;font-weight:900;color:var(--primary-d);line-height:1.1}
+      @media (prefers-color-scheme: dark){.stat .big{color:#a8d8ff}}
+      .stat .lbl{font-weight:700;color:var(--muted2);margin-top:4px}
+      .babgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+      .babcard{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);border-top:8px solid var(--line)}
+      .babcard h3{margin:0 0 6px;font-size:19px}
+      .babcard p{margin:0;color:var(--muted2);font-size:15.5px}
+      .babcard.b1{border-top-color:var(--bab1)} .babcard.b2{border-top-color:var(--bab2)}
+      .babcard.b3{border-top-color:var(--bab3)} .babcard.b4{border-top-color:var(--bab4)}
+      .babcard.b5{border-top-color:var(--bab5)} .babcard.b6{border-top-color:var(--bab6)}
+      .babcard.b7{border-top-color:var(--bab7)} .babcard.b8{border-top-color:var(--bab8)}
+      .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px}
+      .btn{min-height:52px;border:none;border-radius:16px;font-size:18px;font-weight:800;padding:12px 26px;
+        background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+      .btn:hover{background:var(--primary-d)}
+      .btn.orange{background:#f08c00}.btn.orange:hover{background:#c77400}
+      .btn.ghost{background:var(--card);color:var(--primary-d);border:2px solid var(--primary)}
+      .btn.small{min-height:48px;font-size:16px;padding:10px 18px;border-radius:13px}
+      a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+      .btn:disabled{opacity:.45;cursor:not-allowed}
+      .howto{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:22px;box-shadow:var(--shadow)}
+      .howto h2{margin:0 0 8px;font-size:21px}
+      .howto li{margin:5px 0}
+
+      /* ---------- Ringkasan ---------- */
+      .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 6px}
+      .sec-head h2{margin:0;font-size:clamp(23px,5vw,30px);color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.sec-head h2{color:#a8d8ff}}
+      .babsec{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:18px 0;padding:20px 22px;border-left:10px solid var(--line)}
+      .babsec.b1{border-left-color:var(--bab1)} .babsec.b2{border-left-color:var(--bab2)}
+      .babsec.b3{border-left-color:var(--bab3)} .babsec.b4{border-left-color:var(--bab4)}
+      .babsec.b5{border-left-color:var(--bab5)} .babsec.b6{border-left-color:var(--bab6)}
+      .babsec.b7{border-left-color:var(--bab7)} .babsec.b8{border-left-color:var(--bab8)}
+      .babsec h3{margin:0 0 4px;font-size:23px}
+      .babsec .tema{color:var(--muted2);font-weight:600;margin:0 0 10px}
+      .konsep{margin:0;padding:0;list-style:none}
+      .konsep li{padding:9px 0;border-bottom:1px dashed var(--line)}
+      .konsep li:last-child{border-bottom:none}
+      .konsep b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.konsep b{color:#a8d8ff}}
+      .contoh{display:block;margin-top:3px;background:var(--chip);border-radius:10px;padding:7px 12px;font-size:16px}
+      .contoh::before{content:"Contoh: ";font-weight:800}
+
+      /* ---------- Soal ---------- */
+      .qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+      .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+      .qno{background:var(--primary);color:#fff;font-weight:900;border-radius:10px;padding:3px 12px;font-size:16px}
+      .qtype{font-weight:800;font-size:13.5px;padding:4px 11px;border-radius:999px;background:var(--chip);color:var(--muted2);border:1.5px solid var(--line)}
+      .qtype.pg{background:#e3f0ff;color:#0a5ea3}.qtype.isian{background:#fff0d6;color:#8a5a00}.qtype.uraian{background:#ffe3f0;color:#9c1c58}
+      @media (prefers-color-scheme: dark){.qtype.pg{background:#173a55;color:#a8d8ff}.qtype.isian{background:#4a3a10;color:#ffcf4d}.qtype.uraian{background:#47203a;color:#ff9ec7}}
+      .qskor{margin-left:auto;font-weight:700;color:var(--muted2);font-size:14.5px}
+      .stimulus{background:var(--chip);border-left:6px solid var(--accent);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:17px}
+      .qtext{font-size:18px;font-weight:600;margin:8px 0}
+      .opts{display:grid;gap:9px;margin-top:10px}
+      .opt{min-height:52px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);
+        border-radius:13px;padding:11px 15px;font-size:17px;font-weight:600;width:100%}
+      .opt .huruf{display:inline-block;background:var(--chip);border:1.5px solid var(--line);border-radius:8px;
+        font-weight:900;padding:1px 9px;margin-right:9px}
+      .opt.sel{border-color:var(--primary);background:var(--chip)}
+      .opt.benar{border-color:var(--good);background:var(--good-bg)}
+      .opt.salah{border-color:var(--bad);background:var(--bad-bg)}
+      .opt:disabled{cursor:default;opacity:1}
+      .explain{display:none;margin-top:12px;border-radius:12px;padding:12px 15px;font-size:16px}
+      .explain.show{display:block}
+      .explain.ok{background:var(--good-bg);border:1.5px solid var(--good)}
+      .explain.no{background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .explain.info{background:var(--chip);border:1.5px solid var(--line)}
+      .explain .verdict{font-weight:900}
+      .fillin{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+      .fillin input{flex:1 1 220px;min-height:52px;font-size:18px;padding:10px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink)}
+      textarea.essay{width:100%;min-height:110px;font-size:17px;padding:12px 14px;border:2px solid var(--line);
+        border-radius:13px;background:var(--card);color:var(--ink);resize:vertical;line-height:1.5}
+      .modelans{display:none;margin-top:12px;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 15px;font-size:16px}
+      .modelans.show{display:block}
+      .modelans h4{margin:0 0 6px}
+      .svgbox{text-align:center;margin:10px 0}
+      .svgbox svg{max-width:100%;height:auto}
+      .qcard{scroll-margin-top:150px}
+
+      /* ---------- Kisi-kisi ---------- */
+      .kisi-title{text-align:center;font-weight:900;font-size:clamp(18px,4.4vw,23px);line-height:1.35;margin:6px 0 14px}
+      .kisi-meta{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);margin:0 0 16px}
+      .kisi-meta table{border-collapse:collapse}
+      .kisi-meta td{padding:3.5px 14px 3.5px 0;font-size:16px;vertical-align:top}
+      .kisi-meta td:first-child{font-weight:800;white-space:nowrap}
+      table.kisi{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+      table.kisi th,table.kisi td{border:1.5px solid var(--line);padding:8px 11px;text-align:left;font-size:15.5px;vertical-align:top}
+      table.kisi thead th{background:var(--primary);color:#fff;font-size:15px}
+      table.kisi td.c{text-align:center;white-space:nowrap;font-weight:700}
+      table.kisi tr.kisi-bab td{background:var(--chip);font-weight:900;font-size:16.5px;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){table.kisi tr.kisi-bab td{color:#a8d8ff}}
+      table.kisi tr.kisi-total td{background:var(--warn-bg);font-weight:800}
+      @media (max-width:640px){
+        table.kisi thead{display:none}
+        table.kisi,table.kisi tbody,table.kisi tr,table.kisi td{display:block;width:100%}
+        table.kisi tr{border-bottom:2.5px solid var(--line)}
+        table.kisi td{border:none;padding:4px 13px}
+        table.kisi td.c{text-align:left}
+        table.kisi td[data-l]::before{content:attr(data-l)": ";font-weight:800;color:var(--muted2)}
+        table.kisi tr.kisi-bab td,table.kisi tr.kisi-total td{padding:9px 13px}
+        .kisi-meta td:first-child{white-space:normal}
+      }
+
+      /* ---------- Simulasi ---------- */
+      .simbar{position:sticky;top:70px;z-index:40;background:var(--card);border:2px solid var(--line);border-radius:16px;
+        box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+      .timer{font-size:22px;font-weight:900;background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:4px 14px;font-variant-numeric:tabular-nums}
+      .timer.kritis{color:#fff;background:var(--bad);border-color:var(--bad)}
+      .prog{flex:1 1 140px}
+      .progbar{height:12px;background:var(--chip);border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+      .progbar i{display:block;height:100%;background:var(--primary);width:0%}
+      .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin:14px 0}
+      .pal{min-height:46px;border-radius:11px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:16px;padding:4px}
+      .pal.terjawab{background:var(--good);border-color:var(--good);color:#fff}
+      .pal.ragu{background:var(--warn);border-color:var(--warn);color:#4a2f00}
+      .pal.terjawab.ragu{background:linear-gradient(135deg,var(--good) 55%,var(--warn) 55%)}
+      .pal.kini{outline:3.5px solid var(--primary);outline-offset:1px}
+      .simnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+      .simnav .btn{flex:1 1 auto}
+      .btn.ragu-on{background:var(--warn);color:#4a2f00}
+      .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--muted2);font-weight:600;margin:6px 0}
+      .legenda .kotak{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--line)}
+
+      /* ---------- Hasil ---------- */
+      .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:16px 0}
+      .scorecard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px;text-align:center;box-shadow:var(--shadow)}
+      .scorecard .angka{font-size:30px;font-weight:900;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.scorecard .angka{color:#a8d8ff}}
+      .scorecard .ket{font-weight:700;color:var(--muted2);font-size:15px}
+      .nilai-besar{background:var(--primary);color:#fff;border-radius:20px;text-align:center;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+      .nilai-besar .n{font-size:56px;font-weight:900;line-height:1}
+      .nilai-besar .p{font-size:21px;font-weight:800;margin-top:6px}
+      .selfscore{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+      .selfscore .ss{min-height:48px;min-width:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);
+        color:var(--ink);font-size:18px;font-weight:900}
+      .selfscore .ss.pick{background:var(--primary);border-color:var(--primary);color:#fff}
+      .jawaban-siswa{background:var(--chip);border-radius:10px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;font-size:16px}
+      table.rekap{width:100%;border-collapse:collapse;margin:10px 0;background:var(--card);border-radius:14px;overflow:hidden}
+      table.rekap th,table.rekap td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;font-size:16px}
+      table.rekap th{background:var(--chip)}
+
+      /* ---------- Modal ---------- */
+      .modal{display:none;position:fixed;inset:0;background:rgba(10,35,55,.55);z-index:100;align-items:center;justify-content:center;padding:18px}
+      .modal.show{display:flex}
+      .modal .box{background:var(--card);color:var(--ink);border-radius:20px;max-width:440px;width:100%;padding:24px;box-shadow:var(--shadow)}
+      .modal h3{margin:0 0 8px;font-size:22px}
+      .modal .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+      .modal .row .btn{flex:1}
+
+      @media (max-width:760px){ .simbar{top:128px} }
+      footer{text-align:center;color:var(--muted2);font-weight:700;padding:26px 16px 34px;font-size:15.5px}
+      .hidden{display:none!important}
+
+      /* ---------- Layar Kunci Nama ---------- */
+      .gate{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;align-items:center;justify-content:center;padding:20px 16px;overflow-y:auto}
+      .gate.hidden{display:none!important}
+      .gate-card{background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);max-width:480px;width:100%;padding:28px 24px;text-align:center}
+      .gate-card .badge{display:inline-block;background:var(--accent);color:#4a2f00;font-weight:800;padding:6px 16px;border-radius:999px;font-size:14px;letter-spacing:.3px}
+      .gate-card h1{font-size:clamp(24px,5.5vw,32px);margin:14px 0 8px;line-height:1.25;color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.gate-card h1{color:#a8d8ff}}
+      .gate-card .gate-sub{font-size:17px;font-weight:600;margin:6px 0 4px}
+      .gate-card .gate-note{font-size:15px;color:var(--muted2);font-weight:600;margin:0 0 20px}
+      .gate-field{text-align:left;margin:0 0 6px}
+      .gate-field label{display:block;font-weight:800;font-size:16px;margin-bottom:7px}
+      .gate-field input{width:100%;min-height:54px;font-size:18px;padding:12px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+      .gate-field input:focus{outline:3px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+      #gate-nama,#admin-new-nama,#admin-new-ket{text-transform:uppercase}
+      #gate-nama::placeholder,#admin-new-nama::placeholder,#admin-new-ket::placeholder{text-transform:none}
+      .owner-bar .milik b,.hasil-nama b,.admin-row .info b{text-transform:uppercase}
+      .gate-error{display:none;text-align:left;color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad);border-radius:12px;padding:10px 13px;font-weight:700;font-size:15.5px;margin:10px 0 0}
+      .gate-error.show{display:block}
+      .gate-card .btn{width:100%;margin-top:16px}
+      body.locked{overflow:hidden}
+
+      /* ---------- Bar Pemilik Paket ---------- */
+      .owner-bar{max-width:880px;margin:0 auto;padding:10px 16px 0}
+      .owner-bar .in{background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .owner-bar .milik{font-weight:700;font-size:16px;flex:1 1 180px;min-width:0;overflow-wrap:break-word}
+      .owner-bar .milik b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.owner-bar .milik b{color:#a8d8ff}}
+      .btn-ganti{min-height:44px;border:2px solid var(--primary);background:var(--card);color:var(--primary-d);border-radius:11px;font-size:15px;font-weight:800;padding:8px 16px}
+      .hasil-nama{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700;font-size:17px;margin:14px 0 0;box-shadow:var(--shadow)}
+      .hasil-nama b{color:var(--primary-d)}
+      @media (prefers-color-scheme: dark){.hasil-nama b{color:#a8d8ff}}
+      .gate-system-msg{display:none;background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:12px 14px;font-weight:700;font-size:15.5px;margin:0 0 14px;text-align:left}
+      .gate-system-msg.show{display:block}
+      .btn-admin-footer{min-height:52px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:999px;font-size:16.5px;font-weight:800;padding:12px 30px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-footer{color:#0c2233}}
+      .btn-admin-footer:hover{opacity:.88}
+      .btn-admin-gate{width:100%;min-height:54px;border:2.5px solid var(--primary-d);background:var(--primary-d);color:#fff;border-radius:16px;font-size:18px;font-weight:800;padding:12px 20px;margin-top:12px;box-shadow:var(--shadow)}
+      @media (prefers-color-scheme: dark){.btn-admin-gate{color:#0c2233}}
+      .btn-admin-gate:hover{opacity:.88}
+      .gate-admin-note{font-size:14px;color:var(--muted2);font-weight:600;margin:8px 0 0}
+      #modal-admin{z-index:400}
+      .admin-modal .box{max-width:560px;max-height:88vh;overflow-y:auto}
+      .admin-field{margin:12px 0;text-align:left}
+      .admin-field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+      .admin-field input,.admin-field select{width:100%;min-height:50px;font-size:16px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+      .admin-msg{display:none;border-radius:11px;padding:10px 13px;font-weight:700;font-size:15px;margin:12px 0 0;text-align:left}
+      .admin-msg.show{display:block}
+      .admin-msg.err{color:var(--bad);background:var(--bad-bg);border:1.5px solid var(--bad)}
+      .admin-msg.ok{color:var(--good);background:var(--good-bg);border:1.5px solid var(--good)}
+      .admin-msg.info{background:var(--chip);border:1.5px solid var(--line)}
+      .admin-list{margin:14px 0 0;display:grid;gap:9px}
+      .admin-row{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;text-align:left}
+      .admin-row .info{flex:1;min-width:0;overflow-wrap:break-word}
+      .admin-row .info b{display:block;font-size:16px}
+      .admin-row .info span{display:block;font-size:13.5px;color:var(--muted2);font-weight:600}
+      .btn-hapus{min-height:40px;border:1.5px solid var(--bad);background:var(--card);color:var(--bad);border-radius:10px;font-size:14px;font-weight:800;padding:6px 12px;white-space:nowrap}
+      .admin-empty{font-weight:600;color:var(--muted2);background:var(--chip);border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center}
+      .ringkasan-print-nama{display:none}
+
+      /* ---------- Area Cetak Soal & Kunci (hanya tampil saat print) ---------- */
+      .print-area{display:none}
+      .print-area .p-head{text-align:center;border-bottom:3px double #000;padding-bottom:12px;margin-bottom:14px}
+      .print-area .p-head h1{font-size:20px;margin:0 0 4px;line-height:1.25}
+      .print-area .p-head p{margin:2px 0;font-size:13.5px}
+      .print-area .p-ident{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 18px;font-size:14px;font-weight:700}
+      .print-area .p-ident span{flex:1 1 180px;border-bottom:1.5px dotted #000;padding-bottom:6px;white-space:nowrap}
+      .print-area .p-petunjuk{border:1.5px solid #000;border-radius:8px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+      .print-area .p-bab{font-size:16px;font-weight:900;margin:20px 0 8px;border-bottom:2px solid #000;padding-bottom:4px}
+      .print-area .pq{break-inside:avoid;margin:0 0 16px}
+      .print-area .pq-no{font-weight:900}
+      .print-area .pq-stim{border:1.5px solid #888;border-left:6px solid #888;padding:8px 12px;margin:6px 0;font-size:13.5px;background:#f7f7f7}
+      .print-area .pq-opts{margin:6px 0 0 18px;padding:0;list-style:none}
+      .print-area .pq-opts li{margin:4px 0;font-size:14px}
+      .print-area .pq-blank{border-bottom:1.5px solid #000;height:28px;margin:8px 0 2px}
+      .print-area .pq-lines{margin-top:8px}
+      .print-area .pq-lines i{display:block;height:26px;border-bottom:1.5px solid #999}
+      .print-area .pk-item{break-inside:avoid;border:1.5px solid #888;border-radius:8px;padding:10px 14px;margin:0 0 12px}
+      .print-area .pk-item h4{margin:0 0 6px;font-size:14.5px}
+      .print-area .pk-ans{background:#f2f2f2;border:1px solid #bbb;padding:8px 10px;border-radius:6px;font-weight:700;margin:6px 0}
+      .print-area .pk-exp{font-size:13.5px;margin:4px 0}
+      .print-area .pk-model{white-space:pre-wrap;font-size:13.5px;background:#fafafa;border:1px solid #ddd;padding:8px 10px;border-radius:6px;margin:6px 0}
+
+      @media print{
+        nav.topnav,footer,.no-print,.modal,.gate,.owner-bar{display:none!important}
+        .ringkasan-print-nama{display:block!important;font-size:14px;font-weight:700;border:1.5px solid #000;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+        body{background:#fff!important;color:#000!important;font-size:13.5px}
+        .wrap{max-width:none;padding:0}
+        .babsec{box-shadow:none;border:1.5px solid #888;border-left:8px solid #888;break-inside:avoid;margin:10px 0;padding:12px 16px}
+        .contoh{background:#f2f2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        .print-area .pq-stim,.print-area .pk-ans{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        /* Mode Ringkasan (default) */
+        body:not([data-print]) #view-home,body:not([data-print]) #view-latihan,body:not([data-print]) #view-kisi,body:not([data-print]) #view-simulasi,body:not([data-print]) #view-hasil,
+        body[data-print="ringkasan"] #view-home,body[data-print="ringkasan"] #view-latihan,body[data-print="ringkasan"] #view-kisi,body[data-print="ringkasan"] #view-simulasi,body[data-print="ringkasan"] #view-hasil{display:none!important}
+        body:not([data-print]) #view-ringkasan,body[data-print="ringkasan"] #view-ringkasan{display:block!important}
+        body:not([data-print]) .print-area,body[data-print="ringkasan"] .print-area{display:none!important}
+        /* Mode Soal */
+        body[data-print="soal"] .wrap{display:none!important}
+        body[data-print="soal"] #print-soal{display:block!important}
+        body[data-print="soal"] #print-kunci{display:none!important}
+        /* Mode Kunci */
+        body[data-print="kunci"] .wrap{display:none!important}
+        body[data-print="kunci"] #print-kunci{display:block!important}
+        body[data-print="kunci"] #print-soal{display:none!important}
+        @page{margin:16mm 14mm}
+      }
+      .qtype.mcma{background:#e3f0ff;color:#0a5ea3}.qtype.bs{background:#e2f7ec;color:#0f6b3d}
+      @media (prefers-color-scheme: dark){.qtype.mcma{background:#173a55;color:#a8d8ff}.qtype.bs{background:#123d2a;color:#43d68a}}
+      .babcard.b9{border-top-color:var(--bab9)} .babsec.b9{border-left-color:var(--bab9)}
+      .bs-wrap{display:flex;flex-direction:column;gap:10px}
+      .bs-row{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+      .bs-stmt{font-size:16px;line-height:1.5;margin-bottom:10px}
+      .bs-btns{display:flex;gap:8px;flex-wrap:wrap}
+      .bs-btn{min-width:110px}
+      .bs-jawab{font-size:15px;margin:8px 0}
+      .bs-ex{margin-top:8px}
+    </style>
+  </head>
+  <body class="locked">
+    <!-- ================= LAYAR KUNCI NAMA ================= -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <span class="badge">PAKET BELAJAR ASAS</span>
+        <h1 id="gate-title">Paket ASAS IPS Kelas IX</h1>
+        <p class="gate-sub">Masukkan nama lengkap Anda untuk membuka paket ini.</p>
+        <p class="gate-note">Hanya nama pembeli yang terdaftar yang dapat membuka paket. Nama ini tercantum di paket dan hasil latihan Anda.</p>
+        <p class="gate-system-msg" id="gate-system-msg" role="alert"></p>
+        <form id="gate-form" novalidate>
+          <div class="gate-field">
+            <label for="gate-nama">Nama Lengkap</label>
+            <input type="text" id="gate-nama" placeholder="Tulis nama lengkap di sini…" autocomplete="name" autocapitalize="characters" maxlength="80">
+          </div>
+          <p class="gate-error" id="gate-error" role="alert"></p>
+          <button type="submit" class="btn" id="btn-buka-paket">🔓 Buka Paket</button>
+        </form>
+        <button type="button" class="btn-admin-gate" id="btn-admin-open-gate">🔐 Admin</button>
+      </div>
+    </div>
+
+    <nav class="topnav no-print">
+      <div class="in">
+        <button class="navbtn active" data-nav="home">🏠 Beranda</button>
+        <button class="navbtn" data-nav="ringkasan">📖 Ringkasan</button>
+        <button class="navbtn" data-nav="kisi">🗂️ Kisi-kisi</button>
+        <button class="navbtn" data-nav="latihan">✏️ Latihan Soal</button>
+        <button class="navbtn" data-nav="simulasi">📝 Simulasi ASAS</button>
+      </div>
+    </nav>
+
+    <div class="owner-bar hidden no-print" id="owner-bar">
+      <div class="in">
+        <span class="milik">👤 Paket milik: <b id="owner-name">—</b></span>
+        <button type="button" class="btn-ganti" id="btn-ganti-nama">Ganti Nama</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ================= BERANDA ================= -->
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <span class="badge">PAKET BELAJAR ASAS</span>
+          <h1>Paket ASAS IPS Kelas IX</h1>
+          <p class="sub">Kelas IX (Sembilan) SMP • Semester 1 (Ganjil) • Kurikulum Merdeka • 40 Soal</p>
+          <p class="sub" style="font-weight:500">SMP Negeri 4 Ungaran</p>
+          <p class="sub" style="font-weight:500">Tahun Ajaran 2026/2027</p>
+          <div class="disclaimer">⚠️ Paket latihan berdasarkan kisi-kisi, bukan soal ujian asli.</div>
+        </div>
+
+        <div class="cards">
+          <div class="stat"><div class="big">4</div><div class="lbl">Topik Ringkasan Materi</div></div>
+          <div class="stat"><div class="big">40</div><div class="lbl">Soal Latihan &amp; Simulasi</div></div>
+          <div class="stat"><div class="big">65</div><div class="lbl">Total Skor Maksimal</div></div>
+          <div class="stat"><div class="big">90</div><div class="lbl">Menit Waktu Simulasi</div></div>
+        </div>
+
+        <div class="babgrid">
+          <div class="babcard b1"><h3>Bab 1 • Uang dan Lembaga Keuangan</h3><p>Fungsi uang, jenis uang, Bank Indonesia, dan lembaga keuangan bank serta bukan bank.</p></div>
+          <div class="babcard b2"><h3>Bab 2 • Masyarakat Abad 21</h3><p>Masyarakat jaringan, internet, dan prinsip respect, educate, protect.</p></div>
+          <div class="babcard b3"><h3>Bab 3 • Transaksi Ekonomi Digital</h3><p>E-commerce, e-wallet, OTP, QRIS, dan belanja daring yang bijak.</p></div>
+          <div class="babcard b4"><h3>Bab 4 • Literasi Finansial</h3><p>Kebutuhan dan keinginan, menabung, phishing, paylater, dan mengelola uang saku.</p></div>
+        </div>
+
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Jumlah</th><th>Skor per Soal</th><th>Total Skor</th></tr>
+          <tr><td>Pilihan Ganda (PG)</td><td>25 soal (No. 1–25)</td><td>1</td><td>25</td></tr>
+          <tr><td>Benar/Salah (B/S)</td><td>5 soal × 3 pernyataan (No. 26–30)</td><td>1 per pernyataan</td><td>15</td></tr>
+          <tr><td>Pilihan Ganda Kompleks (MCMA)</td><td>5 soal (No. 31–35)</td><td>2</td><td>10</td></tr>
+          <tr><td>Uraian</td><td>5 soal (No. 36–40)</td><td>3</td><td>15</td></tr>
+          <tr><th colspan="3">Nilai Akhir = Total Skor ÷ 65 × 100</th><th>65 → 100</th></tr>
+        </table>
+
+        <div class="cta">
+          <button class="btn" data-go="ringkasan">📖 Mulai Belajar</button>
+          <button class="btn ghost" data-go="kisi">🗂️ Kisi-kisi</button>
+          <button class="btn orange" data-go="simulasi">📝 Simulasi ASAS</button>
+        </div>
+
+        <div class="howto">
+          <h2>Cara Menggunakan Paket Ini</h2>
+          <ol>
+            <li><b>Ringkasan</b> — Baca ringkasan materi 4 topik terlebih dahulu. Ada tombol <b>Cetak Ringkasan</b> bila ingin mencetaknya.</li>
+            <li><b>Kisi-kisi</b> — Lihat kisi-kisi penulisan naskah ASAS selengkapnya, supaya bisa dibandingkan dengan kisi-kisi dari gurumu di sekolah.</li>
+            <li><b>Latihan Soal</b> — Kerjakan 40 soal yang dikelompokkan per bab. Kunci dan pembahasan langsung muncul setelah kamu menjawab. Di bagian ini juga ada tombol <b>Cetak Soal</b> (lembar kerja siswa tanpa kunci) dan <b>Cetak Kunci &amp; Pembahasan</b> (untuk guru/orang tua).</li>
+            <li><b>Simulasi ASAS</b> — Uji kemampuanmu seperti ujian sungguhan: 40 soal, waktu 90 menit, ada palet nomor dan tombol ragu-ragu. Setelah selesai, ada tombol <b>← Pilih Mapel</b> di layar hasil untuk kembali ke pilihan mata pelajaran.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= RINGKASAN ================= -->
+      <section id="view-ringkasan" class="view">
+        <div class="ringkasan-print-nama" id="ringkasan-print-nama">Nama: —</div>
+        <div class="sec-head">
+          <h2>📖 Ringkasan Materi</h2>
+          <button class="btn small no-print" id="btn-print">🖨️ Cetak Ringkasan</button>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Baca baik-baik ya! Satu baris = satu konsep penting, lengkap dengan contohnya.</p>
+
+        <div class="babsec b1">
+          <h3>Bab 1 • Uang dan Lembaga Keuangan</h3>
+          <p class="tema">Fungsi, jenis, dan lembaga keuangan</p>
+          <ul class="konsep">
+            <li><b>Uang</b> adalah alat tukar yang diterima umum untuk membeli barang dan jasa.</li>
+            <li><b>Barter</b> adalah sistem pertukaran barang dengan barang pada masa sebelum mengenal uang.</li>
+            <li><b>Fungsi asli uang:</b> (1) alat tukar, (2) satuan hitung, (3) penyimpan nilai.</li>
+            <li><b>Fungsi turunan uang:</b> alat pembayaran, alat pemindah kekayaan, alat penunjuk harga, dan pendorong kegiatan ekonomi.</li>
+            <li><b>Jenis uang menurut bentuk fisik:</b> uang kertas dan uang logam.</li>
+            <li><b>Uang kartal</b> adalah uang tunai (uang kertas dan uang logam) yang diterbitkan Bank Indonesia.<span class="contoh">Uang kertas Rp100.000,00 dan uang logam Rp1.000,00.</span></li>
+            <li><b>Uang giral</b> adalah simpanan di bank yang alat pembayarannya berupa surat berharga.<span class="contoh">Cek dan bilyet giro.</span></li>
+            <li><b>Uang penuh (full bodied money):</b> nilai intrinsik sama dengan nilai nominal.<span class="contoh">Uang logam emas dan perak pada masa lalu.</span></li>
+            <li><b>Uang tanda (token money):</b> nilai intrinsik lebih kecil daripada nilai nominal.<span class="contoh">Uang kertas dan uang logam yang beredar saat ini.</span></li>
+            <li><b>Nilai nominal</b> adalah nilai yang tertera pada uang; <b>nilai intrinsik</b> adalah nilai bahan pembuat uang.</li>
+            <li><b>Syarat uang:</b> diterima umum, mudah dibawa, tahan lama, mudah dibagi, jumlahnya terbatas, dan sulit dipalsukan.</li>
+            <li><b>Bank Indonesia</b> sebagai bank sentral berhak mencetak dan mengedarkan uang kartal, menetapkan kebijakan moneter, serta mengatur sistem pembayaran.</li>
+            <li><b>Inflasi</b> adalah kenaikan harga barang dan jasa secara umum dan terus-menerus; <b>deflasi</b> adalah kebalikannya.</li>
+            <li><b>Tabungan</b> dapat ditarik sewaktu-waktu dengan ATM atau buku tabungan; <b>deposito</b> baru dapat ditarik setelah jangka waktu tertentu; <b>giro</b> adalah simpanan untuk transaksi bisnis.</li>
+            <li><b>Bank syariah</b> beroperasi dengan prinsip bagi hasil, tanpa sistem bunga.</li>
+            <li><b>Pegadaian</b> memberi pinjaman dengan jaminan barang bergerak, misalnya emas.</li>
+            <li><b>BPR</b> menghimpun dana dan menyalurkan kredit, tetapi tidak boleh memberikan jasa lalu lintas pembayaran giral seperti kliring.</li>
+            <li><b>Koperasi Simpan Pinjam (KSP)</b> berasaskan kekeluargaan; pinjamannya untuk anggota, dan SHU dibagikan berdasarkan jasa anggota.</li>
+            <li><b>Metode 3D</b> untuk memeriksa keaslian uang rupiah: Dilihat, Diraba, Diterawang.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b2">
+          <h3>Bab 2 • Masyarakat Abad 21</h3>
+          <p class="tema">Masyarakat jaringan dan bermedia yang bijak</p>
+          <ul class="konsep">
+            <li><b>Masyarakat abad 21</b> adalah masyarakat yang kehidupan sosial, ekonomi, dan budayanya sangat dipengaruhi perkembangan ilmu pengetahuan, teknologi, dan informasi.</li>
+            <li><b>Ciri masyarakat abad 21:</b> berbasis pengetahuan dan informasi, terhubung melalui jaringan, perubahan terjadi sangat cepat, dan interaksi lintas daerah serta negara menjadi mudah.</li>
+            <li><b>Masyarakat jaringan</b> adalah masyarakat yang terhubung melalui teknologi komunikasi dan informasi.</li>
+            <li><b>Internet</b> adalah fondasi teknologi masyarakat jaringan.</li>
+            <li><b>Respect</b> berarti menghormati orang lain di dunia digital, misalnya tidak mengunggah foto orang lain tanpa izin.</li>
+            <li><b>Educate</b> berarti memakai media untuk belajar dan berbagi hal yang bermanfaat.</li>
+            <li><b>Protect</b> berarti melindungi diri sendiri dan orang lain, misalnya menjaga kata sandi dan data pribadi.</li>
+            <li><b>Interaksi di dunia nyata</b> bersifat langsung dan terbatas ruang, sedangkan <b>interaksi digital</b> dapat dilakukan kapan saja dan dari mana saja.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b3">
+          <h3>Bab 3 • Transaksi Ekonomi Digital</h3>
+          <p class="tema">E-commerce, e-wallet, dan pembayaran digital</p>
+          <ul class="konsep">
+            <li><b>E-commerce</b> adalah transaksi jual beli barang atau jasa melalui aplikasi atau situs web tanpa bertatap muka langsung.</li>
+            <li><b>E-wallet (dompet digital)</b> adalah aplikasi untuk menyimpan dan membayar dengan uang elektronik.<span class="contoh">GoPay, DANA, dan OVO.</span></li>
+            <li><b>OTP (One Time Password)</b> adalah kode rahasia sekali pakai yang dikirim melalui SMS atau aplikasi untuk memastikan keamanan transaksi. OTP tidak boleh dibagikan kepada siapa pun.</li>
+            <li><b>QRIS</b> adalah standar kode QR nasional: satu kode QR dapat dipakai untuk semua aplikasi pembayaran.</li>
+            <li><b>COD (Cash on Delivery)</b> berarti barang dibayar setelah diterima pembeli.</li>
+            <li><b>Belanja daring yang bijak:</b> bandingkan harga di beberapa toko, baca ulasan pembeli, dan simpan bukti pembayaran.</li>
+            <li><b>Keuntungan pembayaran digital:</b> praktis dan cepat, tidak perlu membawa uang tunai, transaksi tercatat otomatis.</li>
+            <li><b>Risiko pembayaran digital:</b> rawan penipuan seperti phishing, dapat memicu perilaku boros, dan terganggu bila jaringan atau sistem bermasalah.</li>
+            <li><b>Phishing</b> adalah penipuan dengan menyamar sebagai pihak resmi untuk mencuri data pribadi atau keuangan korban.</li>
+          </ul>
+        </div>
+
+        <div class="babsec b4">
+          <h3>Bab 4 • Literasi Finansial</h3>
+          <p class="tema">Mengelola keuangan dengan bijak</p>
+          <ul class="konsep">
+            <li><b>Literasi finansial</b> adalah kemampuan memahami dan mengelola keuangan dengan bijak.</li>
+            <li><b>Kebutuhan</b> adalah sesuatu yang harus dipenuhi untuk hidup dan belajar.<span class="contoh">Buku pelajaran dan alat tulis bagi pelajar.</span></li>
+            <li><b>Keinginan</b> adalah sesuatu yang diinginkan tetapi dapat ditunda atau tidak dipenuhi.<span class="contoh">Skin gim dan nongkrong di kafe setiap hari.</span></li>
+            <li><b>Menabung</b> berarti menyisihkan sebagian uang untuk keperluan masa depan; menunjukkan fungsi uang sebagai penyimpan nilai.</li>
+            <li><b>Manajemen keuangan yang bijak:</b> mencatat pemasukan dan pengeluaran, membuat anggaran, memprioritaskan kebutuhan, dan menabung.</li>
+            <li><b>Paylater</b> adalah layanan beli sekarang bayar nanti; pemakaian tanpa kontrol membuat utang menumpuk beserta bunga dan dendanya.</li>
+            <li><b>Contoh literasi finansial di sekolah:</b> mencatat uang saku setiap minggu, menabung di koperasi sekolah, membawa bekal dari rumah, dan tidak mudah tergiur belanja daring atau paylater.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- ================= LATIHAN SOAL ================= -->
+      <section id="view-latihan" class="view">
+        <div class="sec-head">
+          <h2>✏️ Latihan Soal</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <button class="btn small" id="btn-print-soal">🖨️ Cetak Soal</button>
+            <button class="btn small ghost" id="btn-print-kunci">🖨️ Cetak Kunci &amp; Pembahasan</button>
+          </div>
+        </div>
+        <p style="color:var(--muted2);font-weight:600;margin:0">40 soal dikelompokkan per bab. Jawab dulu, kunci dan pembahasan akan langsung muncul. Semangat! Tombol <b>Cetak Soal</b> untuk lembar kerja siswa (tanpa kunci), tombol <b>Cetak Kunci &amp; Pembahasan</b> untuk pegangan guru/orang tua.</p>
+        <div id="latihan-list"></div>
+        <div class="cta">
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn orange" data-go="simulasi">📝 Siap? Coba Simulasi ASAS</button>
+        </div>
+      </section>
+
+      <!-- ================= KISI-KISI ================= -->
+      <section id="view-kisi" class="view">
+        <div class="sec-head"><h2>🗂️ Kisi-kisi ASAS</h2></div>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 10px">Kisi-kisi di bawah ini ditampilkan apa adanya, agar dapat dibandingkan dengan kisi-kisi yang diberikan guru di sekolah — sama atau tidak.</p>
+        <div class="kisi-title">KISI-KISI PENULISAN NASKAH<br>ASESMEN SUMATIF AKHIR SEMESTER GANJIL</div>
+        <div class="kisi-meta">
+          <table>
+            <tr><td>Mata Pelajaran</td><td>: Bahasa Indonesia</td></tr>
+            <tr><td>Kurikulum</td><td>: Kurikulum Merdeka</td></tr>
+            <tr><td>Jumlah Soal</td><td>: 40</td></tr>
+            <tr><td>Bentuk Soal</td><td>: PG, Benar/Salah, PG Kompleks, Uraian</td></tr>
+            <tr><td>Kelas</td><td>: IX (Sembilan)</td></tr>
+            <tr><td>Semester</td><td>: 1 (Ganjil)</td></tr>
+            <tr><td>Tahun Ajaran</td><td>: 2026/2027</td></tr>
+            <tr><td>Bank Soal</td><td>: SMP Negeri 4 Ungaran</td></tr>
+          </table>
+        </div>
+        <div id="kisi-table"></div>
+        <div class="howto" style="margin-top:18px">
+          <h4>📝 Catatan tentang kisi-kisi ini</h4>
+          <ol>
+            <li><b>Kisi-kisi sumber menomori soal per bagian</b> (PG 1–25, B/S 1–5, MCMA 1–5, Uraian 1–5); di paket ini soal diberi nomor urut 1–40 (PG No. 1–25, Benar/Salah No. 26–30, PG Kompleks No. 31–35, Uraian No. 36–40).</li>
+            <li><b>Kisi-kisi tidak menuliskan kelas dan tidak menuliskan skor per soal.</b> Atas keputusan guru, paket ini disusun untuk <b>Kelas IX</b> dan memakai pola rumah: Pilihan Ganda 1 poin, Benar/Salah 1 poin per pernyataan benar, PG Kompleks 2 poin (hanya bila semua pilihan tepat), Uraian 0–3 poin. Total skor maksimal 65 (25 × 1 + 15 × 1 + 5 × 2 + 5 × 3).</li>
+            <li><b>Materi sesuai kisi-kisi:</b> uang dan lembaga keuangan, masyarakat abad 21, transaksi ekonomi digital, dan literasi finansial.</li>
+            <li><b>Paket ini disusun untuk SMP Negeri 4 Ungaran, Kelas IX.</b></li>
+          </ol>
+        </div>
+        <div class="cta">
+          <button class="btn" data-go="latihan">✏️ Ke Latihan Soal</button>
+        </div>
+      </section>
+
+      <!-- ================= SIMULASI ASAS ================= -->
+      <section id="view-simulasi" class="view">
+        <div id="sim-start">
+          <div class="sec-head"><h2>📝 Simulasi ASAS</h2></div>
+          <div class="qcard">
+            <h3 style="margin-top:0">Petunjuk Pengerjaan</h3>
+            <ul style="margin:0;padding-left:22px">
+              <li>Jumlah soal <b>40</b>: PG No. 1–25, Benar/Salah No. 26–30, PG Kompleks No. 31–35, Uraian No. 36–40.</li>
+              <li>Waktu pengerjaan <b>90 menit</b>. Jika waktu habis, simulasi otomatis selesai.</li>
+              <li>Gunakan <b>palet nomor</b> untuk berpindah soal. Hijau = sudah dijawab, kuning = ragu-ragu.</li>
+              <li>Tombol <b>Ragu-ragu</b> menandai soal yang belum yakin jawabannya.</li>
+              <li>PG, Benar/Salah, dan PG Kompleks dinilai otomatis. Uraian dinilai olehmu sendiri (0–3) di layar hasil dengan membandingkan jawabanmu dengan jawaban model.</li>
+              <li>Total skor maksimal 65. Nilai = total skor ÷ 65 × 100.</li>
+            </ul>
+            <h3 style="margin:18px 0 4px">Identitas Peserta</h3>
+            <div class="admin-field">
+              <label for="sim-nama">Nama Siswa</label>
+              <input type="text" id="sim-nama" placeholder="Tulis nama lengkap siswa…" autocomplete="off" autocapitalize="characters" maxlength="80">
+            </div>
+            <div class="admin-field">
+              <label for="sim-kelas">Kelas</label>
+              <input type="text" id="sim-kelas" placeholder="Contoh: VIII A" autocomplete="off" maxlength="40">
+            </div>
+            <div class="admin-field">
+              <label for="sim-sekolah">Nama Sekolah</label>
+              <input type="text" id="sim-sekolah" placeholder="Contoh: SMP Negeri 4 Ungaran" autocomplete="off" maxlength="80">
+            </div>
+            <div class="cta" style="justify-content:flex-start">
+              <button class="btn" id="btn-start-sim">▶️ Mulai Simulasi</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-quiz" class="hidden">
+          <div class="simbar">
+            <div class="timer" id="sim-timer">⏱️ 90:00</div>
+            <div class="prog">
+              <div style="font-weight:800;font-size:15px;margin-bottom:3px"><span id="sim-prog-text">Soal 1 dari 40</span> • Terjawab: <span id="sim-answered">0</span>/40</div>
+              <div class="progbar"><i id="sim-prog-bar"></i></div>
+            </div>
+            <button class="btn small" id="btn-finish-top" style="background:var(--bad)">✔ Selesai</button>
+          </div>
+          <div class="palette" id="sim-palette"></div>
+          <div class="legenda">
+            <span><span class="kotak" style="background:var(--good)"></span>Sudah dijawab</span>
+            <span><span class="kotak" style="background:var(--warn)"></span>Ragu-ragu</span>
+            <span><span class="kotak" style="background:var(--card)"></span>Belum dijawab</span>
+          </div>
+          <div id="sim-question"></div>
+          <div class="simnav">
+            <button class="btn ghost" id="btn-prev">⬅️ Sebelumnya</button>
+            <button class="btn ghost" id="btn-flag">🚩 Ragu-ragu</button>
+            <button class="btn" id="btn-next">Berikutnya ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HASIL ================= -->
+      <section id="view-hasil" class="view">
+        <div class="sec-head"><h2>🏆 Hasil Simulasi ASAS</h2></div>
+        <div class="hasil-nama" id="hasil-nama">👤 Nama: <b id="hasil-nama-val">—</b></div>
+        <div class="nilai-besar">
+          <div style="font-weight:800;font-size:18px">Nilai Akhir</div>
+          <div class="n" id="hasil-nilai">0</div>
+          <div class="p" id="hasil-predikat">—</div>
+          <div style="font-weight:700;opacity:.92">Total Skor: <span id="hasil-total">0</span> / 65</div>
+        </div>
+        <div class="scoregrid">
+          <div class="scorecard"><div class="angka"><span id="skor-pg">0</span>/25</div><div class="ket">Pilihan Ganda (25 soal × 1)</div></div>
+          <div class="scorecard"><div class="angka"><span id="skor-bs">0</span>/15</div><div class="ket">Benar / Salah (5 soal × 3 pernyataan)</div></div>
+          <div class="scorecard"><div class="angka"><span id="skor-mcma">0</span>/10</div><div class="ket">PG Kompleks (5 soal × 2)</div></div>
+          <div class="scorecard"><div class="angka"><span id="skor-uraian">0</span>/15</div><div class="ket">Uraian (5 soal × 3, nilai sendiri)</div></div>
+        </div>
+        <div id="uraian-self"></div>
+        <h3 style="margin:24px 0 4px;font-size:22px">📚 Pembahasan Semua Soal</h3>
+        <p style="color:var(--muted2);font-weight:600;margin:0 0 6px">Pelajari pembahasan tiap soal ya, supaya makin paham!</p>
+        <div id="hasil-review"></div>
+        <h3 style="margin:24px 0 4px;font-size:22px">🧾 Rekap Skor</h3>
+        <table class="rekap">
+          <tr><th>Bentuk Soal</th><th>Skor Kamu</th><th>Skor Maksimal</th></tr>
+          <tr><td>Pilihan Ganda (25 soal × 1)</td><td><b id="rekap-pg">0</b></td><td>25</td></tr>
+          <tr><td>Benar/Salah (5 soal × 3 pernyataan)</td><td><b id="rekap-bs">0</b></td><td>15</td></tr>
+          <tr><td>PG Kompleks (5 soal × 2)</td><td><b id="rekap-mcma">0</b></td><td>10</td></tr>
+          <tr><td>Uraian (5 soal × 3)</td><td><b id="rekap-uraian">0</b></td><td>15</td></tr>
+          <tr><th>Total Skor</th><th><span id="rekap-total">0</span> / 65</th><th>Nilai: <span id="rekap-nilai">0</span></th></tr>
+        </table>
+        <div class="cta">
+          <button class="btn" id="btn-retry">🔁 Ulangi Simulasi</button>
+          <button class="btn orange" id="btn-unduh-rekap">📥 Unduh Rekap Hari Ini (Excel)</button>
+          <a class="btn ghost" href="../">← Pilih Mapel</a>
+          <button class="btn ghost" data-go="ringkasan">📖 Baca Ringkasan Lagi</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== AREA CETAK: LEMBAR SOAL (tanpa kunci) ===== -->
+    <div id="print-soal" class="print-area" aria-hidden="true"></div>
+    <!-- ===== AREA CETAK: KUNCI & PEMBAHASAN ===== -->
+    <div id="print-kunci" class="print-area" aria-hidden="true"></div>
+
+    <footer>Dikembangkan oleh Abid Khoirul Ismail, S.Pd<br><button type="button" class="btn-admin-footer" id="btn-admin-open">🔐 Admin</button></footer>
+
+    <!-- Modal Admin -->
+    <div class="modal admin-modal" id="modal-admin" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="box">
+        <h3 id="admin-title">Panel Admin</h3>
+        <p style="margin:0;font-size:15.5px;color:var(--muted2);font-weight:600">Kelola daftar nama pembeli yang dapat membuka paket ini.</p>
+        <p class="admin-msg" id="admin-system-msg" role="alert"></p>
+        <div id="admin-login">
+          <div class="admin-field">
+            <label for="admin-pin">PIN Admin</label>
+            <input type="password" id="admin-pin" placeholder="Masukkan PIN" autocomplete="current-password">
+          </div>
+          <p class="admin-msg" id="admin-login-msg" role="alert"></p>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-close">Tutup</button>
+            <button type="button" class="btn" id="btn-admin-login">Masuk</button>
+          </div>
+        </div>
+        <div id="admin-content" class="hidden">
+          <p class="admin-msg" id="admin-msg" role="alert"></p>
+          <div class="admin-field">
+            <label for="admin-new-nama">Nama pembeli baru</label>
+            <input type="text" id="admin-new-nama" placeholder="Tulis nama lengkap pembeli…" autocomplete="off" autocapitalize="characters" maxlength="80">
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-mapel">Mapel</label>
+            <select id="admin-new-mapel">
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admin-new-ket">Keterangan (opsional)</label>
+            <input type="text" id="admin-new-ket" placeholder="Contoh: WA, Kelas IX A, dsb." autocomplete="off" autocapitalize="characters" maxlength="120">
+          </div>
+          <button type="button" class="btn" id="btn-admin-add" style="width:100%">＋ Tambah</button>
+          <h4 style="margin:20px 0 4px;font-size:17px">Daftar Nama Pembeli</h4>
+          <div class="admin-list" id="admin-list"></div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="btn-admin-refresh">↻ Muat Ulang Daftar</button>
+            <button type="button" class="btn ghost" id="btn-admin-done">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal konfirmasi selesai -->
+    <div class="modal" id="modal-finish">
+      <div class="box">
+        <h3>Selesaikan Simulasi?</h3>
+        <p id="modal-finish-text" style="margin:0;font-size:16.5px"></p>
+        <div class="row">
+          <button class="btn ghost" id="btn-modal-back">Kembali Mengerjakan</button>
+          <button class="btn" id="btn-modal-yes" style="background:var(--bad)">Ya, Selesai ✔</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       TEMPEL URL /exec APPS SCRIPT DI SINI
+       Contoh: var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfyc.../exec";
+       Biarkan kosong ("") bila Apps Script belum dipasang —
+       gerbang akan terkunci dan menampilkan pesan hubungi penjual.
+       ============================================================ */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRi3IkD-9nmjKvU_luHZ1QqGcWijJ5NgDYAiBUJTK8Tss_EnQ4oqRYFQGLtDix2XLDGg/exec";
+    /* Identitas mapel paket ini — setiap mapel dibeli terpisah,
+       jadi pemeriksaan nama dan daftar pembeli selalu per mapel. */
+    var MAPEL_ID = "smp-kelas-9-ips";
+    var MAPEL_LABEL = "IPS Kelas IX (SMP)";
+    var MAPEL_LIST = [
+      { id: "sd-kelas-4-bahasa-indonesia", label: "B. Indonesia Kelas IV (SD)" },
+      { id: "sd-kelas-4-matematika", label: "Matematika Kelas IV (SD)" },
+      { id: "sd-kelas-4-ipas", label: "IPAS Kelas IV (SD)" },
+      { id: "sd-kelas-4-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IV (SD)" },
+      { id: "sd-kelas-4-pai", label: "PAI Kelas IV (SD)" },
+      { id: "sd-kelas-4-btq", label: "BTQ Kelas IV (SD)" },
+      { id: "sd-kelas-4-seni-rupa", label: "Seni Rupa Kelas IV (SD)" },
+      { id: "sd-kelas-4-basa-jawa", label: "Basa Jawa Kelas IV (SD)" },
+      { id: "sd-kelas-4-bahasa-inggris", label: "B. Inggris Kelas IV (SD)" },
+      { id: "sd-kelas-2-bahasa-indonesia", label: "B. Indonesia Kelas II (SD)" },
+      { id: "sd-kelas-2-matematika", label: "Matematika Kelas II (SD)" },
+      { id: "sd-kelas-2-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas II (SD)" },
+      { id: "sd-kelas-2-pai", label: "PAI Kelas II (SD)" },
+      { id: "sd-kelas-2-btq", label: "BTQ Kelas II (SD)" },
+      { id: "sd-kelas-2-basa-jawa", label: "Basa Jawa Kelas II (SD)" },
+      { id: "sd-kelas-2-seni-rupa", label: "Seni Rupa Kelas II (SD)" },
+      { id: "sd-kelas-2-bahasa-inggris", label: "B. Inggris Kelas II (SD)" },
+      { id: "sd-kelas-2-pjok", label: "PJOK Kelas II (SD)" },
+      { id: "sd-kelas-5-bahasa-indonesia", label: "B. Indonesia Kelas V (SD)" },
+      { id: "sd-kelas-5-matematika", label: "Matematika Kelas V (SD)" },
+      { id: "sd-kelas-5-ipas", label: "IPAS Kelas V (SD)" },
+      { id: "sd-kelas-5-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas V (SD)" },
+      { id: "sd-kelas-5-pai", label: "PAI Kelas V (SD)" },
+      { id: "sd-kelas-5-btq", label: "BTQ Kelas V (SD)" },
+      { id: "sd-kelas-5-basa-jawa", label: "Basa Jawa Kelas V (SD)" },
+      { id: "sd-kelas-5-bahasa-inggris", label: "B. Inggris Kelas V (SD)" },
+      { id: "sd-kelas-5-seni-rupa", label: "Seni Rupa Kelas V (SD)" },
+      { id: "sd-kelas-6-bahasa-indonesia", label: "B. Indonesia Kelas VI (SD)" },
+      { id: "sd-kelas-6-matematika", label: "Matematika Kelas VI (SD)" },
+      { id: "sd-kelas-6-ipas", label: "IPAS Kelas VI (SD)" },
+      { id: "sd-kelas-6-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VI (SD)" },
+      { id: "sd-kelas-6-pai", label: "PAI Kelas VI (SD)" },
+      { id: "sd-kelas-6-btq", label: "BTQ Kelas VI (SD)" },
+      { id: "sd-kelas-6-basa-jawa", label: "Basa Jawa Kelas VI (SD)" },
+      { id: "sd-kelas-6-bahasa-inggris", label: "B. Inggris Kelas VI (SD)" },
+      { id: "sd-kelas-6-seni-rupa", label: "Seni Rupa Kelas VI (SD)" },
+      { id: "sd-kelas-3-bahasa-indonesia", label: "B. Indonesia Kelas III (SD)" },
+      { id: "sd-kelas-3-matematika", label: "Matematika Kelas III (SD)" },
+      { id: "sd-kelas-3-ipas", label: "IPAS Kelas III (SD)" },
+      { id: "sd-kelas-3-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas III (SD)" },
+      { id: "sd-kelas-3-pai", label: "PAI Kelas III (SD)" },
+      { id: "sd-kelas-3-btq", label: "BTQ Kelas III (SD)" },
+      { id: "sd-kelas-3-basa-jawa", label: "Basa Jawa Kelas III (SD)" },
+      { id: "sd-kelas-3-bahasa-inggris", label: "B. Inggris Kelas III (SD)" },
+      { id: "sd-kelas-4-pjok", label: "PJOK Kelas IV (SD)" },
+      { id: "sd-kelas-3-pjok", label: "PJOK Kelas III (SD)" },
+      { id: "smp-kelas-8-bahasa-indonesia", label: "Bahasa Indonesia Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pai", label: "PAI Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-bahasa-indonesia", label: "Bahasa Indonesia Kelas IX (SMP)" },
+      { id: "smp-kelas-9-matematika", label: "Matematika Kelas IX (SMP)" },
+      { id: "smp-kelas-9-pjok", label: "PJOK Kelas IX (SMP)" },
+      { id: "smp-kelas-9-ipa", label: "IPA Kelas IX (SMP)" },
+      { id: "smp-kelas-8-informatika", label: "Informatika Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-ips", label: "IPS Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-matematika", label: "Matematika Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-arab", label: "Bahasa Arab Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-ipa", label: "IPA Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-inggris", label: "Bahasa Inggris Kelas VIII (SMP)" },
+      { id: "smp-kelas-8-bahasa-jawa", label: "Bahasa Jawa Kelas VIII (SMP)" },
+      { id: "smp-kelas-9-pendidikan-pancasila", label: "Pendidikan Pancasila Kelas IX (SMP)" },
+      { id: "smp-kelas-9-ips", label: "IPS Kelas IX (SMP)" },
+      { id: "semua", label: "Semua Mapel" }
+    ];
+    (function(){
+      var sel = document.getElementById("admin-new-mapel");
+      if(!sel) return;
+      MAPEL_LIST.forEach(function(m){
+        var o = document.createElement("option");
+        o.value = m.id; o.textContent = m.label;
+        if(m.id === MAPEL_ID) o.selected = true;
+        sel.appendChild(o);
+      });
+    })();
+
+    /* =============== BANK SOAL (sesuai nomor kisi-kisi) =============== */
+    /* =============== GAMBAR (SVG digambar sendiri) =============== */
+    var SVG_GERAKAN_LENGAN = '<div class="svgbox"><svg width="300" height="150" viewBox="0 0 300 150" role="img" aria-label="Gambar anak merentangkan kedua tangan ke samping"><circle cx="150" cy="28" r="16" fill="#ffd9a0" stroke="#17384f" stroke-width="2.5"/><line x1="150" y1="44" x2="150" y2="98" stroke="#17384f" stroke-width="4" stroke-linecap="round"/><line x1="150" y1="58" x2="96" y2="58" stroke="#17384f" stroke-width="4" stroke-linecap="round"/><line x1="150" y1="58" x2="204" y2="58" stroke="#17384f" stroke-width="4" stroke-linecap="round"/><line x1="150" y1="98" x2="128" y2="140" stroke="#17384f" stroke-width="4" stroke-linecap="round"/><line x1="150" y1="98" x2="172" y2="140" stroke="#17384f" stroke-width="4" stroke-linecap="round"/></svg><div style="font-weight:700;color:var(--muted2)">Gambar anak merentangkan kedua tangan ke samping</div></div>';
+    var SVG_KOLAM = '<div class="svgbox"><svg width="320" height="130" viewBox="0 0 320 130" role="img" aria-label="Gambar kolam renang dengan seorang perenang"><circle cx="282" cy="22" r="14" fill="#ffb020" stroke="#b97f10" stroke-width="2"/><rect x="10" y="60" width="300" height="56" rx="10" fill="#bfe6fb" stroke="#0f7bd4" stroke-width="3"/><path d="M20 84 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#0f7bd4" stroke-width="3"/><path d="M20 100 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#0f7bd4" stroke-width="3"/><circle cx="150" cy="52" r="13" fill="#ffd9a0" stroke="#17384f" stroke-width="2.5"/><ellipse cx="150" cy="70" rx="34" ry="10" fill="#ffd9a0" stroke="#17384f" stroke-width="2.5"/></svg><div style="font-weight:700;color:var(--muted2)">Gambar kolam renang dengan seorang perenang</div></div>';
+
+    var QUESTIONS = [
+      {"no": 1, "bab": 1, "type": "pg", "q": "Pada masa sebelum mengenal uang, masyarakat memenuhi kebutuhannya dengan cara menukarkan barang yang dimiliki dengan barang yang dibutuhkan. Sistem pertukaran barang dengan barang tersebut disebut …", "options": ["barter", "kredit", "sewa", "lelang"], "answer": 0, "explain": "Sebelum mengenal uang, masyarakat memakai sistem barter, yaitu pertukaran barang dengan barang secara langsung tanpa perantara uang."},
+      {"no": 2, "bab": 1, "type": "pg", "q": "Bank umum menerbitkan cek sebagai alat pembayaran. Cek adalah surat perintah kepada bank untuk membayar sejumlah uang kepada pemegangnya. Berdasarkan bentuknya, cek termasuk jenis uang …", "options": ["uang kartal", "uang logam", "uang giral", "uang barang"], "answer": 2, "explain": "Cek termasuk uang giral, yaitu uang yang beredar dalam bentuk simpanan di bank dan alat pembayarannya berupa surat berharga seperti cek dan bilyet giro."},
+      {"no": 3, "bab": 1, "type": "pg", "q": "Perhatikan contoh alat pembayaran berikut!\n(1) Uang kertas Rp50.000,00\n(2) Cek\n(3) Uang logam Rp1.000,00\n(4) Bilyet giro\nAlat pembayaran yang termasuk uang giral ditunjukkan oleh nomor …", "options": ["(1) dan (2)", "(2) dan (4)", "(1) dan (3)", "(3) dan (4)"], "answer": 1, "explain": "Cek dan bilyet giro adalah uang giral, sedangkan uang kertas dan uang logam adalah uang kartal."},
+      {"no": 4, "bab": 1, "type": "pg", "q": "Bank Indonesia mengimbau masyarakat memeriksa keaslian uang rupiah dengan metode 3D, yaitu Dilihat, Diraba, dan Diterawang. Upaya tersebut dilakukan untuk …", "options": ["menambah jumlah uang yang beredar", "menarik uang rusak dari peredaran", "menaikkan nilai tukar rupiah", "mencegah peredaran uang palsu"], "answer": 3, "explain": "Metode 3D membantu masyarakat mengenali ciri keaslian uang rupiah sehingga dapat mencegah peredaran uang palsu."},
+      {"no": 5, "bab": 1, "type": "pg", "q": "Ibu Sari membeli sayuran di pasar dan membayarnya dengan uang Rp20.000,00. Pedagang menerima uang itu, lalu memberikan sayuran dan uang kembalian kepada Ibu Sari. Kegiatan tersebut menunjukkan fungsi asli uang sebagai …", "options": ["alat tukar", "alat pemindah kekayaan", "alat penunjuk harga", "alat pembayaran utang"], "answer": 0, "explain": "Uang dipakai sebagai alat tukar dalam jual beli. Alat penunjuk harga, alat pemindah kekayaan, dan alat pembayaran utang adalah fungsi turunan uang."},
+      {"no": 6, "bab": 1, "type": "pg", "q": "Pak Budi berbelanja di pasar tradisional dan menyiapkan uang tunai untuk membayar barang yang dibelinya. Jenis uang yang dipersiapkan Pak Budi adalah …", "options": ["uang giral", "uang kartal", "uang elektronik", "uang virtual"], "answer": 1, "explain": "Pasar tradisional umumnya memakai uang tunai, yaitu uang kartal berupa uang kertas dan uang logam."},
+      {"no": 7, "bab": 1, "type": "pg", "q": "Syarat teknis uang antara lain diterima umum, mudah dibawa, tahan lama, mudah dibagi, dan sulit dipalsukan. Berikut ini yang BUKAN syarat teknis uang adalah …", "options": ["diterima secara umum", "mudah dibawa ke mana-mana", "tahan lama dan tidak mudah rusak", "harus terbuat dari emas"], "answer": 3, "explain": "Uang tidak harus terbuat dari emas. Uang kertas dan uang logam yang beredar saat ini adalah uang tanda, nilai bahannya jauh lebih kecil daripada nilai nominalnya."},
+      {"no": 8, "bab": 1, "type": "pg", "q": "Berdasarkan bentuk fisiknya, uang dibedakan menjadi …", "options": ["uang kartal dan uang giral", "uang tunai dan uang elektronik", "uang kertas dan uang logam", "uang dalam negeri dan uang luar negeri"], "answer": 2, "explain": "Berdasarkan bentuk fisiknya, uang terdiri atas uang kertas dan uang logam. Uang kartal adalah sebutan untuk uang tunai (kertas dan logam), sedangkan uang giral adalah simpanan di bank."},
+      {"no": 9, "bab": 1, "type": "pg", "q": "Negara Thailand memakai mata uang resmi yang disebut …", "options": ["Baht", "Ringgit", "Peso", "Dong"], "answer": 0, "explain": "Mata uang resmi Thailand adalah Baht. Ringgit adalah mata uang Malaysia, Peso adalah mata uang Filipina, dan Dong adalah mata uang Vietnam."},
+      {"no": 10, "bab": 1, "type": "pg", "q": "Pada uang kertas Rp10.000,00 tertulis angka 10.000. Nilai yang tertera secara fisik pada uang tersebut disebut nilai …", "options": ["intrinsik", "nominal", "tukar", "riil"], "answer": 1, "explain": "Nilai nominal adalah nilai yang tertera pada uang. Nilai intrinsik adalah nilai bahan pembuat uang, sedangkan nilai tukar adalah kemampuan uang ditukar dengan barang."},
+      {"no": 11, "bab": 1, "type": "pg", "q": "Di Indonesia, lembaga keuangan yang berhak mencetak dan mengedarkan uang kartal adalah …", "options": ["Bank Umum", "Bank Perkreditan Rakyat", "Bank Indonesia", "Otoritas Jasa Keuangan"], "answer": 2, "explain": "Bank Indonesia sebagai bank sentral berhak mencetak dan mengedarkan uang kartal (uang kertas dan uang logam). Bank Umum dan BPR tidak berhak mencetak uang, sedangkan OJK mengawasi lembaga jasa keuangan."},
+      {"no": 12, "bab": 1, "type": "pg", "q": "Harga-harga barang dan jasa secara umum naik terus-menerus dalam jangka waktu tertentu. Fenomena tersebut disebut …", "options": ["deflasi", "depresiasi", "resesi", "inflasi"], "answer": 3, "explain": "Inflasi adalah kenaikan harga barang dan jasa secara umum dan terus-menerus. Deflasi adalah kebalikannya, yaitu penurunan harga secara umum."},
+      {"no": 13, "bab": 1, "type": "pg", "q": "Bu Ratna membutuhkan dana cepat dan menggadaikan kalung emasnya ke suatu lembaga keuangan. Lembaga keuangan bukan bank yang memberikan pinjaman dengan jaminan barang bergerak tersebut adalah …", "options": ["pegadaian", "asuransi", "koperasi simpan pinjam", "perusahaan leasing"], "answer": 0, "explain": "Pegadaian adalah lembaga keuangan bukan bank yang memberikan pinjaman dengan jaminan barang bergerak, seperti emas dan kendaraan bermotor."},
+      {"no": 14, "bab": 1, "type": "pg", "q": "Dina menyimpan uangnya di bank dalam bentuk simpanan yang dapat ditarik sewaktu-waktu dengan kartu ATM atau buku tabungan. Simpanan tersebut disebut …", "options": ["deposito", "tabungan", "giro", "saham"], "answer": 1, "explain": "Tabungan adalah simpanan yang penarikannya dapat dilakukan sewaktu-waktu dengan kartu ATM atau buku tabungan. Deposito hanya dapat ditarik setelah jangka waktu tertentu, sedangkan giro adalah simpanan untuk keperluan transaksi bisnis."},
+      {"no": 15, "bab": 1, "type": "pg", "q": "Bank Amanah beroperasi dengan prinsip bagi hasil antara bank dan nasabah, tanpa memakai sistem bunga. Bank tersebut termasuk jenis bank …", "options": ["bank umum konvensional", "bank perkreditan rakyat", "bank syariah", "bank sentral"], "answer": 2, "explain": "Bank syariah beroperasi berdasarkan prinsip syariah, salah satunya bagi hasil (mudharabah), dan tidak memakai sistem bunga."},
+      {"no": 16, "bab": 2, "type": "pg", "q": "Rani tidak membagikan kata sandi dan data pribadinya di media sosial. Ia juga tidak mengunggah foto teman tanpa izin. Sikap Rani menerapkan prinsip …", "options": ["respect", "educate", "share", "protect"], "answer": 3, "explain": "Protect berarti melindungi diri sendiri dan orang lain di dunia digital, misalnya menjaga kata sandi dan data pribadi. Respect berarti menghormati orang lain, sedangkan educate berarti memakai media untuk belajar dan berbagi hal yang bermanfaat."},
+      {"no": 17, "bab": 2, "type": "pg", "q": "Masyarakat jaringan adalah masyarakat yang terhubung melalui teknologi komunikasi dan informasi. Fondasi teknologi yang mendukung terbentuknya masyarakat jaringan adalah …", "options": ["internet", "televisi", "radio", "koran"], "answer": 0, "explain": "Internet adalah fondasi teknologi masyarakat jaringan karena menghubungkan orang-orang di berbagai tempat secara cepat dan interaktif."},
+      {"no": 18, "bab": 3, "type": "pg", "q": "Andi membeli buku melalui aplikasi belanja daring tanpa bertatap muka langsung dengan penjual. Bentuk transaksi yang dilakukan Andi disebut …", "options": ["transaksi tunai", "e-commerce", "barter", "lelang"], "answer": 1, "explain": "E-commerce adalah transaksi jual beli barang atau jasa melalui aplikasi atau situs web tanpa bertatap muka langsung antara penjual dan pembeli."},
+      {"no": 19, "bab": 3, "type": "pg", "q": "Berikut ini yang termasuk contoh instrumen e-wallet (dompet digital) di Indonesia adalah …", "options": ["kartu kredit", "cek", "GoPay", "wesel pos"], "answer": 2, "explain": "GoPay adalah e-wallet (dompet digital) yang dipakai untuk membayar berbagai keperluan melalui ponsel. Kartu kredit, cek, dan wesel pos bukan e-wallet."},
+      {"no": 20, "bab": 3, "type": "pg", "q": "Saat masuk ke aplikasi perbankan, Budi menerima kode 6 digit rahasia melalui SMS yang hanya berlaku sekali pakai. Kode tersebut disebut …", "options": ["PIN", "password", "captcha", "OTP"], "answer": 3, "explain": "OTP (One Time Password) adalah kode rahasia sekali pakai yang dikirim melalui SMS atau aplikasi untuk memastikan keamanan transaksi. OTP tidak boleh dibagikan kepada siapa pun."},
+      {"no": 21, "bab": 4, "type": "pg", "q": "Berikut ini contoh pengeluaran seorang pelajar.\n(1) Membeli buku pelajaran\n(2) Membeli skin gim\n(3) Membeli alat tulis\n(4) Nongkrong di kafe setiap hari\nPengeluaran yang tergolong kebutuhan pelajar ditunjukkan oleh nomor …", "options": ["(1) dan (3)", "(2) dan (4)", "(1) dan (2)", "(3) dan (4)"], "answer": 0, "explain": "Buku pelajaran dan alat tulis adalah kebutuhan pelajar untuk belajar. Skin gim dan nongkrong di kafe setiap hari adalah keinginan, bukan kebutuhan."},
+      {"no": 22, "bab": 4, "type": "pg", "q": "Setiap menerima uang saku, Sinta selalu menyisihkan sebagian untuk ditabung agar dapat membeli sepeda baru tahun depan. Perilaku Sinta menunjukkan fungsi uang sebagai …", "options": ["alat tukar", "penyimpan nilai", "satuan hitung", "alat penunjuk harga"], "answer": 1, "explain": "Menyisihkan uang untuk keperluan masa depan menunjukkan fungsi uang sebagai penyimpan nilai (alat penimbun kekayaan)."},
+      {"no": 23, "bab": 4, "type": "pg", "q": "Seseorang mengaku sebagai petugas bank dan meminta kode OTP korban melalui pesan singkat untuk mencuri data dan uangnya. Kejahatan tersebut disebut …", "options": ["spamming", "hacking", "phishing", "pharming"], "answer": 2, "explain": "Phishing adalah penipuan dengan menyamar sebagai pihak resmi untuk mencuri data pribadi atau keuangan korban, misalnya dengan meminta kode OTP. Kode OTP tidak boleh dibagikan kepada siapa pun, termasuk yang mengaku petugas bank."},
+      {"no": 24, "bab": 4, "type": "pg", "q": "Raka sering memakai fitur Paylater untuk membeli barang yang sebenarnya tidak ia butuhkan. Akibat yang paling mungkin terjadi bila kebiasaan itu tidak dikendalikan adalah …", "options": ["tabungan Raka bertambah banyak", "Raka lebih mudah menabung", "skor kredit Raka membaik", "utang Raka menumpuk dan bebannya bertambah"], "answer": 3, "explain": "Paylater adalah utang yang harus dibayar beserta bunga dan dendanya bila terlambat. Memakai Paylater tanpa kontrol membuat utang menumpuk dan keuangan pribadi terganggu."},
+      {"no": 25, "bab": 4, "type": "pg", "q": "Perhatikan perilaku keuangan berikut!\n(1) Mencatat pemasukan dan pengeluaran setiap minggu.\n(2) Membeli barang karena diskon, padahal tidak dibutuhkan.\n(3) Menyisihkan sebagian uang saku untuk ditabung.\n(4) Berutang untuk membeli gawai terbaru.\nPerilaku yang menunjukkan manajemen keuangan yang bijak ditunjukkan oleh nomor …", "options": ["(1) dan (2)", "(1) dan (3)", "(2) dan (4)", "(3) dan (4)"], "answer": 1, "explain": "Mencatat pemasukan-pengeluaran dan menabung adalah manajemen keuangan yang bijak. Membeli barang yang tidak dibutuhkan karena diskon dan berutang untuk gawai baru adalah perilaku boros."},
+      {"no": 26, "bab": 1, "type": "bs", "q": "Tentukan Benar atau Salah pernyataan-pernyataan berikut tentang fungsi asli uang!", "statements": ["Uang dipakai sebagai alat tukar saat membeli barang di pasar.", "Uang dipakai untuk menetapkan nilai atau harga suatu barang.", "Menyimpan uang di tabungan menunjukkan fungsi uang sebagai alat pembayaran utang."], "answer": [true, true, false], "explains": ["Benar. Membeli barang dengan uang adalah fungsi uang sebagai alat tukar.", "Benar. Menetapkan nilai barang adalah fungsi uang sebagai satuan hitung.", "Salah. Menyimpan uang di tabungan menunjukkan fungsi uang sebagai penyimpan nilai, bukan alat pembayaran utang."], "explain": "Fungsi asli uang ada tiga: alat tukar, satuan hitung, dan penyimpan nilai."},
+      {"no": 27, "bab": 1, "type": "bs", "q": "Tentukan Benar atau Salah pernyataan-pernyataan berikut tentang fungsi asli dan fungsi turunan uang!", "statements": ["Alat tukar termasuk fungsi turunan uang.", "Alat pembayaran termasuk fungsi asli uang.", "Penyimpan nilai termasuk fungsi asli uang."], "answer": [false, false, true], "explains": ["Salah. Alat tukar termasuk fungsi asli uang.", "Salah. Alat pembayaran termasuk fungsi turunan uang.", "Benar. Penyimpan nilai termasuk fungsi asli uang."], "explain": "Fungsi asli uang: alat tukar, satuan hitung, penyimpan nilai. Fungsi turunan uang antara lain alat pembayaran, alat pemindah kekayaan, dan alat penunjuk harga."},
+      {"no": 28, "bab": 1, "type": "bs", "q": "Tentukan Benar atau Salah pernyataan-pernyataan berikut tentang Bank Umum, BPR, dan Pegadaian!", "statements": ["Bank Umum menghimpun dana dari masyarakat dalam bentuk simpanan.", "BPR boleh memberikan jasa lalu lintas pembayaran seperti kliring dan transfer antarbank.", "Pegadaian memberikan pinjaman dengan jaminan barang bergerak."], "answer": [true, false, true], "explains": ["Benar. Bank Umum menghimpun dana masyarakat dalam bentuk tabungan, deposito, dan giro.", "Salah. BPR tidak boleh memberikan jasa lalu lintas pembayaran giral seperti kliring.", "Benar. Pegadaian memberikan pinjaman dengan jaminan barang bergerak seperti emas."], "explain": "Bank Umum menghimpun dana dan menyalurkan kredit; BPR hanya melayani simpanan dan kredit tanpa lalu lintas pembayaran giral; Pegadaian memberi pinjaman dengan jaminan barang bergerak."},
+      {"no": 29, "bab": 1, "type": "bs", "q": "Tentukan Benar atau Salah pernyataan-pernyataan berikut tentang tugas Bank Indonesia!", "statements": ["Bank Indonesia menyalurkan kredit langsung kepada masyarakat.", "Bank Indonesia mencetak dan mengedarkan uang kartal.", "Bank Indonesia mengatur dan menjaga kelancaran sistem pembayaran."], "answer": [false, true, true], "explains": ["Salah. Bank Indonesia tidak menyalurkan kredit kepada masyarakat; penyaluran kredit adalah tugas Bank Umum.", "Benar. Bank Indonesia berhak mencetak dan mengedarkan uang kartal.", "Benar. Bank Indonesia mengatur dan menjaga kelancaran sistem pembayaran nasional."], "explain": "Tugas Bank Indonesia antara lain mencetak uang kartal, menetapkan kebijakan moneter, dan menjaga kelancaran sistem pembayaran."},
+      {"no": 30, "bab": 1, "type": "bs", "q": "Tentukan Benar atau Salah pernyataan-pernyataan berikut tentang Koperasi Simpan Pinjam (KSP)!", "statements": ["Koperasi Simpan Pinjam berasaskan kekeluargaan.", "Sisa Hasil Usaha (SHU) dibagikan sama rata kepada semua anggota tanpa melihat jasanya.", "Pinjaman KSP hanya diberikan kepada pengurus koperasi."], "answer": [true, false, false], "explains": ["Benar. Koperasi berasaskan kekeluargaan sesuai Undang-Undang Perkoperasian.", "Salah. SHU dibagikan kepada anggota berdasarkan jasanya, yaitu besar simpanan dan pinjamannya.", "Salah. Pinjaman KSP diberikan kepada anggota koperasi, bukan hanya kepada pengurus."], "explain": "KSP berasaskan kekeluargaan; pinjamannya untuk anggota, dan SHU dibagikan berdasarkan jasa anggota."},
+      {"no": 31, "bab": 3, "type": "mcma", "q": "Bacalah cerita berikut!\nDina membeli sepatu melalui aplikasi belanja daring. Sebelum membeli, ia membandingkan harga di tiga toko dan membaca ulasan pembeli. Ia memilih pembayaran COD dan menyimpan bukti pembayarannya.\nManakah pernyataan berikut yang tepat sesuai cerita di atas? (Pilih semua jawaban yang benar.)", "options": ["Membandingkan harga sebelum membeli adalah perilaku belanja yang bijak.", "Membaca ulasan pembeli membantu menilai kualitas barang.", "Pembayaran COD berarti barang dibayar setelah diterima.", "Bukti pembayaran tidak perlu disimpan setelah barang diterima.", "Membeli di toko pertama tanpa membandingkan harga adalah cara belanja yang paling hemat."], "answer": [0, 1, 2], "explain": "Membandingkan harga, membaca ulasan, dan memakai COD adalah perilaku belanja daring yang bijak; bukti pembayaran juga perlu disimpan. Membeli tanpa membandingkan harga justru berisiko lebih mahal."},
+      {"no": 32, "bab": 3, "type": "mcma", "q": "Manakah instrumen berikut yang termasuk e-wallet (dompet digital)? (Pilih semua jawaban yang benar.)", "options": ["Kartu kredit", "GoPay", "DANA", "OVO", "Cek"], "answer": [1, 2, 3], "explain": "GoPay, DANA, dan OVO adalah e-wallet di Indonesia. Kartu kredit dan cek bukan e-wallet."},
+      {"no": 33, "bab": 3, "type": "mcma", "q": "Manakah alasan berikut yang menjelaskan mengapa QRIS semakin populer dan diminati masyarakat? (Pilih semua jawaban yang benar.)", "options": ["Satu kode QR dapat dipakai untuk semua aplikasi pembayaran.", "QRIS memberikan uang tunai gratis kepada penggunanya.", "Transaksi menjadi lebih cepat dan praktis.", "Pengguna tidak perlu lagi membawa uang tunai dalam jumlah banyak.", "QRIS hanya dapat digunakan di satu bank tertentu."], "answer": [0, 2, 3], "explain": "QRIS populer karena satu kode QR berlaku untuk semua aplikasi pembayaran, transaksinya cepat dan praktis, serta mengurangi kebutuhan membawa uang tunai. QRIS tidak memberi uang gratis dan dapat dipakai di berbagai bank."},
+      {"no": 34, "bab": 4, "type": "mcma", "q": "Rani menerima uang saku Rp50.000,00 per minggu. Manakah bentuk penerapan literasi finansial yang baik bagi Rani? (Pilih semua jawaban yang benar.)", "options": ["Mencatat pemasukan dan pengeluaran setiap minggu.", "Menyisihkan sebagian uang saku untuk ditabung.", "Membeli barang yang tidak dibutuhkan karena sedang diskon.", "Memprioritaskan kebutuhan daripada keinginan.", "Meminjam uang teman untuk membeli gawai baru."], "answer": [0, 1, 3], "explain": "Mencatat keuangan, menabung, dan memprioritaskan kebutuhan adalah penerapan literasi finansial yang baik. Membeli barang tak dibutuhkan karena diskon dan berutang untuk gawai baru adalah perilaku boros."},
+      {"no": 35, "bab": 4, "type": "mcma", "q": "Budi mempunyai anggaran terbatas untuk satu bulan. Manakah keputusan berikut yang tepat bagi Budi? (Pilih semua jawaban yang benar.)", "options": ["Membeli semua barang yang diinginkan sekaligus.", "Memprioritaskan kebutuhan pokok.", "Menunda membeli barang yang tidak mendesak.", "Meminjam uang untuk memenuhi semua keinginan.", "Membandingkan harga sebelum membeli."], "answer": [1, 2, 4], "explain": "Dengan anggaran terbatas, keputusan yang tepat adalah memprioritaskan kebutuhan pokok, menunda pembelian yang tidak mendesak, dan membandingkan harga. Membeli semua keinginan sekaligus dan berutang justru memperburuk keuangan."},
+      {"no": 36, "bab": 1, "type": "uraian", "q": "Jelaskan pengertian uang penuh (full bodied money) dan uang tanda (token money) beserta contohnya masing-masing!", "model": "Uang penuh (full bodied money) adalah uang yang nilai intrinsiknya (nilai bahan pembuatnya) sama dengan nilai nominalnya, contohnya uang logam emas dan perak pada masa lalu. Uang tanda (token money) adalah uang yang nilai intrinsiknya lebih kecil daripada nilai nominalnya, contohnya uang kertas Rp100.000,00 dan uang logam Rp1.000,00 yang beredar saat ini.", "rubrik": "Skor 3: kedua pengertian benar dan contohnya tepat. Skor 2: satu pengertian benar dengan contoh tepat, atau kedua pengertian benar tanpa contoh. Skor 1: hanya satu pengertian benar. Skor 0: semua salah atau kosong.", "explain": "Uang penuh nilai bahannya sama dengan nilai nominalnya; uang tanda nilai bahannya lebih kecil daripada nilai nominalnya."},
+      {"no": 37, "bab": 1, "type": "uraian", "q": "Sebutkan 5 perbedaan mendasar antara Lembaga Keuangan Bank dan Lembaga Keuangan Bukan Bank (LKNB) beserta contoh lembaganya!", "model": "(1) Bank menghimpun dana masyarakat dalam bentuk simpanan, LKNB tidak menghimpun dana dalam bentuk simpanan. (2) Bank memberikan jasa lalu lintas pembayaran giral (cek, kliring), LKNB tidak. (3) Bank menyalurkan dana dalam bentuk kredit, LKNB menyalurkan dalam bentuk pinjaman atau pembiayaan. (4) Contoh bank: Bank Umum, BPR, dan bank syariah; contoh LKNB: pegadaian, asuransi, koperasi simpan pinjam, dan perusahaan pembiayaan. (5) Bank diawasi Bank Indonesia dan OJK, LKNB diawasi OJK.", "rubrik": "Skor 3: lima perbedaan benar beserta contoh lembaganya. Skor 2: tiga sampai empat perbedaan benar. Skor 1: satu sampai dua perbedaan benar. Skor 0: semua salah atau kosong.", "explain": "Bank menghimpun simpanan dan memberikan jasa lalu lintas pembayaran giral; LKNB tidak menghimpun simpanan dan tidak memberikan jasa giral."},
+      {"no": 38, "bab": 2, "type": "uraian", "q": "Jelaskan pengertian masyarakat abad 21 dan uraikan ciri-ciri utamanya!", "model": "Masyarakat abad 21 adalah masyarakat yang kehidupan sosial, ekonomi, dan budayanya sangat dipengaruhi perkembangan ilmu pengetahuan, teknologi, dan informasi. Ciri-cirinya: (1) berbasis pengetahuan dan informasi; (2) terhubung melalui jaringan internet (masyarakat jaringan); (3) perubahan terjadi sangat cepat; (4) interaksi lintas daerah dan negara menjadi mudah; (5) membutuhkan kecakapan digital, berpikir kritis, dan sikap respect, educate, dan protect dalam bermedia.", "rubrik": "Skor 3: pengertian benar dan minimal tiga ciri tepat. Skor 2: pengertian benar dan satu sampai dua ciri tepat. Skor 1: hanya pengertian benar atau hanya ciri yang benar. Skor 0: semua salah atau kosong.", "explain": "Masyarakat abad 21 adalah masyarakat berbasis pengetahuan dan teknologi informasi dengan ciri utama: masyarakat jaringan, perubahan cepat, dan interaksi global."},
+      {"no": 39, "bab": 3, "type": "uraian", "q": "Jelaskan 3 keuntungan utama dan 2 potensi risiko atau tantangan dari penggunaan pembayaran digital di masyarakat!", "model": "Keuntungan: (1) praktis dan cepat, tidak perlu membawa uang tunai; (2) transaksi tercatat otomatis sehingga mudah dilacak; (3) dapat dilakukan kapan saja dan di mana saja. Risiko: (1) rawan penipuan seperti phishing dan pencurian data; (2) membuat pengguna boros karena pembayaran terasa mudah, serta terganggu bila jaringan atau sistem bermasalah.", "rubrik": "Skor 3: tiga keuntungan dan dua risiko benar. Skor 2: dua keuntungan dan satu risiko benar, atau sebaliknya. Skor 1: hanya satu keuntungan atau satu risiko benar. Skor 0: semua salah atau kosong.", "explain": "Pembayaran digital praktis, cepat, dan tercatat otomatis, tetapi rawan penipuan dan dapat memicu perilaku boros."},
+      {"no": 40, "bab": 4, "type": "uraian", "q": "Jelaskan konsep literasi finansial dan berikan contoh konkret penerapannya di lingkungan sekolah!", "model": "Literasi finansial adalah kemampuan memahami dan mengelola keuangan dengan bijak, misalnya membedakan kebutuhan dan keinginan, membuat anggaran, menabung, dan menghindari utang yang tidak perlu. Contoh di sekolah: mencatat uang saku setiap minggu, menabung di koperasi sekolah, membawa bekal dari rumah, dan tidak mudah tergiur belanja daring atau paylater.", "rubrik": "Skor 3: pengertian benar dan minimal dua contoh konkret di sekolah. Skor 2: pengertian benar dan satu contoh. Skor 1: hanya pengertian benar atau hanya contoh. Skor 0: semua salah atau kosong.", "explain": "Literasi finansial adalah kemampuan mengelola keuangan dengan bijak: membedakan kebutuhan dan keinginan, membuat anggaran, dan menabung."}
+    ];
+    var BAB_NAMES = {"1": "Bab 1 • Uang dan Lembaga Keuangan", "2": "Bab 2 • Masyarakat Abad 21", "3": "Bab 3 • Transaksi Ekonomi Digital", "4": "Bab 4 • Literasi Finansial"};
+    var TYPE_NAMES = {pg:"Pilihan Ganda",mcma:"Pilihan Ganda Kompleks",bs:"Benar / Salah",uraian:"Uraian"};
+    var TYPE_SCORE = {pg:1,mcma:2,bs:3,uraian:3};
+    var TOTAL_SKOR_MAKS = 65;
+    function byNo(n){ for(var i=0;i<QUESTIONS.length;i++){ if(QUESTIONS[i].no===n) return QUESTIONS[i]; } return null; }
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function nl2br(s){ return esc(s).replace(/\n/g,"<br>"); }
+    /* Penanda tebal/miring dari sumber diubah menjadi <b>/<i> SETELAH esc(),
+       jadi tidak ada tag mentah di dalam string soal. */
+    function fmt(s){ return esc(s).replace(/\[\[b\]\]/g,"<b>").replace(/\[\[\/b\]\]/g,"</b>").replace(/\[\[i\]\]/g,"<i>").replace(/\[\[\/i\]\]/g,"</i>"); }
+    function fmtBr(s){ return fmt(s).replace(/\n/g,"<br>"); }
+    function optText(q,op){ return q.optionsHtml ? op : esc(op); }
+    function norm(s){ return String(s==null?"":s).toLowerCase().trim().replace(/\s+/g," ").replace(/[.?!]+$/,""); }
+
+    /* =============== NAMA PEMILIK PAKET (gerbang akses) =============== */
+    var OWNER_KEY = "paket-asas-ips9-nama";
+    var ownerName = "";
+    try{ ownerName = String(sessionStorage.getItem(OWNER_KEY) || "").trim().replace(/\s+/g, " ").toUpperCase(); }catch(e){ ownerName = ""; }
+    function saveOwnerName(n){ ownerName = String(n == null ? "" : n).trim().replace(/\s+/g, " ").toUpperCase(); try{ sessionStorage.setItem(OWNER_KEY, ownerName); }catch(e){} }
+    function forceUpperInput(el){
+      if(!el) return;
+      var applyUpper = function(){
+        var v = el.value, u = String(v == null ? "" : v).toUpperCase();
+        if(v !== u){
+          var s = el.selectionStart, en = el.selectionEnd;
+          el.value = u;
+          try{ if(s != null && en != null) el.setSelectionRange(s, en); }catch(e){}
+        }
+      };
+      el.addEventListener("input", applyUpper);
+      el.addEventListener("change", applyUpper);
+      el.addEventListener("blur", applyUpper);
+    }
+    function refreshOwnerUI(){
+      var on = document.getElementById("owner-name"); if(on) on.textContent = ownerName || "—";
+      var hv = document.getElementById("hasil-nama-val"); if(hv) hv.textContent = ownerName || "—";
+      var rp = document.getElementById("ringkasan-print-nama"); if(rp) rp.textContent = "Nama: " + (ownerName || "—") + "  •  Paket ASAS IPS Kelas IX — Ringkasan Materi";
+    }
+    function isianBenar(q,val){ var v=norm(val); if(!v) return false; for(var i=0;i<q.accept.length;i++){ if(norm(q.accept[i])===v) return true; } return false; }
+    function sameSet(a,b){ if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length) return false; var x=a.slice().sort(), y=b.slice().sort(); for(var i=0;i<x.length;i++){ if(x[i]!==y[i]) return false; } return true; }
+    function isAnswered(q){
+      var a=sim.answers[q.no];
+      if(q.type==="pg") return typeof a==="number";
+      if(q.type==="mcma") return Array.isArray(a)&&a.length>0;
+      if(q.type==="bs") return Array.isArray(a)&&a.length===3&&a[0]!==null&&a[0]!==undefined&&a[1]!==null&&a[1]!==undefined&&a[2]!==null&&a[2]!==undefined;
+      if(q.type==="uraian") return typeof a==="string"&&a.trim()!=="";
+      if(q.type==="isian") return typeof a==="string"&&a.trim()!=="";
+      return a!==undefined&&a!==null&&String(a).trim()!=="";
+    }
+
+    /* =============== NAVIGASI =============== */
+    var VIEWS = ["home","ringkasan","kisi","latihan","simulasi","hasil"];
+    function showView(name){
+      for(var i=0;i<VIEWS.length;i++){
+        document.getElementById("view-"+VIEWS[i]).classList.toggle("active", VIEWS[i]===name);
+      }
+      var btns = document.querySelectorAll(".navbtn");
+      for(var j=0;j<btns.length;j++){ btns[j].classList.toggle("active", btns[j].getAttribute("data-nav")===name); }
+      window.scrollTo(0,0);
+    }
+    var navBtns = document.querySelectorAll("[data-nav]");
+    for(var nb=0; nb<navBtns.length; nb++){ navBtns[nb].addEventListener("click", function(){ showView(this.getAttribute("data-nav")); }); }
+    var goBtns = document.querySelectorAll("[data-go]");
+    for(var gb=0; gb<goBtns.length; gb++){ goBtns[gb].addEventListener("click", function(){ showView(this.getAttribute("data-go")); }); }
+    function printWithMode(mode){
+      if(typeof renderPrintAreas === "function"){ renderPrintAreas(); }
+      refreshOwnerUI();
+      document.body.setAttribute("data-print", mode);
+      setTimeout(function(){ window.print(); }, 60);
+    }
+    window.addEventListener("afterprint", function(){ document.body.removeAttribute("data-print"); });
+    document.getElementById("btn-print").addEventListener("click", function(){ printWithMode("ringkasan"); });
+
+    function renderPrintAreas(){
+      /* --- Lembar Soal (tanpa kunci & tanpa pembahasan) --- */
+      var sh = '<div class="p-head"><h1>Paket ASAS IPS Kelas IX — Latihan Soal</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Jumlah soal: 40 (PG No. 1–25 • Benar/Salah No. 26–30 • PG Kompleks No. 31–35 • Uraian No. 36–40) • Skor maksimal: 65</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>'
+        + '<div class="p-petunjuk"><b>Petunjuk:</b> Bacalah setiap soal dengan teliti. Untuk Pilihan Ganda, beri tanda silang (×) pada huruf jawaban yang paling tepat. Untuk Benar/Salah, lingkari B atau S pada tiap pernyataan. Untuk Pilihan Ganda Kompleks, beri tanda silang pada semua jawaban yang benar. Untuk Uraian, tulislah jawaban dengan lengkap pada ruang yang disediakan.</div>';
+      var lastBabS = 0;
+      var sortedS = QUESTIONS.slice().sort(function(a,b){ return a.no-b.no; });
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabS){ lastBabS=q.bab; sh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        sh += '<div class="pq">';
+        if(q.stimulus){ sh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        sh += '<span class="pq-no">'+q.no+'. </span><span style="font-weight:600">'+fmt(q.q)+'</span>';
+        if(q.type==="pg"){
+          sh += '<ul class="pq-opts">';
+          q.options.forEach(function(op,i){ sh += '<li><b>'+"ABCD"[i]+'.</b> '+optText(q,op)+'</li>'; });
+          sh += '</ul>';        } else if(q.type==="mcma"){
+          sh += '<ul class="pq-opts">';
+          q.options.forEach(function(op,i){ sh += '<li><b>'+"ABCDE"[i]+'.</b> '+optText(q,op)+'</li>'; });
+          sh += '</ul>';
+        } else if(q.type==="bs"){
+          q.statements.forEach(function(st,i){
+            sh += '<div style="margin:4px 0">'+(i+1)+'. '+fmt(st)+' &nbsp; ☐ Benar &nbsp; ☐ Salah</div>';
+          });
+        } else if(q.type==="isian"){
+          sh += '<div class="pq-blank"></div>';
+        } else {
+          sh += '<div class="pq-lines"><i></i><i></i><i></i><i></i><i></i></div>';
+        }
+        sh += '</div>';
+      });
+      sh += '<p style="text-align:center;font-weight:700;margin-top:20px">— Selamat mengerjakan, semoga berhasil! —</p>';
+      document.getElementById("print-soal").innerHTML = sh;
+
+      /* --- Kunci & Pembahasan (untuk guru / orang tua) --- */
+      var kh = '<div class="p-head"><h1>Paket ASAS IPS Kelas IX — Kunci &amp; Pembahasan</h1>'
+        + '<p>Semester 1 (Ganjil) • Kurikulum Merdeka • Tahun Ajaran 2026/2027</p>'
+        + '<p>Pegangan guru / orang tua — kunci jawaban dan pembahasan 40 soal latihan</p></div>'
+        + '<div class="p-ident"><span>Nama: '+esc(ownerName)+'</span><span>Kelas: </span><span>Tanggal: </span></div>';
+      var lastBabK = 0;
+      sortedS.forEach(function(q){
+        if(q.bab!==lastBabK){ lastBabK=q.bab; kh += '<div class="p-bab">'+esc(BAB_NAMES[q.bab])+'</div>'; }
+        kh += '<div class="pk-item"><h4>No. '+q.no+' • '+TYPE_NAMES[q.type]+' • Skor '+TYPE_SCORE[q.type]+'</h4>';
+        if(q.stimulus){ kh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="pq-stim">'+fmtBr(q.stimulus)+'</div>'; }
+        kh += '<div style="font-weight:600">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+"ABCD"[q.answer]+'. '+optText(q,q.options[q.answer])+'</div>';        } else if(q.type==="mcma"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+q.answer.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ")+' (2 poin bila semua pilihan benar)</div>';
+        } else if(q.type==="bs"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+q.answer.map(function(v,i){ return (i+1)+". "+(v?"Benar":"Salah"); }).join("; ")+' (1 poin per pernyataan benar)</div>';
+          q.explains.forEach(function(ex,i){
+            kh += '<p class="pk-exp"><b>Pernyataan '+(i+1)+':</b> '+fmt(ex)+'</p>';
+          });
+        } else if(q.type==="isian"){
+          kh += '<div class="pk-ans">Kunci Jawaban: '+fmt(q.model)+'</div>';
+        } else {
+          kh += '<div class="pk-ans">Jawaban Model:</div><div class="pk-model">'+fmt(q.model)+'</div>'
+            + '<p class="pk-exp"><b>Aturan Skor:</b> '+fmt(q.rubrik||"")+'</p>';
+        }
+        kh += '<p class="pk-exp"><b>Pembahasan:</b> '+fmt(q.explain)+'</p></div>';
+      });
+      document.getElementById("print-kunci").innerHTML = kh;
+    }
+    renderPrintAreas();
+
+    /* =============== GERBANG NAMA TERVERIFIKASI =============== */
+    function isBackendReady(){ return !!(APPS_SCRIPT_URL && String(APPS_SCRIPT_URL).trim() !== ""); }
+    function normalizeName(s){ return String(s == null ? "" : s).toLowerCase().trim().replace(/\s+/g, " "); }
+    function showGateError(msg){
+      var err = document.getElementById("gate-error");
+      err.textContent = msg; err.classList.add("show");
+    }
+    function hideGateError(){ document.getElementById("gate-error").classList.remove("show"); }
+    function refreshGateSystemMsg(){
+      var el = document.getElementById("gate-system-msg");
+      var btn = document.getElementById("btn-buka-paket");
+      if(!isBackendReady()){
+        el.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        el.classList.add("show");
+        if(btn){ btn.disabled = true; }
+      } else {
+        el.textContent = ""; el.classList.remove("show");
+        if(btn){ btn.disabled = false; }
+      }
+    }
+    function unlockPackage(){
+      document.getElementById("gate").classList.add("hidden");
+      document.body.classList.remove("locked");
+      document.getElementById("owner-bar").classList.remove("hidden");
+      refreshOwnerUI();
+      renderPrintAreas();
+    }
+    function lockPackage(){
+      var inp = document.getElementById("gate-nama");
+      inp.value = ownerName || "";
+      hideGateError();
+      refreshGateSystemMsg();
+      document.getElementById("gate").classList.remove("hidden");
+      document.body.classList.add("locked");
+      setTimeout(function(){ inp.focus(); inp.select(); }, 60);
+      window.scrollTo(0,0);
+    }
+    document.getElementById("gate-form").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var raw = document.getElementById("gate-nama").value;
+      var displayName = String(raw || "").trim().replace(/\s+/g, " ").toUpperCase();
+      document.getElementById("gate-nama").value = displayName;
+      if(!isBackendReady()){
+        showGateError("Sistem pemeriksaan nama belum dipasang. Hubungi penjual.");
+        var sm = document.getElementById("gate-system-msg");
+        sm.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual."; sm.classList.add("show");
+        return;
+      }
+      if(!displayName){
+        showGateError("Nama lengkap wajib diisi.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      if(displayName.length < 3){
+        showGateError("Nama lengkap minimal 3 huruf.");
+        document.getElementById("gate-nama").focus();
+        return;
+      }
+      hideGateError();
+      var btn = document.getElementById("btn-buka-paket");
+      var labelAsli = btn.textContent;
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa nama…";
+      var namaNorm = normalizeName(displayName);
+      var url = APPS_SCRIPT_URL + "?action=check&nama=" + encodeURIComponent(namaNorm) + "&mapel=" + encodeURIComponent(MAPEL_ID);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = labelAsli;
+          if(data && data.allowed){
+            saveOwnerName(displayName);
+            unlockPackage();
+          } else {
+            showGateError("Nama belum terdaftar. Silakan hubungi penjual.");
+            document.getElementById("gate-nama").focus();
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = labelAsli;
+          showGateError("Tidak bisa memeriksa nama. Periksa internet Anda lalu coba lagi.");
+        });
+    });
+    forceUpperInput(document.getElementById("gate-nama"));
+    forceUpperInput(document.getElementById("admin-new-nama"));
+    forceUpperInput(document.getElementById("admin-new-ket"));
+    forceUpperInput(document.getElementById("sim-nama"));
+    document.getElementById("gate-nama").addEventListener("input", function(){
+      hideGateError();
+    });
+    document.getElementById("btn-ganti-nama").addEventListener("click", lockPackage);
+    refreshGateSystemMsg();
+    if(isBackendReady() && ownerName && ownerName.length >= 3){ unlockPackage(); } else { refreshOwnerUI(); if(!isBackendReady()){ refreshGateSystemMsg(); } }
+
+    /* =============== PANEL ADMIN =============== */
+    var adminPin = "";
+    function setAdminMsg(id, msg, kind){
+      var el = document.getElementById(id);
+      if(!el) return;
+      if(!msg){ el.textContent = ""; el.className = "admin-msg"; return; }
+      el.textContent = msg; el.className = "admin-msg show " + (kind || "info");
+    }
+    function renderAdminList(rows){
+      var host = document.getElementById("admin-list");
+      if(!rows || rows.length === 0){
+        host.innerHTML = '<div class="admin-empty">Belum ada nama pembeli terdaftar.</div>';
+        return;
+      }
+      var html = "";
+      rows.forEach(function(r){
+        var meta = [];
+        if(r.mapel) meta.push("Mapel: " + (r.mapel === "semua" ? "Semua Mapel" : (r.mapel === MAPEL_ID ? MAPEL_LABEL : esc(r.mapel))));
+        if(r.tanggal) meta.push(esc(r.tanggal));
+        if(r.ket) meta.push(esc(r.ket));
+        html += '<div class="admin-row"><div class="info"><b>' + esc(String(r.nama || "").toUpperCase()) + '</b>'
+          + (meta.length ? '<span>' + meta.join(" • ") + '</span>' : '')
+          + '</div><button type="button" class="btn-hapus" data-admin-remove="' + esc(String(r.row)) + '">Hapus</button></div>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-admin-remove]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var row = b.getAttribute("data-admin-remove");
+          removeBuyer(row, b);
+        });
+      });
+    }
+    function loadAdminList(){
+      if(!isBackendReady()){ setAdminMsg("admin-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return Promise.resolve(); }
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(adminPin);
+      return fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(!data || !data.ok){ throw new Error("pin"); }
+          renderAdminList(data.rows || []);
+        });
+    }
+    function postAdmin(payload){
+      return fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json(); });
+    }
+    function addBuyer(){
+      var namaEl = document.getElementById("admin-new-nama");
+      var ketEl = document.getElementById("admin-new-ket");
+      var mapelEl = document.getElementById("admin-new-mapel");
+      var nama = namaEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      var ket = ketEl.value.trim().replace(/\s+/g, " ").toUpperCase();
+      namaEl.value = nama; ketEl.value = ket;
+      var mapel = mapelEl ? mapelEl.value : MAPEL_ID;
+      if(!nama){ setAdminMsg("admin-msg", "Nama pembeli baru wajib diisi.", "err"); namaEl.focus(); return; }
+      var btn = document.getElementById("btn-admin-add");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan…";
+      postAdmin({ action: "add", pin: adminPin, nama: nama, ket: ket, mapel: mapel })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil ditambahkan.", "ok");
+            namaEl.value = ""; ketEl.value = "";
+            if(mapelEl) mapelEl.value = MAPEL_ID;
+            return loadAdminList();
+          } else {
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menambahkan nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "＋ Tambah";
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function removeBuyer(row, btnEl){
+      if(btnEl){ btnEl.disabled = true; btnEl.textContent = "…"; }
+      postAdmin({ action: "remove", pin: adminPin, row: isNaN(+row) ? row : +row })
+        .then(function(data){
+          if(data && data.ok){
+            setAdminMsg("admin-msg", "Nama berhasil dihapus.", "ok");
+            return loadAdminList();
+          } else {
+            if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+            setAdminMsg("admin-msg", (data && data.error) ? data.error : "Gagal menghapus nama. Coba lagi.", "err");
+          }
+        })
+        .catch(function(){
+          if(btnEl){ btnEl.disabled = false; btnEl.textContent = "Hapus"; }
+          setAdminMsg("admin-msg", "Tidak bisa menghubungi server. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    }
+    function openAdmin(){
+      var modal = document.getElementById("modal-admin");
+      modal.classList.add("show");
+      setAdminMsg("admin-login-msg", "", "");
+      setAdminMsg("admin-msg", "", "");
+      var sys = document.getElementById("admin-system-msg");
+      if(!isBackendReady()){
+        sys.textContent = "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.";
+        sys.className = "admin-msg show err";
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        return;
+      }
+      sys.textContent = ""; sys.className = "admin-msg";
+      if(adminPin){
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-content").classList.remove("hidden");
+        loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+      } else {
+        document.getElementById("admin-login").classList.remove("hidden");
+        document.getElementById("admin-content").classList.add("hidden");
+        setTimeout(function(){ document.getElementById("admin-pin").focus(); }, 60);
+      }
+    }
+    function closeAdmin(){ document.getElementById("modal-admin").classList.remove("show"); }
+    document.getElementById("btn-admin-open").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-open-gate").addEventListener("click", openAdmin);
+    document.getElementById("btn-admin-close").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-done").addEventListener("click", closeAdmin);
+    document.getElementById("btn-admin-login").addEventListener("click", function(){
+      var pin = document.getElementById("admin-pin").value;
+      if(!isBackendReady()){ setAdminMsg("admin-login-msg", "Sistem pemeriksaan nama belum dipasang. Hubungi penjual.", "err"); return; }
+      if(!pin){ setAdminMsg("admin-login-msg", "PIN wajib diisi.", "err"); return; }
+      var btn = document.getElementById("btn-admin-login");
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa…";
+      setAdminMsg("admin-login-msg", "", "");
+      var url = APPS_SCRIPT_URL + "?action=list&pin=" + encodeURIComponent(pin);
+      fetch(url, { method: "GET" })
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          btn.disabled = false; btn.textContent = "Masuk";
+          if(data && data.ok){
+            adminPin = pin;
+            document.getElementById("admin-pin").value = "";
+            document.getElementById("admin-login").classList.add("hidden");
+            document.getElementById("admin-content").classList.remove("hidden");
+            setAdminMsg("admin-msg", "", "");
+            renderAdminList(data.rows || []);
+          } else {
+            setAdminMsg("admin-login-msg", "PIN salah.", "err");
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "Masuk";
+          setAdminMsg("admin-login-msg", "Tidak bisa memeriksa PIN. Periksa internet Anda lalu coba lagi.", "err");
+        });
+    });
+    document.getElementById("admin-pin").addEventListener("keydown", function(ev){
+      if(ev.key === "Enter"){ ev.preventDefault(); document.getElementById("btn-admin-login").click(); }
+    });
+    document.getElementById("btn-admin-add").addEventListener("click", addBuyer);
+    document.getElementById("btn-admin-refresh").addEventListener("click", function(){
+      setAdminMsg("admin-msg", "", "");
+      loadAdminList().catch(function(){ setAdminMsg("admin-msg", "Tidak bisa memuat daftar. Periksa internet Anda lalu coba lagi.", "err"); });
+    });
+
+    var btnPS = document.getElementById("btn-print-soal");
+    if(btnPS){ btnPS.addEventListener("click", function(){ printWithMode("soal"); }); }
+    var btnPK = document.getElementById("btn-print-kunci");
+    if(btnPK){ btnPK.addEventListener("click", function(){ printWithMode("kunci"); }); }
+
+    function qHeadHtml(q){
+      return '<div class="qhead"><span class="qno">No. '+q.no+'</span>'
+        +'<span class="qtype '+q.type+'">'+TYPE_NAMES[q.type]+'</span>'
+        +'<span class="qtype">'+BAB_NAMES[q.bab]+'</span>'
+        +'<span class="qskor">Skor: '+TYPE_SCORE[q.type]+'</span></div>';
+    }
+
+    /* =============== LATIHAN SOAL =============== */
+    function renderLatihan(){
+      var host = document.getElementById("latihan-list");
+      var html = "", lastBab = 0;
+      var order = [];
+      QUESTIONS.forEach(function(q){ order.push(q); });
+      order.sort(function(a,b){ if(a.bab!==b.bab) return a.bab-b.bab; return a.no-b.no; });
+      order.forEach(function(q){
+        if(q.bab!==lastBab){ lastBab=q.bab; html += '<h3 style="margin:26px 0 4px;font-size:22px">'+BAB_NAMES[q.bab]+'</h3>'; }
+        html += '<div class="qcard" id="lat-'+q.no+'">'+qHeadHtml(q);
+        if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        html += '<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          html += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            html += '<button class="opt" data-lat-pg="'+q.no+'" data-idx="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+          });
+          html += '</div><div class="explain" id="lat-ex-'+q.no+'"></div>';        } else if(q.type==="mcma"){
+          html += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            html += '<button class="opt" data-lat-mcma="'+q.no+'" data-idx="'+i+'"><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+'</button>';
+          });
+          html += '</div><p style="color:var(--muted2);font-weight:600;margin:8px 0 0">Pilih semua jawaban yang benar, lalu tekan Periksa.</p>'
+            +'<div style="margin-top:10px"><button class="btn small" data-lat-mcma-check="'+q.no+'">✔ Periksa</button></div>'
+            +'<div class="explain" id="lat-ex-'+q.no+'"></div>';
+        } else if(q.type==="bs"){
+          html += '<div class="bs-wrap">';
+          q.statements.forEach(function(st,i){
+            html += '<div class="bs-row" data-bs-row="'+q.no+'-'+i+'"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+              +'<div class="bs-btns"><button class="opt bs-btn" data-lat-bs="'+q.no+'" data-idx="'+i+'" data-val="true">✔ Benar</button>'
+              +'<button class="opt bs-btn" data-lat-bs="'+q.no+'" data-idx="'+i+'" data-val="false">✖ Salah</button></div>'
+              +'<div class="explain bs-ex" id="lat-bs-ex-'+q.no+'-'+i+'"></div></div>';
+          });
+          html += '</div>';
+        } else if(q.type==="isian"){
+          html += '<div class="fillin"><input type="text" id="lat-in-'+q.no+'" placeholder="Tulis jawabanmu di sini…" autocomplete="off">'
+            +'<button class="btn small" data-lat-check="'+q.no+'">✔ Periksa</button></div>'
+            +'<div class="explain" id="lat-ex-'+q.no+'"></div>';
+        } else {
+          html += '<textarea class="essay" placeholder="Tulis jawabanmu di sini…"></textarea>'
+            +'<div style="margin-top:10px"><button class="btn small ghost" data-lat-model="'+q.no+'">👀 Lihat Contoh Jawaban</button></div>'
+            +'<div class="modelans" id="lat-model-'+q.no+'"><h4>Contoh Jawaban:</h4>'+fmtBr(q.model)
+            +'<h4 style="margin-top:10px">Aturan Skor:</h4>'+fmt(q.rubrik)
+            +'<h4 style="margin-top:10px">Pembahasan:</h4>'+fmt(q.explain)+'</div>';
+        }
+        html += '</div>';
+      });
+      host.innerHTML = html;
+
+      var pgBtns = host.querySelectorAll("[data-lat-pg]");
+      pgBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-pg"), idx = +btn.getAttribute("data-idx"), q = byNo(no);
+          var card = document.getElementById("lat-"+no);
+          var opts = card.querySelectorAll(".opt");
+          opts.forEach(function(o,i){ o.disabled = true; o.classList.toggle("benar", i===q.answer); o.classList.remove("sel"); });
+          if(idx!==q.answer){ btn.classList.add("salah"); }
+          var ex = document.getElementById("lat-ex-"+no);
+          ex.className = "explain show " + (idx===q.answer ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(idx===q.answer ? "🎉 Benar! Kerja bagus." : "Belum tepat. Jawaban yang benar: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      host.querySelectorAll("[data-lat-mcma]").forEach(function(btn){
+        btn.addEventListener("click", function(){ btn.classList.toggle("sel"); });
+      });
+      host.querySelectorAll("[data-lat-mcma-check]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-mcma-check"), q = byNo(no);
+          var card = document.getElementById("lat-"+no);
+          var picked = [];
+          card.querySelectorAll("[data-lat-mcma]").forEach(function(o){ if(o.classList.contains("sel")) picked.push(+o.getAttribute("data-idx")); });
+          var ok = sameSet(picked, q.answer);
+          card.querySelectorAll("[data-lat-mcma]").forEach(function(o){
+            var i = +o.getAttribute("data-idx");
+            o.disabled = true;
+            if(q.answer.indexOf(i)>=0) o.classList.add("benar");
+            else if(o.classList.contains("sel")) o.classList.add("salah");
+            o.classList.remove("sel");
+          });
+          btn.disabled = true;
+          var ex = document.getElementById("lat-ex-"+no);
+          ex.className = "explain show " + (ok ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(ok ? "🎉 Benar! Semua jawaban tepat." : "Belum tepat. Jawaban yang benar: "+q.answer.map(function(i){ return "ABCDE"[i]; }).join(", ")+".")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      host.querySelectorAll("[data-lat-bs]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-bs"), i = +btn.getAttribute("data-idx"), q = byNo(no);
+          var val = btn.getAttribute("data-val")==="true";
+          var card = document.getElementById("lat-"+no);
+          var row = card.querySelector('[data-bs-row="'+no+'-'+i+'"]');
+          row.querySelectorAll("[data-lat-bs]").forEach(function(o){ o.disabled = true; });
+          var benar = val===q.answer[i];
+          if(benar) btn.classList.add("benar"); else btn.classList.add("salah");
+          var ex = document.getElementById("lat-bs-ex-"+no+"-"+i);
+          ex.className = "explain bs-ex show " + (benar ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(benar ? "🎉 Benar!" : "Belum tepat. Jawaban yang benar: "+(q.answer[i]?"Benar":"Salah")+".")+'</span><br>'+fmt(q.explains[i]);
+        });
+      });
+      var chkBtns = host.querySelectorAll("[data-lat-check]");
+      chkBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-check"), q = byNo(no);
+          var val = document.getElementById("lat-in-"+no).value;
+          var ex = document.getElementById("lat-ex-"+no);
+          if(!norm(val)){ ex.className="explain show info"; ex.innerHTML='<span class="verdict">Isi dulu jawabanmu ya!</span>'; return; }
+          var ok = isianBenar(q,val);
+          ex.className = "explain show " + (ok ? "ok" : "no");
+          ex.innerHTML = '<span class="verdict">'+(ok ? "🎉 Benar! Hebat." : "Belum tepat. Jawaban yang benar: <b>"+fmt(q.model)+"</b>.")+'</span><br>'+fmt(q.explain);
+        });
+      });
+      var mdlBtns = host.querySelectorAll("[data-lat-model]");
+      mdlBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var no = +btn.getAttribute("data-lat-model");
+          var box = document.getElementById("lat-model-"+no);
+          var show = box.classList.toggle("show");
+          btn.textContent = show ? "🙈 Sembunyikan Contoh Jawaban" : "👀 Lihat Contoh Jawaban";
+        });
+      });
+    }
+    renderLatihan();
+
+    /* =============== KISI-KISI (sesuai berkas kisi-kisi ASAS) =============== */
+    var KISI = [{"bab": 1, "rows": [["Peserta didik dapat mengidentifikasi istilah sistem penukaran barang pada masa sebelum mengenal uang.", "PG", 1, 1], ["Peserta didik dapat menentukan jenis uang dari surat berharga yang diterbitkan bank umum.", "PG", 2, 1], ["Peserta didik dapat mengelompokkan cek ke dalam jenis uang yang tepat.", "PG", 3, 1], ["Peserta didik dapat menentukan upaya pencegahan peredaran uang palsu oleh Bank Indonesia.", "PG", 4, 1], ["Peserta didik dapat mengidentifikasi gambaran penerapan fungsi asli uang.", "PG", 5, 1], ["Peserta didik dapat menentukan jenis uang yang dipersiapkan untuk bertransaksi di pasar tradisional.", "PG", 6, 1], ["Peserta didik dapat mengidentifikasi opsi yang bukan merupakan syarat teknis uang.", "PG", 7, 1], ["Peserta didik dapat menentukan jenis-jenis uang berdasarkan bentuk fisiknya.", "PG", 8, 1], ["Peserta didik dapat menyebutkan nama mata uang resmi negara Thailand.", "PG", 9, 1], ["Peserta didik dapat menentukan istilah nilai yang tertera secara fisik pada uang.", "PG", 10, 1], ["Peserta didik dapat menentukan lembaga keuangan yang berhak mencetak dan mengedarkan uang kartal.", "PG", 11, 1], ["Peserta didik dapat mengidentifikasi istilah kenaikan harga barang/jasa secara umum dan terus-menerus.", "PG", 12, 1], ["Peserta didik dapat mengidentifikasi lembaga keuangan bukan bank dengan jaminan barang bergerak.", "PG", 13, 1], ["Peserta didik dapat menentukan simpanan yang penarikannya memakai ATM/buku tabungan sewaktu-waktu.", "PG", 14, 1], ["Peserta didik dapat menentukan jenis bank yang beroperasional dengan prinsip bagi hasil.", "PG", 15, 1], ["Peserta didik dapat menentukan kebenaran pernyataan tentang fungsi asli uang.", "B/S", 26, 3], ["Peserta didik dapat menentukan kebenaran pernyataan tentang fungsi asli dan turunan uang.", "B/S", 27, 3], ["Peserta didik dapat menentukan kebenaran pernyataan tentang Bank Umum, BPR, dan Pegadaian.", "B/S", 28, 3], ["Peserta didik dapat menentukan kebenaran pernyataan tentang tugas Bank Indonesia.", "B/S", 29, 3], ["Peserta didik dapat menentukan kebenaran pernyataan tentang KSP dan SHU.", "B/S", 30, 3], ["Peserta didik dapat menjelaskan pengertian uang penuh dan uang tanda beserta contohnya.", "URAIAN", 36, 3], ["Peserta didik dapat menyebutkan 5 perbedaan Bank dan LKNB beserta contoh lembaganya.", "URAIAN", 37, 3]]}, {"bab": 2, "rows": [["Peserta didik dapat menentukan prinsip interaksi digital untuk menjaga keamanan (protect).", "PG", 16, 1], ["Peserta didik dapat menentukan fondasi teknologi pendukung masyarakat jaringan.", "PG", 17, 1], ["Peserta didik dapat menjelaskan pengertian masyarakat abad 21 dan ciri-ciri utamanya.", "URAIAN", 38, 3]]}, {"bab": 3, "rows": [["Peserta didik dapat mengidentifikasi bentuk transaksi tanpa bertatap muka melalui aplikasi/web.", "PG", 18, 1], ["Peserta didik dapat memilih contoh instrumen e-wallet di Indonesia.", "PG", 19, 1], ["Peserta didik dapat menentukan istilah kode 6 digit rahasia yang diterima melalui SMS.", "PG", 20, 1], ["Peserta didik dapat memilih pernyataan yang tepat tentang belanja daring.", "MCMA", 31, 2], ["Peserta didik dapat memilih contoh-contoh instrumen yang termasuk e-wallet.", "MCMA", 32, 2], ["Peserta didik dapat menganalisis alasan penggunaan QRIS semakin populer.", "MCMA", 33, 2], ["Peserta didik dapat menjelaskan 3 keuntungan dan 2 risiko pembayaran digital.", "URAIAN", 39, 3]]}, {"bab": 4, "rows": [["Peserta didik dapat memilih contoh pengeluaran yang tergolong kebutuhan pelajar.", "PG", 21, 1], ["Peserta didik dapat menentukan fungsi uang dari perilaku menyisihkan uang untuk masa depan.", "PG", 22, 1], ["Peserta didik dapat menentukan nama kejahatan penipuan pencurian data pribadi atas nama pihak resmi.", "PG", 23, 1], ["Peserta didik dapat menganalisis dampak penggunaan fitur Paylater tanpa kontrol.", "PG", 24, 1], ["Peserta didik dapat menentukan perilaku yang menunjukkan manajemen keuangan bijak.", "PG", 25, 1], ["Peserta didik dapat memilih bentuk penerapan literasi finansial dalam mengelola uang saku.", "MCMA", 34, 2], ["Peserta didik dapat memilih keputusan yang tepat dengan anggaran terbatas.", "MCMA", 35, 2], ["Peserta didik dapat menjelaskan konsep literasi finansial dan contoh penerapannya di sekolah.", "URAIAN", 40, 3]]}];
+    function renderKisi(){
+      var html = '<table class="kisi"><thead><tr><th>Bab</th><th>Uraian Materi</th><th>Bentuk Soal</th><th>No. Soal</th><th>Skor</th></tr></thead><tbody>';
+      KISI.forEach(function(g){
+        html += '<tr class="kisi-bab"><td colspan="5">'+esc(BAB_NAMES[g.bab])+'</td></tr>';
+        g.rows.forEach(function(r){
+          html += '<tr><td data-l="Bab">'+esc(BAB_NAMES[g.bab].split("•")[1].trim())+'</td>'
+            + '<td data-l="Uraian Materi">'+esc(r[0])+'</td>'
+            + '<td class="c" data-l="Bentuk Soal">'+esc(r[1])+'</td>'
+            + '<td class="c" data-l="No. Soal">'+r[2]+'</td>'
+            + '<td class="c" data-l="Skor">'+r[3]+'</td></tr>';
+        });
+      });
+      html += '<tr class="kisi-total"><td colspan="2">Total Skor: PG 25 × 1 + B/S 5 × 3 + MCMA 5 × 2 + Uraian 5 × 3</td><td class="c" colspan="2">40 soal</td><td class="c">65</td></tr>';
+      html += '</tbody></table>';
+      document.getElementById("kisi-table").innerHTML = html;
+    }
+    renderKisi();
+
+    /* =============== SIMULASI ASAS =============== */
+    var sim = { aktif:false, idx:0, answers:{}, flags:{}, sisa:90*60, timerId:null, selesai:false, selfScore:{} };
+    var simIdent = { nama:"", kelas:"", sekolah:"" };
+
+    function renderPalette(){
+      var host = document.getElementById("sim-palette");
+      var html = "";
+      QUESTIONS.forEach(function(q,i){
+        var cls = "pal";
+        if(isAnswered(q)) cls += " terjawab";
+        if(sim.flags[q.no]) cls += " ragu";
+        if(i===sim.idx) cls += " kini";
+        html += '<button class="'+cls+'" data-pal="'+i+'">'+q.no+'</button>';
+      });
+      host.innerHTML = html;
+      host.querySelectorAll("[data-pal]").forEach(function(b){
+        b.addEventListener("click", function(){ sim.idx = +b.getAttribute("data-pal"); renderSimQuestion(); });
+      });
+      var terjawab = 0;
+      QUESTIONS.forEach(function(q){ if(isAnswered(q)) terjawab++; });
+      document.getElementById("sim-answered").textContent = terjawab;
+      document.getElementById("sim-prog-bar").style.width = (terjawab/QUESTIONS.length*100)+"%";
+    }
+
+    function renderSimQuestion(){
+      var q = QUESTIONS[sim.idx];
+      document.getElementById("sim-prog-text").textContent = "Soal "+(sim.idx+1)+" dari "+QUESTIONS.length;
+      var host = document.getElementById("sim-question");
+      var html = '<div class="qcard">'+qHeadHtml(q);
+      if(q.stimulus){ html += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+      html += '<div class="qtext">'+fmt(q.q)+'</div>';
+      if(q.type==="pg"){
+        html += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          var sel = sim.answers[q.no]===i ? " sel" : "";
+          html += '<button class="opt'+sel+'" data-sim-pg="'+i+'"><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+'</button>';
+        });
+        html += '</div>';      } else if(q.type==="mcma"){
+        if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[];
+        html += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          var sel = sim.answers[q.no].indexOf(i)>=0 ? " sel" : "";
+          html += '<button class="opt'+sel+'" data-sim-mcma="'+i+'"><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+'</button>';
+        });
+        html += '</div><p style="color:var(--muted2);font-weight:600;margin:8px 0 0">Pilih semua jawaban yang benar (bisa lebih dari satu).</p>';
+      } else if(q.type==="bs"){
+        if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[null,null,null];
+        html += '<div class="bs-wrap">';
+        q.statements.forEach(function(st,i){
+          var a = sim.answers[q.no][i];
+          html += '<div class="bs-row" data-bs-row="'+q.no+'-'+i+'"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+            +'<div class="bs-btns"><button class="opt bs-btn'+(a===true?" sel":"")+'" data-sim-bs="'+i+'" data-val="true">✔ Benar</button>'
+            +'<button class="opt bs-btn'+(a===false?" sel":"")+'" data-sim-bs="'+i+'" data-val="false">✖ Salah</button></div></div>';
+        });
+        html += '</div>';
+      } else if(q.type==="isian"){
+        html += '<div class="fillin"><input type="text" id="sim-in" placeholder="Tulis jawabanmu di sini…" autocomplete="off" value="'+esc(sim.answers[q.no]||"")+'"></div>';
+      } else {
+        html += '<textarea class="essay" id="sim-in" placeholder="Tulis jawabanmu dengan lengkap di sini…">'+esc(sim.answers[q.no]||"")+'</textarea>';
+      }
+      html += '</div>';
+      host.innerHTML = html;
+
+      host.querySelectorAll("[data-sim-pg]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sim.answers[q.no] = +b.getAttribute("data-sim-pg");
+          renderSimQuestion();
+        });
+      });
+      host.querySelectorAll("[data-sim-mcma]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-sim-mcma");
+          if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[];
+          var pos = sim.answers[q.no].indexOf(i);
+          if(pos>=0) sim.answers[q.no].splice(pos,1); else sim.answers[q.no].push(i);
+          renderSimQuestion();
+        });
+      });
+      host.querySelectorAll("[data-sim-bs]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-sim-bs");
+          var val = b.getAttribute("data-val")==="true";
+          if(!Array.isArray(sim.answers[q.no])) sim.answers[q.no]=[null,null,null];
+          sim.answers[q.no][i]=val;
+          renderSimQuestion();
+        });
+      });
+      var inp = document.getElementById("sim-in");
+      if(inp){
+        inp.addEventListener("input", function(){ sim.answers[q.no] = inp.value; renderPaletteSoft(); });
+      }
+      var flagBtn = document.getElementById("btn-flag");
+      flagBtn.classList.toggle("ragu-on", !!sim.flags[q.no]);
+      flagBtn.textContent = sim.flags[q.no] ? "🚩 Ragu-ragu (Aktif)" : "🚩 Ragu-ragu";
+      document.getElementById("btn-prev").disabled = sim.idx===0;
+      document.getElementById("btn-next").disabled = sim.idx===QUESTIONS.length-1;
+      renderPalette();
+    }
+    function renderPaletteSoft(){ renderPalette(); }
+
+    function fmtTime(s){ var m=Math.floor(s/60), d=s%60; return (m<10?"0":"")+m+":"+(d<10?"0":"")+d; }
+    function tickTimer(){
+      sim.sisa--;
+      var el = document.getElementById("sim-timer");
+      el.textContent = "⏱️ " + fmtTime(Math.max(sim.sisa,0));
+      el.classList.toggle("kritis", sim.sisa<=300);
+      if(sim.sisa<=0){ finishSim(true); }
+    }
+    function startSim(){
+      var nmEl = document.getElementById("sim-nama");
+      if(nmEl && !nmEl.value.trim()){ nmEl.value = ownerName || ""; }
+      simIdent = {
+        nama: (nmEl ? nmEl.value : "").trim().replace(/\s+/g, " ").toUpperCase() || ownerName || "",
+        kelas: (document.getElementById("sim-kelas").value || "").trim(),
+        sekolah: (document.getElementById("sim-sekolah").value || "").trim()
+      };
+      sim.aktif = true; sim.selesai = false; sim.idx = 0; sim.answers = {}; sim.flags = {}; sim.selfScore = {}; sim.sisa = 90*60;
+      document.getElementById("sim-start").classList.add("hidden");
+      document.getElementById("sim-quiz").classList.remove("hidden");
+      document.getElementById("sim-timer").textContent = "⏱️ 90:00";
+      document.getElementById("sim-timer").classList.remove("kritis");
+      if(sim.timerId) clearInterval(sim.timerId);
+      sim.timerId = setInterval(tickTimer, 1000);
+      renderSimQuestion();
+      window.scrollTo(0,0);
+    }
+    document.getElementById("btn-start-sim").addEventListener("click", startSim);
+    document.getElementById("btn-prev").addEventListener("click", function(){ if(sim.idx>0){ sim.idx--; renderSimQuestion(); } });
+    document.getElementById("btn-next").addEventListener("click", function(){ if(sim.idx<QUESTIONS.length-1){ sim.idx++; renderSimQuestion(); } });
+    document.getElementById("btn-flag").addEventListener("click", function(){
+      var q = QUESTIONS[sim.idx]; sim.flags[q.no] = !sim.flags[q.no]; renderSimQuestion();
+    });
+    function askFinish(){
+      var terjawab=0, ragu=0;
+      QUESTIONS.forEach(function(q){
+        if(isAnswered(q)) terjawab++;
+        if(sim.flags[q.no]) ragu++;
+      });
+      document.getElementById("modal-finish-text").innerHTML =
+        "Kamu sudah menjawab <b>"+terjawab+"</b> dari "+QUESTIONS.length+" soal. Belum dijawab: <b>"+(QUESTIONS.length-terjawab)+"</b> soal. Ditandai ragu-ragu: <b>"+ragu+"</b> soal.<br><br>Setelah selesai, kamu tidak dapat mengubah jawaban PG, Benar/Salah, dan PG Kompleks. Soal uraian akan kamu nilai sendiri di layar hasil.";
+      document.getElementById("modal-finish").classList.add("show");
+    }
+    document.getElementById("btn-finish-top").addEventListener("click", askFinish);
+    document.getElementById("btn-modal-back").addEventListener("click", function(){ document.getElementById("modal-finish").classList.remove("show"); });
+    document.getElementById("btn-modal-yes").addEventListener("click", function(){
+      document.getElementById("modal-finish").classList.remove("show"); finishSim(false);
+    });
+
+    function hitungSkor(){
+      var pg=0, bs=0, mcma=0, uraian=0;
+      QUESTIONS.forEach(function(q){
+        if(q.type==="pg"){ if(sim.answers[q.no]===q.answer) pg += 1; }
+        else if(q.type==="bs"){ var a=sim.answers[q.no]; if(Array.isArray(a)){ a.forEach(function(v,i){ if(v===q.answer[i]) bs += 1; }); } }
+        else if(q.type==="mcma"){ if(sameSet(sim.answers[q.no], q.answer)) mcma += 2; }
+        else { uraian += (sim.selfScore[q.no]||0); }
+      });
+      return {pg:pg, bs:bs, mcma:mcma, uraian:uraian, total:pg+bs+mcma+uraian};
+    }
+    function updateHasil(){
+      var s = hitungSkor();
+      var nilai = Math.round(s.total/TOTAL_SKOR_MAKS*100);
+      document.getElementById("skor-pg").textContent = s.pg;
+      document.getElementById("skor-bs").textContent = s.bs;
+      document.getElementById("skor-mcma").textContent = s.mcma;
+      document.getElementById("skor-uraian").textContent = s.uraian;
+      document.getElementById("hasil-total").textContent = s.total;
+      document.getElementById("hasil-nilai").textContent = nilai;
+      var predikat, pesan;
+      if(nilai>=90){ predikat="🌟 Sangat Baik — Luar Biasa!"; }
+      else if(nilai>=75){ predikat="👍 Baik — Hebat!"; }
+      else if(nilai>=60){ predikat="🙂 Cukup — Terus Berlatih!"; }
+      else { predikat="💪 Perlu Berlatih Lagi — Kamu Pasti Bisa!"; }
+      document.getElementById("hasil-predikat").textContent = predikat;
+      var rp1=document.getElementById("rekap-pg"); if(rp1) rp1.textContent = s.pg;
+      var rp2=document.getElementById("rekap-bs"); if(rp2) rp2.textContent = s.bs;
+      var rp3=document.getElementById("rekap-mcma"); if(rp3) rp3.textContent = s.mcma;
+      var rp4=document.getElementById("rekap-uraian"); if(rp4) rp4.textContent = s.uraian;
+      var rp5=document.getElementById("rekap-total"); if(rp5) rp5.textContent = s.total;
+      var rp6=document.getElementById("rekap-nilai"); if(rp6) rp6.textContent = nilai;
+    }
+    function finishSim(karenaWaktu){
+      if(sim.selesai) return;
+      sim.selesai = true; sim.aktif = false;
+      if(sim.timerId) clearInterval(sim.timerId);
+      document.getElementById("sim-quiz").classList.add("hidden");
+      document.getElementById("sim-start").classList.remove("hidden");
+      renderHasil(karenaWaktu);
+      showView("hasil");
+    }
+    function renderHasil(karenaWaktu){
+      var hn = document.getElementById("hasil-nama");
+      if(hn){ hn.innerHTML = "👤 Nama: <b>"+esc(simIdent.nama || ownerName || "—")+"</b> • Kelas: <b>"+esc(simIdent.kelas || "—")+"</b> • Sekolah: <b>"+esc(simIdent.sekolah || "—")+"</b>"; }
+      /* --- Penilaian uraian oleh siswa --- */
+      var uh = "";
+      if(karenaWaktu){ uh += '<div class="disclaimer" style="margin:0 0 14px">⏰ Waktu habis! Simulasi otomatis diselesaikan.</div>'; }
+      uh += '<div class="qcard"><h3 style="margin-top:0">✍️ Nilai Sendiri Soal Uraianmu</h3>'
+        +'<p style="margin:0 0 6px">Bandingkan jawabanmu dengan <b>jawaban model</b>, lalu pilih skor untuk tiap soal uraian sesuai aturan skor:</p>'
+        +'<ul style="margin:0;padding-left:22px"><li><b>Skor 3</b> = jawaban lengkap dan tepat.</li><li><b>Skor 2</b> = jawaban benar tetapi kurang lengkap.</li><li><b>Skor 1</b> = jawaban hanya benar sebagian.</li><li><b>Skor 0</b> = jawaban salah atau kosong.</li></ul>'
+        +'<p style="margin:6px 0 0">Jujur ya saat menilai, supaya hasil belajarmu benar-benar terlihat!</p></div>';
+      QUESTIONS.forEach(function(q){
+        if(q.type!=="uraian") return;
+        var jawab = sim.answers[q.no];
+        uh += '<div class="qcard">'+qHeadHtml(q)
+          +'<div class="qtext">'+fmt(q.q)+'</div>'
+          +'<div style="font-weight:800;margin-top:8px">Jawabanmu:</div>'
+          +'<div class="jawaban-siswa">'+(jawab && String(jawab).trim() ? esc(jawab) : "(tidak dijawab)")+'</div>'
+          +'<div class="modelans show"><h4>Jawaban Model:</h4>'+fmtBr(q.model)
+          +'<h4 style="margin-top:10px">Aturan Skor:</h4>'+fmt(q.rubrik)+'</div>'
+          +'<div class="selfscore"><span style="font-weight:800">Skor saya:</span>';
+        for(var s=0;s<=3;s++){ uh += '<button class="ss'+((sim.selfScore[q.no]||0)===s?" pick":"")+'" data-ss="'+q.no+'" data-val="'+s+'">'+s+'</button>'; }
+        uh += '</div></div>';
+      });
+      document.getElementById("uraian-self").innerHTML = uh;
+      document.querySelectorAll("[data-ss]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sim.selfScore[+b.getAttribute("data-ss")] = +b.getAttribute("data-val");
+          var grup = b.parentElement.querySelectorAll(".ss");
+          grup.forEach(function(x){ x.classList.toggle("pick", x===b); });
+          updateHasil();
+        });
+      });
+
+      /* --- Pembahasan semua soal --- */
+      var rh = "";
+      QUESTIONS.forEach(function(q){
+        rh += '<div class="qcard">'+qHeadHtml(q);
+        if(q.stimulus){ rh += (q.stimulus.indexOf("<div")===0) ? q.stimulus : '<div class="stimulus">'+fmtBr(q.stimulus)+'</div>'; }
+        rh += '<div class="qtext">'+fmt(q.q)+'</div>';
+        if(q.type==="pg"){
+          var pilih = sim.answers[q.no];
+          rh += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            var cls = "opt";
+            if(i===q.answer) cls += " benar";
+            else if(pilih===i) cls += " salah";
+            rh += '<button class="'+cls+'" disabled><span class="huruf">'+"ABCD"[i]+'</span>'+optText(q,op)+(pilih===i ? ' <b>(jawabanmu)</b>' : '')+'</button>';
+          });
+          rh += '</div>';
+          var ok = pilih===q.answer;
+          rh += '<div class="explain show '+(ok?"ok":"no")+'"><span class="verdict">'+(ok?"🎉 Benar!":"Jawabanmu belum tepat. Kunci jawaban: "+"ABCD"[q.answer]+".")+'</span><br>'+fmt(q.explain)+'</div>';        } else if(q.type==="mcma"){
+          var pick = sim.answers[q.no]||[];
+          rh += '<div class="opts">';
+          q.options.forEach(function(op,i){
+            var cls = "opt";
+            if(q.answer.indexOf(i)>=0) cls += " benar";
+            else if(pick.indexOf(i)>=0) cls += " salah";
+            rh += '<button class="'+cls+'" disabled><span class="huruf">'+"ABCDE"[i]+'</span>'+optText(q,op)+(pick.indexOf(i)>=0 ? ' <b>(kamu pilih)</b>' : '')+'</button>';
+          });
+          rh += '</div>';
+          var okm = sameSet(pick, q.answer);
+          rh += '<div class="explain show '+(okm?"ok":"no")+'"><span class="verdict">'+(okm?"🎉 Benar! Semua pilihan tepat.":"Jawaban yang benar: "+q.answer.map(function(i){ return "ABCDE"[i]; }).join(", ")+".")+'</span><br>'+fmt(q.explain)+'</div>';
+        } else if(q.type==="bs"){
+          var ansBs = sim.answers[q.no]||[];
+          var skorBs = 0;
+          q.answer.forEach(function(k,i){ if(ansBs[i]===k) skorBs++; });
+          rh += '<div class="bs-wrap">';
+          q.statements.forEach(function(st,i){
+            var v = ansBs[i];
+            var benarS = v===q.answer[i];
+            rh += '<div class="bs-row"><div class="bs-stmt"><b>'+(i+1)+'.</b> '+fmt(st)+'</div>'
+              +'<div class="bs-jawab">Jawabanmu: <b>'+(v===true?"Benar":v===false?"Salah":"(belum dijawab)")+'</b> • Kunci: <b>'+(q.answer[i]?"Benar":"Salah")+'</b> '+(benarS?"✅":"❌")+'</div>'
+              +'<div class="explain show '+(benarS?"ok":"no")+'">'+fmt(q.explains[i])+'</div></div>';
+          });
+          rh += '</div>';
+          rh += '<div class="explain show info">Skor Benar/Salah soal ini: <b>'+skorBs+'</b> dari 3 pernyataan.</div>';
+        } else if(q.type==="isian"){
+          var val = sim.answers[q.no];
+          var ok2 = isianBenar(q, val);
+          rh += '<div class="jawaban-siswa">Jawabanmu: <b>'+(val && String(val).trim() ? esc(val) : "(tidak dijawab)")+'</b></div>';
+          rh += '<div class="explain show '+(ok2?"ok":"no")+'"><span class="verdict">'+(ok2?"🎉 Benar!":"Jawaban yang benar: "+fmt(q.model)+".")+'</span><br>'+fmt(q.explain)+'</div>';
+        } else {
+          rh += '<div class="modelans show"><h4>Jawaban Model:</h4>'+fmtBr(q.model)+'<h4 style="margin-top:10px">Pembahasan:</h4>'+fmt(q.explain)+'</div>';
+          rh += '<div class="explain show info">Skor uraian yang kamu berikan untuk soal ini: <b>'+(sim.selfScore[q.no]||0)+'</b> dari 3.</div>';
+        }
+        rh += '</div>';
+      });
+      document.getElementById("hasil-review").innerHTML = rh;
+      updateHasil();
+    }
+    document.getElementById("btn-retry").addEventListener("click", function(){
+      showView("simulasi"); startSim();
+    });
+    document.getElementById("btn-unduh-rekap").addEventListener("click", function(){
+      var sc = hitungSkor();
+      var nilai = Math.round(sc.total/TOTAL_SKOR_MAKS*100);
+      var predikat = document.getElementById("hasil-predikat").textContent;
+      var tgl = new Date();
+      var tglStr = tgl.getFullYear()+"-"+("0"+(tgl.getMonth()+1)).slice(-2)+"-"+("0"+tgl.getDate()).slice(-2);
+      var rows = "";
+      QUESTIONS.forEach(function(q){
+        var jwb = "", kunci = "", skor = 0;
+        if(q.type==="pg"){
+          kunci = "ABCD"[q.answer]+". "+(q.optionsHtml ? q.options[q.answer].replace(/<[^>]+>/g,"") : q.options[q.answer]);
+          jwb = (sim.answers[q.no]===undefined) ? "(tidak dijawab)" : "ABCD"[sim.answers[q.no]]+". "+(q.optionsHtml ? q.options[sim.answers[q.no]].replace(/<[^>]+>/g,"") : q.options[sim.answers[q.no]]);
+          skor = (sim.answers[q.no]===q.answer) ? 1 : 0;        } else if(q.type==="mcma"){
+          kunci = q.answer.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ");
+          var pk = sim.answers[q.no]||[];
+          jwb = pk.length ? pk.map(function(i){ return "ABCDE"[i]+". "+q.options[i]; }).join("; ") : "(tidak dijawab)";
+          skor = sameSet(sim.answers[q.no], q.answer) ? 2 : 0;
+        } else if(q.type==="bs"){
+          kunci = q.answer.map(function(v,i){ return (i+1)+". "+(v?"Benar":"Salah"); }).join("; ");
+          var ab = sim.answers[q.no]||[];
+          jwb = q.statements.map(function(st,i){ return (i+1)+". "+(ab[i]===true?"Benar":ab[i]===false?"Salah":"(belum dijawab)"); }).join("; ");
+          skor = 0; q.answer.forEach(function(k,i){ if(ab[i]===k) skor++; });
+        } else if(q.type==="isian"){
+          kunci = q.model;
+          jwb = sim.answers[q.no] ? String(sim.answers[q.no]) : "(tidak dijawab)";
+          skor = isianBenar(q, sim.answers[q.no]) ? 2 : 0;
+        } else {
+          kunci = String(q.model).replace(/\n/g," ");
+          jwb = sim.answers[q.no] ? String(sim.answers[q.no]) : "(tidak dijawab)";
+          skor = sim.selfScore[q.no]||0;
+        }
+        rows += "<tr><td>"+q.no+"</td><td>"+TYPE_NAMES[q.type]+"</td><td>"+esc(jwb)+"</td><td>"+esc(kunci)+"</td><td>"+skor+"</td><td>"+TYPE_SCORE[q.type]+"</td></tr>";
+      });
+      var html = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>"
+        + "<h3>Rekap Hasil Simulasi ASAS — IPS Kelas IX (SMP)</h3>"
+        + "<table border='1'>"
+        + "<tr><td><b>Nama</b></td><td>"+esc(simIdent.nama||ownerName||"—")+"</td></tr>"
+        + "<tr><td><b>Kelas</b></td><td>"+esc(simIdent.kelas||"—")+"</td></tr>"
+        + "<tr><td><b>Nama Sekolah</b></td><td>"+esc(simIdent.sekolah||"—")+"</td></tr>"
+        + "<tr><td><b>Mapel</b></td><td>IPS Kelas IX (SMP) — SMP Negeri 4 Ungaran</td></tr>"
+        + "<tr><td><b>Tanggal</b></td><td>"+tglStr+"</td></tr>"
+        + "<tr><td><b>Skor Pilihan Ganda</b></td><td>"+sc.pg+" / 25</td></tr>"
+        + "<tr><td><b>Skor Benar / Salah</b></td><td>"+sc.bs+" / 15</td></tr>"
+        + "<tr><td><b>Skor PG Kompleks</b></td><td>"+sc.mcma+" / 10</td></tr>"
+        + "<tr><td><b>Skor Uraian</b></td><td>"+sc.uraian+" / 15</td></tr>"
+        + "<tr><td><b>Total Skor</b></td><td>"+sc.total+" / 65</td></tr>"
+        + "<tr><td><b>Nilai Akhir</b></td><td>"+nilai+"</td></tr>"
+        + "<tr><td><b>Predikat</b></td><td>"+esc(predikat)+"</td></tr>"
+        + "</table><br><table border='1'><tr><th>No.</th><th>Jenis</th><th>Jawaban Siswa</th><th>Kunci</th><th>Skor</th><th>Skor Maks.</th></tr>"
+        + rows + "</table></body></html>";
+      var blob = new Blob(["\ufeff"+html], {type:"application/vnd.ms-excel"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Rekap-Simulasi-ASAS-IPS-Kelas-IX-"+tglStr+".xls";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    });
+    </script>
+  </body>
+</html>
