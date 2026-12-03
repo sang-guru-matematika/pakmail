@@ -1,21 +1,24 @@
-KOREKTOR — UPDATE REKAP RINCIAN PER SOAL (2026-12-02)
-=====================================================
-Isi: 1 berkas pengganti + panduan ini.
+PAKMAIL.WEB.ID — PAKET v26: GAME BAHASA INGGRIS DI MENU BELAJAR BAHASA INGGRIS
+============================================================================
+Isi: 2 berkas + panduan ini.
 
-1. Di repo pakmail (GitHub), buka folder:
-   tools/korektor-pilihan-ganda/
-2. Unggah berkas tools/korektor-pilihan-ganda/index.html dari ZIP ini
-   (TIMPA/REPLACE berkas lama di folder yang sama).
-3. Commit changes, tunggu 1-3 menit, lalu buka:
-   https://pakmail.web.id/tools/korektor-pilihan-ganda/
+1. Di repo pakmail (GitHub), unggah berkas ini ke path yang sama:
+   - belajar-bahasa-inggris/index.html
+     (TIMPA/REPLACE berkas lama di folder yang sama)
+   - belajar-bahasa-inggris/game-pemula-sampai-ahli/index.html
+     (berkas BARU, di folder baru game-pemula-sampai-ahli/)
+2. Commit changes, tunggu 1-3 menit, lalu cek:
+   - https://pakmail.web.id/belajar-bahasa-inggris/
+     (harus tampil 2 kartu: Percakapan Sehari-hari + Game Bahasa Inggris)
+   - https://pakmail.web.id/belajar-bahasa-inggris/game-pemula-sampai-ahli/
+     (game 6 level A1-C2, 30 misi, 180 soal)
 
-Yang baru di versi ini:
-- Rekap menampilkan hasil inputan + skor tiap soal:
-  tombol "Rincian" di baris siswa membuka daftar semua soal
-  (Jawaban, Kunci, Skor; skor 0 merah).
-- Excel per mapel kini 4 sheet: Rekap, Analisis,
-  Jawaban per Soal, Skor per Soal.
-- Daftar "Soal yang Salah" dihilangkan (sudah terlihat
-  dari skor tiap soal di Rincian).
-- Profil Lembar Sekolah, skema skor, dan Analisis Soal
-  kelas tidak berubah.
+Yang baru di v26:
+- Kartu ke-2 di menu Belajar Bahasa Inggris:
+  "Game Bahasa Inggris — Pemula sampai Ahli"
+  (A1-C2 · 30 Misi · 180 Soal).
+- Kartu Percakapan tidak berubah isinya; subjudul halaman dan
+  Cara Memakai diperbarui supaya mencakup kedua aplikasi
+  (percakapan + game).
+- Berkas game disalin utuh dari ekspor terbaru
+  (materi lengkap bergambar + suara).
